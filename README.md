@@ -4,7 +4,7 @@ Webbplats för Avantgardet, det kollektiva kontoret på Norra Hamngatan 14 (och 
 
 - Publik del: kontorsrum och flexplatser, det som ingår, husets event (från missprym.tech/event), historik, bilder, film och planritning, intresseanmälan.
 - Inloggning för hyresgäster: event, erbjudanden, husinfo och anslagstavla. **Prototyp:** inloggningen sker i webbläsaren (valfri e-post, koden `NH14`) och skyddar ingenting på riktigt.
-- Design inspirerad av bolagen i huset: Pixpax (papper, bred versal grotesk, mono-etiketter), Ghostar (svart med orange glöd, Space Grotesk), Matic Tribe (cyan, Poppins, färgglada trianglar) och Miss Prym (rosa, Bricolage, Instrument Serif).
+- Design: mörk stil inspirerad av missprym.tech/24/6 (Archivo, Space Mono, cyan/röd glitch, numrerad bildskena till vänster).
 
 ## Filer
 
