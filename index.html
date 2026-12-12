@@ -74,6 +74,13 @@ body.idx-open .idx{display:block}
 .facts b{display:block;font-weight:700;font-size:clamp(40px,4.4vw,68px);letter-spacing:-.045em;line-height:1}
 .facts span{font-family:var(--fm);font-size:15px;color:#c9c2b8}
 .word{font-weight:800;letter-spacing:-.06em;line-height:.85;font-size:clamp(52px,12.5vw,210px);overflow-wrap:anywhere}
+.ten{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;margin-top:44px}
+.ten article{border-radius:22px;padding:26px;color:var(--ink);display:flex;flex-direction:column;min-height:320px}
+.ten h3{font-weight:800;font-size:clamp(34px,3vw,46px);letter-spacing:-.05em;line-height:.95;margin:8px 0 10px}
+.ten .tl2{font-family:var(--fs);font-style:italic;font-size:24px;line-height:1.05;margin-bottom:12px}
+.ten p{font-size:15.5px}
+.ten .links{margin-top:auto;padding-top:18px;display:flex;flex-wrap:wrap;gap:8px}
+.ten .links a{font:400 14px var(--fm);background:var(--paper);border-radius:999px;padding:8px 14px;text-decoration:none;min-height:36px;display:inline-flex;align-items:center}
 /* colour scenes */
 .green{background:var(--green);color:var(--paper)}
 .yellow{background:var(--yellow)}
@@ -368,15 +375,19 @@ body.in #site{display:none}body.in #portal{display:block}
   </div>
 </section>
 
-<section class="scene ink" id="vi" data-c="vi som jobbar här">
-  <div class="wrap split">
-    <div>
-      <span class="crumb md rv">## vi som jobbar här</span>
-      <h2 class="head rv">Tech och <span class="serif">ingenjörskap</span><span class="dot">.</span></h2>
-      <div class="who rv"><span>Matic Tribe</span><span>Miss Prym</span><span>Pixpax</span><span>Ghostar</span></div>
-      <p class="rv"><b style="font-weight:700">Plats för goda initiativ.</b> Vi har även erbjudit plats i huset pro bono till bland andra Terrafem och Women in Tech.</p>
+<section class="scene ink" id="vi" data-c="vi är i dag">
+  <div class="wrap">
+    <span class="crumb md rv">## vi är i dag</span>
+    <h2 class="head rv">Vi är <span class="serif">i dag</span><span class="dot">.</span></h2>
+    <p class="lead rv" style="color:#c9c2b8">Fyra bolag inom tech, AI och ingenjörskap under samma tak. Det är de du delar kök, terrass och event med.</p>
+    <div class="ten" id="ten"></div>
+    <div class="split" style="margin-top:72px">
+      <div>
+        <h3 class="mono rv" style="margin-bottom:10px">### plats för goda initiativ</h3>
+        <p class="say rv" style="font-size:clamp(26px,3vw,44px)">Vi har även erbjudit plats i huset pro bono till bland andra Terrafem och Women in Tech.</p>
+      </div>
+      <video class="rv" controls preload="none" poster="img/film-poster.jpg" playsinline><source src="img/film.mp4" type="video/mp4"></video>
     </div>
-    <video class="rv" controls preload="none" poster="img/film-poster.jpg" playsinline><source src="img/film.mp4" type="video/mp4"></video>
   </div>
 </section>
 
@@ -517,6 +528,12 @@ const tl=[
  ['1991','ägare','Higab','Det kommunala fastighetsbolaget tar över ägandet och förvaltningen.'],
  ['I dag','kollektivet','Avantgardet','Matic Tribe och Miss Prym öppnar huset för likasinnade, med kontorsrum, flexplatser och event. Nästa kapitel skriver vi tillsammans.']];
 $('#tl').innerHTML=tl.map(([y,r,n,t,q])=>`<li class="rv"><span class="yr">${y}</span><div><span class="who2">### ${r}</span><h3>${n}</h3><p>${t}</p>${q?`<p class="q">”${q}”</p>`:''}</div></li>`).join('');
+const ten=[
+ ['var(--pink)','tech- och ingenjörskonsulter','Miss Prym','Tekniskt djup. Mänskligt omdöme.','Konsulter som förenar teknisk expertis med affärsmässigt omdöme och mänskligt ansvar. Står bakom husets event och verktyg som Agentomaten.',[['missprym.com','https://www.missprym.com'],['missprym.tech','https://missprym.tech']]],
+ ['var(--yellow)','digitala produkter och tjänster','Matic Tribe','Pragmatic, transparent, get-it-done.','Hjälper till att ta digitala produkter och tjänster från idé till verklighet, rakt och utan krångel.',[['matictribe.com','https://www.matictribe.com']]],
+ ['var(--mint)','AI och e-handel','Ghostar','Din moderna partner inom AI och e-handel.','Bygger e-handel på Shopify och egna generativa AI-system åt varumärken och handlare, i Göteborg och Stockholm. Gör också videopodden Snacka om AI.',[['ghostar.se','https://www.ghostar.se/'],['snacka om ai','https://snackaomai.se/avsnitt/64-sa-anvander-du-ai-i-ett-smaforetag-spara-tid-jobba-smartare-och-fa-mer']]],
+ ['var(--lilac)','AI-bildproduktion','Pixpax','Studio craft at large scale.','Gör om produktbilder till färdiga produkt-, miljö- och modellbilder i 4K för e-handel och retail, till fast pris per bild.',[['pixpax.ai','https://www.pixpax.ai/']]]];
+$('#ten').innerHTML=ten.map(([c,k,n,t,d,l])=>`<article class="rv" style="background:${c}"><span class="mono">### ${k}</span><h3>${n}<span class="dot">.</span></h3><p class="tl2">${t}</p><p>${d}</p><div class="links">${l.map(([a,h])=>`<a href="${h}">${a} ↗</a>`).join('')}</div></article>`).join('');
 /* reveal + crumb */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.15});
 $$('.rv').forEach(el=>io.observe(el));
@@ -562,7 +579,7 @@ ${past.map(x=>`- har varit: ${x.t.toLowerCase()} (${x.d})`).join('\n')}
 ## huset
 - sahlgrenska huset, byggnadsminne sedan 1968. ägs av higab.
 ${tl.map(([y,r,n])=>`- ${y.toLowerCase()}: ${n.toLowerCase()} (${r})`).join('\n')}
-- i huset i dag: matic tribe, miss prym, pixpax, ghostar.
+${ten.map(t=>`- i huset i dag: ${t[2].toLowerCase()}, ${t[1]}`).join('\n')}
 
 den här filen kommer att ändras. det är meningen.`;
 $('#mdText').textContent=md;
