@@ -3,489 +3,452 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AVANTGARDET.md · Norra Hamngatan</title>
-<meta name="claude:search" content="Webbplats för ett kollektivt kontor i ett 1700-talshus vid en kanal i Göteborg. Besökare läser om kontorsrum och flexplatser, ser bilder, film, planritning och husets event, och anmäler intresse för visning. Befintliga hyresgäster loggar in till en portal med erbjudanden, event och husinfo. Färgstarka helbreddsscener, fet grotesk med kursiv serif och skrivmaskinstext, piller-meny och en läsbar .md-fil.">
+<title>AVANTGARDET · Norra Hamngatan</title>
+<meta name="claude:search" content="Webbplats för ett kollektivt kontor i ett 1700-talshus vid en kanal i Göteborg. Besökare läser om kontorsrum och flexplatser, husets historia, bolagen som sitter där och kommande event, och anmäler intresse för visning. Befintliga hyresgäster loggar in till en portal med erbjudanden, event och husinfo. Varje sektion lånar stil från ett av husets bolag: varmt papper och bred versal grotesk, svart med orange glöd, cyan med färgglada geometriska former och rosa med kursiv serif.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Cutive+Mono&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&family=Space+Grotesk:wght@500;700&family=Special+Gothic+Expanded+One&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#201e1f;--paper:#f4efe8;--accent:#fc4109;--pink:#ffabc8;--lilac:#cb9cf8;--cobalt:#0b41c2;--ocker:#c7963c;--green:#1c3d24;--mint:#69b488;--tomato:#e83729;--yellow:#f8d867;--card:#f3ead8;
---fd:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;--fs:"Instrument Serif",Georgia,serif;--fm:"Cutive Mono",ui-monospace,Menlo,monospace;
---pad:clamp(16px,2.4vw,40px);--ease:cubic-bezier(.16,1,.3,1);color-scheme:light}
+:root{
+--paper:#faf8f3;--ink:#111110;--ink2:#2a2925;--mute:#736f64;--coral:#e8604c;--pblue:#2a6fc0;--line:#e4e0d6;
+--black:#0a0a0a;--orange:#ff6a00;--amber:#ffa53a;
+--cyan:#1ebee6;--slate:#3c5078;--mblue:#4664ea;--myellow:#fcd34d;--mpink:#fb7f9a;--mgreen:#7fd8a0;
+--pink:#ffabc8;--accent:#fc4109;--mpink2:#201e1f;
+--fx:"Special Gothic Expanded One","Archivo Black",Arial,sans-serif;--fi:Inter,system-ui,sans-serif;--fm:"Geist Mono",ui-monospace,Menlo,monospace;
+--fg:"Space Grotesk",Inter,sans-serif;--fp:Poppins,Inter,sans-serif;--fb:"Bricolage Grotesque",Inter,sans-serif;--fs:"Instrument Serif",Georgia,serif;
+--pad:clamp(16px,3vw,44px);--ease:cubic-bezier(.16,1,.3,1);color-scheme:light}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:90px}
-body{margin:0;background:var(--paper);color:var(--ink);font:300 17px/1.45 var(--fd);-webkit-font-smoothing:antialiased;overflow-x:clip}
-::selection{background:var(--accent);color:var(--ink)}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.55 var(--fi);-webkit-font-smoothing:antialiased;overflow-x:clip}
 h1,h2,h3,p{margin:0}
 a{color:inherit}
 img{display:block;width:100%;height:100%;object-fit:cover}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
-:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-.md{font-family:var(--fm);color:var(--accent);font-weight:400}
-.serif{font-family:var(--fs);font-style:italic;font-weight:400;letter-spacing:-.01em}
-.dot{color:var(--accent)}
-.mono{font-family:var(--fm);font-size:clamp(14px,1.2vw,18px);letter-spacing:-.01em}
+:focus-visible{outline:3px solid var(--pblue);outline-offset:3px}
 .wrap{max-width:1320px;margin:0 auto;padding:0 var(--pad)}
-.scene{padding:clamp(96px,13vw,170px) 0 clamp(64px,9vw,120px);position:relative}
-.big{font-weight:700;letter-spacing:-.045em;line-height:.92;font-size:clamp(48px,7.4vw,124px)}
-.head{font-weight:700;letter-spacing:-.035em;line-height:.98;font-size:clamp(36px,4.8vw,80px);margin-bottom:.35em}
-.head .serif{font-weight:400}
-.say{font-family:var(--fs);font-style:italic;font-size:clamp(30px,4vw,64px);line-height:1.02;letter-spacing:-.015em}
-.lead{font-size:clamp(18px,1.6vw,23px);max-width:34em}
-.crumb{font-family:var(--fm);font-size:15px;margin-bottom:18px;display:block}
-/* HUD */
-.hud{position:fixed;z-index:60;top:max(var(--pad),18px);left:var(--pad);right:var(--pad);display:flex;justify-content:space-between;align-items:center;pointer-events:none}
-.hud>*{pointer-events:auto}
-.hud__l,.hud__r{display:flex;align-items:center;gap:6px}
-.pill{display:inline-flex;align-items:center;gap:.6em;height:44px;padding:0 18px;border-radius:999px;font-size:15px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;background:var(--paper);color:var(--ink);border:1px solid var(--ink);text-decoration:none}
-.pill.solid{background:var(--ink);color:var(--paper)}
-.pill.pink{background:var(--pink);border-color:var(--pink)}
-.pill.yel{background:var(--yellow);border-color:var(--yellow)}
-.pill i.d{width:7px;height:7px;border-radius:50%;background:var(--accent)}
-.mark{display:block;width:56px;height:56px;margin:-6px 4px -6px 0}
-.mark svg{width:100%;height:100%;overflow:visible}
-.crumbp{display:none}
-@media(min-width:900px){.crumbp{display:inline-flex}}
-@media(max-width:560px){.hud .hide-s{display:none}.pill{padding:0 14px}}
-/* index overlay */
-.idx{position:fixed;inset:0;z-index:55;background:var(--pink);padding:110px var(--pad) 40px;overflow:auto;display:none}
-body.idx-open .idx{display:block}
-.idx ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:14px;max-width:1320px;margin:0 auto}
-.idx a{display:block;background:var(--paper);border-radius:18px;padding:22px;text-decoration:none;min-height:150px}
-.idx a b{display:block;font-size:30px;letter-spacing:-.03em;line-height:1;margin-top:28px}
-/* hero */
-.hero{min-height:100svh;display:grid;align-items:center;padding-top:110px}
-.hero .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
-.phw{position:relative}.hero .ph{aspect-ratio:1;border-radius:50%;overflow:hidden;border:1.5px solid var(--ink)}
-
-.stamp{position:absolute;right:4%;bottom:6%;background:var(--yellow);border-radius:50%;width:clamp(120px,14vw,170px);aspect-ratio:1;display:grid;place-items:center;text-align:center;font-weight:700;letter-spacing:-.02em;line-height:1.05;border:1.5px solid var(--ink);rotate:-10deg;text-decoration:none;padding:10px}
-.stamp small{display:block;font:400 13px var(--fm)}
-.ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
-@media(max-width:860px){.hero .g{grid-template-columns:1fr}.phw{max-width:520px;width:100%;justify-self:center}}
-/* term */
-.ink{background:var(--ink);color:var(--paper)}
-#om{padding-top:clamp(120px,14vw,180px)}
-.term{font-family:var(--fm);color:#c9c2b8;font-size:clamp(14px,1.25vw,18px);line-height:1.7;margin-bottom:46px}
-.term b{color:var(--accent);font-weight:400}
-.ink .say{max-width:20em}
-.ink h2.md2{color:var(--ocker);font-weight:700;font-size:clamp(20px,1.8vw,28px);letter-spacing:-.015em;margin-bottom:14px}
-.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:18px;margin-top:64px}
-.facts div{border-top:1px solid rgba(244,239,232,.35);padding-top:14px}
-.facts b{display:block;font-weight:700;font-size:clamp(40px,4.4vw,68px);letter-spacing:-.045em;line-height:1}
-.facts span{font-family:var(--fm);font-size:15px;color:#c9c2b8}
-.word{font-weight:800;letter-spacing:-.06em;line-height:.85;font-size:clamp(52px,12.5vw,210px);overflow-wrap:anywhere}
-.ten{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;margin-top:44px}
-.ten article{border-radius:22px;padding:26px;color:var(--ink);display:flex;flex-direction:column;min-height:320px}
-.ten h3{font-weight:800;font-size:clamp(34px,3vw,46px);letter-spacing:-.05em;line-height:.95;margin:8px 0 10px}
-.ten .tl2{font-family:var(--fs);font-style:italic;font-size:24px;line-height:1.05;margin-bottom:12px}
-.ten p{font-size:15.5px}
-.ten .links{margin-top:auto;padding-top:18px;display:flex;flex-wrap:wrap;gap:8px}
-.ten .links a{font:400 14px var(--fm);background:var(--paper);border-radius:999px;padding:8px 14px;text-decoration:none;min-height:36px;display:inline-flex;align-items:center}
-/* colour scenes */
-.green{background:var(--green);color:var(--paper)}
-.yellow{background:var(--yellow)}
-.cobalt{background:var(--cobalt);color:var(--paper)}
-.pinkbg{background:var(--pink)}
-.tomato{background:var(--tomato);color:var(--paper)}
-.mint{background:var(--mint)}
-/* cards (paper notes as in humans) */
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:20px;margin-top:44px}
-.card{background:var(--paper);color:var(--ink);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 18px 40px -24px rgba(0,0,0,.45)}
-.card .ph{height:250px}
-.card .b{padding:24px;display:flex;flex-direction:column;flex:1}
-.card h3{font-family:var(--fs);font-style:italic;font-weight:400;font-size:36px;line-height:1;margin:6px 0 8px}
-.price{font-weight:700;font-size:34px;letter-spacing:-.04em;margin-bottom:12px}
-.price small{font:400 14px var(--fm);letter-spacing:0}
-.card ul{list-style:none;margin:0 0 20px;padding:0}
-.card li{padding:8px 0;border-top:1px dashed rgba(32,30,31,.3);font-size:15.5px}
-.card .pill{margin-top:auto;align-self:flex-start}
-.tag{font:400 14px var(--fm);color:var(--accent)}
-/* included */
-.inc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 40px;margin-top:40px}
-.inc div{border-top:1.5px solid var(--ink);padding:18px 0 26px}
-.inc h3{font-weight:700;font-size:28px;letter-spacing:-.03em;line-height:1.05}
-.inc p{font-size:16px;margin-top:6px}
-.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
-@media(max-width:860px){.split{grid-template-columns:1fr}}
-.circ{aspect-ratio:1;border-radius:50%;overflow:hidden;border:1.5px solid var(--ink)}
-.circ.rv{clip-path:circle(12% at 50% 50%);transition:clip-path 1.4s var(--ease)}
-.circ.rv.on{clip-path:circle(75% at 50% 50%)}
-/* events */
-.evg{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:44px}
+section{padding:clamp(80px,11vw,150px) 0;position:relative;overflow:hidden}
+p{max-width:40em}
+.rainbow{height:5px;background:linear-gradient(90deg,var(--pink),var(--accent) 25%,var(--orange) 40%,var(--amber) 50%,var(--cyan) 65%,var(--mblue) 80%,#cb9cf8)}
+.lbl{font:500 13px var(--fm);letter-spacing:.12em;text-transform:uppercase;display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.lbl::before{content:"";width:34px;height:1px;background:currentColor}
+.x{font-family:var(--fx);font-weight:400;text-transform:uppercase;line-height:.95;letter-spacing:-.01em}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;font:600 16px var(--fi);text-decoration:none;border:1.5px solid transparent;cursor:pointer}
+.btn.or{background:var(--orange);color:#000}
+.btn.bl{background:var(--pblue);color:var(--paper);border-radius:8px;font:500 14px var(--fm);letter-spacing:.06em;text-transform:uppercase}
+.btn.ln{border-color:currentColor}
+header.top{position:sticky;top:0;z-index:50;background:rgba(250,248,243,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:26px;height:70px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
+.logo b{font:400 20px var(--fx);letter-spacing:.01em}
+.sq{display:grid;grid-template-columns:repeat(2,9px);gap:3px}
+.sq i{width:9px;height:9px;display:block}
+.sq i:nth-child(1){background:var(--pink)}.sq i:nth-child(2){background:var(--orange)}.sq i:nth-child(3){background:var(--cyan)}.sq i:nth-child(4){background:#cb9cf8}
+nav.main{display:flex;gap:24px;font:500 13px var(--fm);letter-spacing:.1em;text-transform:uppercase}
+nav.main a{text-decoration:none}nav.main a:hover{color:var(--pblue)}
+.login{font:500 13px var(--fm);letter-spacing:.1em;text-transform:uppercase;min-height:44px}
+@media(max-width:980px){nav.main{display:none}}
+@media(max-width:520px){header.top .btn.bl{display:none}}
+.hero{padding:clamp(40px,6vw,80px) 0 clamp(60px,8vw,110px)}
+.hero h1{font-size:clamp(40px,8.4vw,134px)}
+.hero h1 em{font-style:normal;color:var(--coral)}
+.hero .row{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,60px);align-items:end;margin-top:34px}
+.hero .ph{aspect-ratio:4/5;border-radius:4px;overflow:hidden;position:relative}
+.hero .ph span{position:absolute;left:12px;bottom:12px;background:rgba(17,17,16,.6);color:#fff;font:500 12px var(--fm);letter-spacing:.1em;text-transform:uppercase;padding:6px 10px;border-radius:4px}
+.hero .lead{font-size:clamp(18px,1.5vw,21px);color:var(--ink2);margin-bottom:28px}
+.meta{font:400 13px/1.9 var(--fm);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-top:28px}
+.nextev{display:block;margin-top:28px;border-top:1px solid var(--line);padding-top:18px;text-decoration:none}
+.nextev small{font:500 12px var(--fm);letter-spacing:.12em;text-transform:uppercase;color:var(--coral)}
+.nextev b{display:block;font:400 24px var(--fx);text-transform:uppercase;line-height:1.05;margin-top:6px}
+@media(max-width:860px){.hero .row{grid-template-columns:1fr}.hero .ph{aspect-ratio:4/3}}
+.dark{background:var(--black);color:#f5f5f5}
+.dark::before{content:"";position:absolute;right:-10%;top:-20%;width:70vw;height:70vw;max-width:900px;max-height:900px;background:radial-gradient(circle,rgba(255,106,0,.28),rgba(255,106,0,0) 62%);pointer-events:none}
+.dark .wrap{position:relative}
+.g{font-family:var(--fg);font-weight:700;letter-spacing:-.03em;line-height:1}
+.grad{background:linear-gradient(90deg,var(--orange),var(--amber));-webkit-background-clip:text;background-clip:text;color:transparent}
+.dark .lbl{color:#a8a8a8}.dark .lbl::before{background:var(--orange)}
+.dark p{color:#d8d8d8}
+.word{font-size:clamp(50px,12vw,200px);letter-spacing:-.05em;line-height:.9;overflow-wrap:anywhere}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:start}
+@media(max-width:860px){.two{grid-template-columns:1fr}}
+.def{font-family:var(--fg);font-weight:500;font-size:clamp(26px,3vw,42px);line-height:1.15;letter-spacing:-.02em;color:#f5f5f5}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px;margin-top:70px}
+.stats div{border:1px solid #262626;border-radius:16px;padding:22px;background:rgba(20,20,20,.6)}
+.stats b{display:block;font:700 clamp(40px,4vw,60px)/1 var(--fg);letter-spacing:-.04em}
+.stats span{color:#a8a8a8;font-size:15px}
+.cyan{background:var(--cyan);color:var(--slate)}
+.cyan .lbl{color:var(--slate)}
+.p2{font:700 clamp(36px,5vw,70px)/1.02 var(--fp);letter-spacing:-.02em;margin-bottom:16px}
+.p2 .br{color:#fff}
+.tri{position:absolute;pointer-events:none}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:22px;margin-top:44px;position:relative}
+.card{background:#fff;border-radius:24px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 20px 40px -28px rgba(20,40,80,.6)}
+.card .ph{height:240px}
+.card .b{padding:26px;display:flex;flex-direction:column;flex:1;color:var(--slate)}
+.card .k{font:600 13px var(--fp);color:var(--cyan)}
+.card h3{font:700 28px/1.1 var(--fp);margin:4px 0 6px}
+.price{font:700 32px var(--fp);color:var(--mblue);margin-bottom:12px;letter-spacing:-.02em}
+.price small{font:500 14px var(--fp);color:var(--slate)}
+.card ul{list-style:none;margin:0 0 22px;padding:0}
+.card li{padding:9px 0 9px 22px;border-top:1px solid #e6eef6;font-size:15.5px;position:relative}
+.card li::before{content:"";position:absolute;left:0;top:16px;width:9px;height:9px;background:var(--myellow);transform:rotate(45deg)}
+.card .btn{margin-top:auto;align-self:flex-start;background:var(--mblue);color:#fff;font-family:var(--fp)}
+.card .btn.ghost{background:transparent;color:var(--mblue);border-color:var(--mblue)}
+.inc{border-top:1px solid var(--ink);margin-top:40px}
+.inc div{display:grid;grid-template-columns:60px minmax(0,1fr) minmax(0,1.3fr);gap:20px;padding:22px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.inc span{font:500 13px var(--fm);color:var(--mute)}
+.inc h3{font:400 clamp(18px,1.8vw,24px)/1.1 var(--fx);text-transform:uppercase}
+.inc p{color:var(--ink2)}
+@media(max-width:700px){.inc div{grid-template-columns:40px minmax(0,1fr)}.inc p{grid-column:2}}
+.pxh{font-size:clamp(34px,5.2vw,80px)}
+.pxh em{font-style:normal;color:var(--coral)}
+.side{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,70px);align-items:center}
+@media(max-width:860px){.side{grid-template-columns:1fr !important}}
+.frame{border-radius:4px;overflow:hidden;aspect-ratio:4/5}
+.evg{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);margin-top:48px;align-items:start}
 @media(max-width:900px){.evg{grid-template-columns:1fr}}
-.feat{background:var(--yellow);color:var(--ink);border-radius:24px;padding:30px;box-shadow:0 18px 40px -24px rgba(0,0,0,.6)}
-.feat .d{font-weight:800;font-size:clamp(72px,8vw,120px);letter-spacing:-.06em;line-height:.85}
-.feat h3{font-family:var(--fs);font-style:italic;font-weight:400;font-size:40px;line-height:1;margin:14px 0 10px}
-.feat p{margin-bottom:12px}
+.feat{border-radius:24px;padding:30px;background:linear-gradient(140deg,#1a1006,#0a0a0a 60%);border:1px solid #3a2410}
+.feat .d{font:700 clamp(70px,8vw,120px)/.9 var(--fg);letter-spacing:-.06em}
+.feat h3{font:700 30px/1.05 var(--fg);letter-spacing:-.02em;margin:16px 0 10px}
+.feat .m{font:400 14px/1.7 var(--fm);color:#a8a8a8;margin-bottom:14px}
 .elist{list-style:none;margin:0;padding:0}
-.elist li{display:grid;grid-template-columns:90px minmax(0,1fr);gap:18px;padding:18px 0;border-top:1px solid rgba(244,239,232,.35)}
-.elist .dt{font-weight:800;font-size:30px;letter-spacing:-.05em;line-height:1}
-.elist h3{font-weight:700;font-size:21px;letter-spacing:-.02em;line-height:1.15}
-.elist p{font-size:15px;opacity:.85;margin-top:4px}
-.elist a{text-decoration:none}.elist a:hover{text-decoration:underline}
-/* history */
-.year{font-weight:800;font-size:clamp(110px,18vw,300px);letter-spacing:-.07em;line-height:.8}
-.addr{background:var(--paper);border-radius:22px;overflow:hidden;box-shadow:0 18px 40px -24px rgba(0,0,0,.4)}
+.elist li{display:grid;grid-template-columns:86px minmax(0,1fr);gap:18px;padding:20px 0;border-top:1px solid #262626}
+.elist .dt{font:700 26px/1 var(--fg);letter-spacing:-.04em;color:var(--orange)}
+.elist h3{font:700 20px/1.2 var(--fg);letter-spacing:-.01em}
+.elist p{font-size:15px;color:#a8a8a8;margin-top:4px}
+.elist a{text-decoration:none}.elist a:hover{color:var(--amber)}
+.src{font:400 13px var(--fm);color:#8a8a8a;margin-top:18px}
+.prym{background:var(--pink);color:var(--mpink2)}
+.cm{font:15px "Courier New",monospace;color:var(--accent);display:block;margin-bottom:20px}
+.bh{font:700 clamp(38px,5.2vw,84px)/.95 var(--fb);letter-spacing:-.045em}
+.s{font-family:var(--fs);font-style:italic;font-weight:400;letter-spacing:-.01em}
+.dot{color:var(--accent)}
+.year{font:800 clamp(110px,17vw,280px)/.8 var(--fb);letter-spacing:-.07em}
+.circ{aspect-ratio:1;border-radius:50%;overflow:hidden;border:1.5px solid var(--mpink2)}
+.addr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:20px;margin-top:60px}
+.addr article{background:#f4efe8;border-radius:22px;overflow:hidden}
 .addr .ph{height:280px}.addr .b{padding:24px}
-.addr h3{font-weight:700;font-size:30px;letter-spacing:-.03em;margin-bottom:6px}
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:20px;margin-top:56px}
-.who{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 26px}
-.who span{border:1.5px solid currentColor;border-radius:999px;padding:9px 18px;font-weight:700;font-size:16px}
-video{width:100%;border-radius:22px;display:block;background:#000}
-/* gallery */
-.gal{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;margin-top:36px;scrollbar-width:thin}
-.gal figure{flex:0 0 min(76vw,330px);height:450px;margin:0;scroll-snap-align:start;border-radius:22px;overflow:hidden;position:relative}
-.gal figcaption{position:absolute;left:12px;bottom:12px;background:var(--paper);border-radius:999px;padding:6px 14px;font:400 14px var(--fm)}
-.gnav{display:flex;gap:8px;margin-top:14px}.gnav .pill{width:56px;justify-content:center}
-.plan{background:var(--paper);border-radius:22px;padding:16px;border:1.5px solid var(--ink)}
-.plan img{height:auto;border-radius:10px}
-/* contact */
+.addr h3{font:700 30px var(--fb);letter-spacing:-.03em;margin-bottom:6px}
+.hist{background:#f3ead8;color:var(--mpink2)}
+.tl{list-style:none;margin:56px 0 0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:clamp(96px,14vw,200px);top:0;bottom:0;border-left:1.5px dashed var(--mpink2);opacity:.35}
+.tl li{display:grid;grid-template-columns:clamp(80px,13vw,180px) minmax(0,1fr);gap:clamp(32px,4vw,56px);padding:0 0 46px;position:relative}
+.tl li::after{content:"";position:absolute;left:calc(clamp(96px,14vw,200px) - 7px);top:14px;width:14px;height:14px;border-radius:50%;background:var(--accent);border:2px solid #f3ead8}
+.tl .yr{font:800 clamp(30px,3.6vw,56px)/1 var(--fb);letter-spacing:-.05em;text-align:right}
+.tl .r{font:14px "Courier New",monospace;color:var(--accent);display:block;margin-bottom:4px}
+.tl h3{font:italic 400 clamp(28px,3vw,42px)/1 var(--fs);margin-bottom:10px}
+.tl .q{font:italic 21px/1.25 var(--fs);border-left:3px solid var(--accent);padding-left:14px;margin-top:12px}
+.triv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:20px}
+.triv div{background:#faf6ee;border-radius:20px;padding:22px;border:1.5px solid var(--mpink2)}
+.triv b{display:block;font:800 40px/1 var(--fb);letter-spacing:-.05em;margin-bottom:8px}
+@media(max-width:600px){.tl::before{left:8px}.tl li{grid-template-columns:1fr;gap:6px;padding-left:34px}.tl li::after{left:1px}.tl .yr{text-align:left}}
+.ten{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:16px;margin-top:48px}
+.ten article{border-radius:22px;padding:28px;display:flex;flex-direction:column;min-height:380px;position:relative;overflow:hidden}
+.ten p{font-size:15.5px}
+.ten .links{margin-top:auto;padding-top:20px;display:flex;flex-wrap:wrap;gap:8px}
+.ten .links a{min-height:40px;display:inline-flex;align-items:center;padding:0 16px;text-decoration:none;font-size:14px}
+.t-prym{background:var(--pink);color:var(--mpink2)}
+.t-prym h3{font:700 44px/.95 var(--fb);letter-spacing:-.05em;margin:10px 0}
+.t-prym .tg{font:italic 26px/1.05 var(--fs);margin-bottom:12px}
+.t-prym .k{font:15px "Courier New",monospace;color:var(--accent)}
+.t-prym .links a{background:#f4efe8;border-radius:999px;font-family:"Courier New",monospace}
+.t-matic{background:var(--cyan);color:var(--slate);font-family:var(--fp)}
+.t-matic h3{font:600 40px/1 var(--fp);letter-spacing:-.02em;margin:10px 0}
+.t-matic h3 span{color:var(--mblue)}
+.t-matic .tg{font:600 18px/1.3 var(--fp);color:#fff;margin-bottom:12px}
+.t-matic .k{font:600 13px var(--fp);color:#fff}
+.t-matic .links a{background:#fff;border-radius:999px;font-weight:600;color:var(--slate)}
+.t-ghost{background:var(--black);color:#f5f5f5;border:1px solid #262626}
+.t-ghost::before{content:"";position:absolute;right:-40%;top:-40%;width:120%;height:120%;background:radial-gradient(circle,rgba(255,106,0,.35),transparent 60%);pointer-events:none}
+.t-ghost>*{position:relative}
+.t-ghost h3{font:700 44px/1 var(--fg);letter-spacing:-.04em;margin:10px 0}
+.t-ghost .tg{font:700 20px/1.2 var(--fg);margin-bottom:12px}
+.t-ghost .k{font:500 12px var(--fi);letter-spacing:.14em;text-transform:uppercase;color:#a8a8a8}
+.t-ghost p{color:#d8d8d8}
+.t-ghost .links a{background:var(--orange);color:#000;border-radius:999px;font-weight:500}
+.t-pix{background:var(--paper);color:var(--ink);border:1px solid var(--line)}
+.t-pix::after{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,#d946ef,var(--coral),var(--amber))}
+.t-pix h3{font:400 34px/1 var(--fx);text-transform:uppercase;margin:10px 0}
+.t-pix .tg{font:400 20px/1.05 var(--fx);text-transform:uppercase;color:var(--coral);margin-bottom:12px}
+.t-pix .k{font:500 12px var(--fm);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.t-pix .links a{background:var(--pblue);color:var(--paper);border-radius:8px;font:500 13px var(--fm);letter-spacing:.06em;text-transform:uppercase}
+video{width:100%;border-radius:16px;display:block;background:#000}
+.gal{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;margin-top:36px;scrollbar-width:thin}
+.gal figure{flex:0 0 min(76vw,320px);height:430px;margin:0;scroll-snap-align:start;border-radius:4px;overflow:hidden;position:relative}
+.gal figcaption{position:absolute;left:10px;bottom:10px;background:rgba(17,17,16,.6);color:#fff;font:500 12px var(--fm);letter-spacing:.1em;text-transform:uppercase;padding:6px 10px;border-radius:4px}
+.gnav{display:flex;gap:8px;margin-top:14px}.gnav button{width:52px;height:44px;border:1px solid var(--ink);border-radius:8px;font:500 16px var(--fm)}
+.plan{background:#fff;border-radius:24px;padding:16px}
+.plan img{height:auto;border-radius:12px}
 .terms{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:30px 0}
-.terms div{border-top:1.5px solid var(--ink);padding-top:10px;font-weight:700;font-size:19px;letter-spacing:-.02em}
-.terms span{display:block;font:400 14px var(--fm)}
+.terms div{border-top:1px solid #333;padding-top:12px;font:700 20px var(--fg);letter-spacing:-.02em}
+.terms span{display:block;font:500 12px var(--fi);letter-spacing:.14em;text-transform:uppercase;color:#a8a8a8;margin-bottom:4px}
 form{display:grid;gap:14px}
-label{font:400 15px var(--fm);display:grid;gap:6px}
-input,select,textarea{font:400 17px var(--fd);padding:12px 16px;border-radius:14px;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);min-height:48px;width:100%}
+label{font:500 12px var(--fi);letter-spacing:.14em;text-transform:uppercase;display:grid;gap:8px;color:#a8a8a8}
+input,select,textarea{font:400 17px var(--fi);padding:12px 16px;border-radius:12px;border:1px solid #333;background:#141414;color:#f5f5f5;min-height:50px;width:100%;letter-spacing:0;text-transform:none}
 .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
-.ok{background:var(--ink);color:var(--paper);border-radius:16px;padding:16px 18px;display:none;font-family:var(--fm);font-size:15px}
-footer{background:var(--ink);color:var(--paper);padding:56px 0 40px}
-footer .wrap{display:flex;flex-wrap:wrap;gap:28px;justify-content:space-between;align-items:end}
-footer .say{font-size:clamp(26px,3vw,44px)}
-/* file / dialog windows */
+.ok{border:1px solid var(--orange);color:#f5f5f5;border-radius:12px;padding:16px;display:none}
+footer{background:var(--paper);padding:40px 0 30px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center;font:400 13px/1.8 var(--fm);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+footer .logo b{color:var(--ink)}
 .win{position:fixed;inset:0;z-index:80;display:none;place-items:center;padding:16px}
 .win.open{display:grid}
-.win__scrim{position:absolute;inset:0;background:rgba(32,30,31,.55)}
-.win__box{position:relative;background:var(--paper);border-radius:18px;width:min(560px,100%);max-height:90svh;display:flex;flex-direction:column;overflow:hidden;border:1.5px solid var(--ink)}
-.win__bar{display:flex;align-items:center;gap:14px;padding:12px 16px;background:var(--ink);color:var(--paper);font:400 15px var(--fm)}
-.win__bar span{margin-right:auto}
-.win__bar button{min-height:36px;padding:0 6px}
-.win__in{padding:26px;overflow:auto}
-.win pre{margin:0;white-space:pre-wrap;font:400 15px/1.55 var(--fm)}
-#fileWin .win__box{width:min(760px,100%)}
-.err{color:var(--tomato);font:400 14px var(--fm);min-height:1.2em}
-/* history timeline */
-.hist{background:var(--card)}
-.tl{list-style:none;margin:56px 0 0;padding:0;position:relative}
-.tl::before{content:"";position:absolute;left:clamp(96px,14vw,200px);top:0;bottom:0;border-left:1.5px dashed var(--ink);opacity:.35}
-.tl li{display:grid;grid-template-columns:clamp(80px,13vw,180px) minmax(0,1fr);gap:clamp(32px,4vw,56px);padding:0 0 46px;position:relative}
-.tl li::after{content:"";position:absolute;left:calc(clamp(96px,14vw,200px) - 7px);top:14px;width:14px;height:14px;border-radius:50%;background:var(--accent);border:2px solid var(--card)}
-.tl .yr{font-weight:800;font-size:clamp(30px,3.6vw,56px);letter-spacing:-.05em;line-height:1;text-align:right}
-.tl .who2{font:400 14px var(--fm);color:var(--accent);display:block;margin-bottom:4px}
-.tl h3{font-family:var(--fs);font-style:italic;font-weight:400;font-size:clamp(28px,3vw,42px);line-height:1;margin-bottom:10px}
-.tl p{max-width:40em}
-.tl .q{font-family:var(--fs);font-style:italic;font-size:21px;line-height:1.25;border-left:3px solid var(--accent);padding-left:14px;margin-top:12px}
-.trivia{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:20px}
-.trivia div{background:var(--paper);border-radius:20px;padding:22px;border:1.5px solid var(--ink)}
-.trivia b{display:block;font-weight:800;font-size:40px;letter-spacing:-.05em;line-height:1;margin-bottom:8px}
-@media(max-width:600px){.tl::before{left:8px}.tl li{grid-template-columns:1fr;gap:6px;padding-left:34px}.tl li::after{left:1px}.tl .yr{text-align:left}}
-/* portal */
+.win__scrim{position:absolute;inset:0;background:rgba(17,17,16,.55)}
+.win__box{position:relative;background:var(--paper);border-radius:12px;width:min(480px,100%);overflow:hidden}
+.win__box>.rainbow{height:4px}
+.win__in{padding:30px}
+.win label{color:var(--mute)}
+.win input{background:#fff;color:var(--ink);border-color:var(--line)}
+.close{position:absolute;right:8px;top:12px;width:44px;height:44px;font:500 20px var(--fm)}
+.err{color:var(--coral);font:500 13px var(--fm);min-height:1.2em}
 #portal{display:none}
 body.in #site{display:none}body.in #portal{display:block}
-.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:20px;margin-top:40px}
-.panel{background:var(--paper);color:var(--ink);border-radius:22px;padding:26px}
-.panel h2{font-weight:700;font-size:32px;letter-spacing:-.035em;margin-bottom:10px}
-.panel .elist li{border-top:1px dashed rgba(32,30,31,.3)}
-.panel .elist .dt{color:var(--accent)}
-.kv{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;border-top:1px dashed rgba(32,30,31,.3);padding:11px 0;font-size:15.5px}
-.kv b{font-weight:700}
-.offer{border-top:1px dashed rgba(32,30,31,.3);padding:14px 0}
-.offer h3{font-family:var(--fs);font-style:italic;font-weight:400;font-size:28px;line-height:1}
-.offer p{font-size:15px;margin:6px 0 8px}
-.code{font:400 14px var(--fm);background:var(--yellow);padding:4px 10px;border-radius:999px}
-.sample{font:400 13px var(--fm);opacity:.7;margin-top:10px}
-.rsvp{margin-top:10px;height:38px;font-size:14px}
-.rsvp.on{background:var(--mint);border-color:var(--mint)}
-/* reveal */
-.rv{opacity:0;transform:translateY(28px);transition:opacity 1s var(--ease),transform 1.2s var(--ease)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:18px}
+.panel{border-radius:22px;padding:28px}
+.panel h2{margin-bottom:12px}
+.kv{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;border-top:1px solid rgba(0,0,0,.12);padding:11px 0;font-size:15.5px}
+.kv b{font-weight:600}
+.offer{border-top:1px solid #e6eef6;padding:14px 0}
+.offer h3{font:600 21px var(--fp)}
+.offer p{font-size:15px;margin:4px 0 8px}
+.code{font:500 13px var(--fm);background:var(--myellow);color:var(--slate);padding:4px 10px;border-radius:999px}
+.sample{font:500 12px var(--fm);letter-spacing:.08em;text-transform:uppercase;opacity:.65;margin-top:12px}
+.rsvp{margin-top:10px;min-height:40px;padding:0 18px;font-size:14px}
+.rsvp.on{background:var(--mgreen)}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform 1.1s var(--ease)}
 .rv.on{opacity:1;transform:none}
-.circ.rv{opacity:1;transform:none;transition:clip-path 1.4s var(--ease)}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv,.circ.rv{opacity:1;transform:none;clip-path:none;transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}}
 </style>
 </head>
 <body>
-
-<header class="hud">
-  <div class="hud__l">
-    <a class="mark" href="#top" aria-label="Till toppen"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#f3ead8" stroke="#201e1f" stroke-width="1.5"/><path d="M10 32 C 20 18, 44 18, 54 32 C 44 46, 20 46, 10 32 Z" fill="#fff" stroke="#201e1f" stroke-width="1.5"/><circle id="iris" cx="32" cy="32" r="8" fill="#0b41c2"/><circle id="pupil" cx="32" cy="32" r="3.2" fill="#201e1f"/></svg></a>
-    <button class="pill solid" id="fileBtn" type="button">AVANTGARDET<span class="md" style="color:inherit">.md</span><i class="d"></i></button>
-    <span class="pill crumbp" id="crumb"><span class="md" style="color:inherit;opacity:.55">##</span> <span id="crumbT">norra hamngatan</span></span>
-  </div>
-  <div class="hud__r">
-    <button class="pill hide-s" type="button" data-login id="loginBtn">logga in</button>
-    <button class="pill yel" type="button" id="idxBtn" aria-expanded="false">index ☰</button>
-  </div>
-</header>
-
-<nav class="idx" aria-label="Index"><ol id="idxList"></ol></nav>
+<div class="rainbow"></div>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#top" aria-label="Avantgardet, till toppen"><span class="sq"><i></i><i></i><i></i><i></i></span><b>AVANTGARDET</b></a>
+  <nav class="main"><a href="#hyra">Hyra</a><a href="#event">Event</a><a href="#historia">Historia</a><a href="#vi">Vi är</a><a href="#kontakt">Kontakt</a></nav>
+  <button class="login" type="button" data-login id="loginBtn">Logga in</button>
+  <a class="btn bl" href="#kontakt">Boka visning →</a>
+</div></header>
 
 <div id="site">
 <main>
-<section class="hero wrap" id="top" data-c="norra hamngatan">
-  <div class="g">
+<section class="hero" id="top"><div class="wrap">
+  <p class="lbl rv">Kollektivt kontor · Norra Hamngatan 14 &amp; 6 · Göteborg</p>
+  <h1 class="x rv">Ett eget rum.<br><em>En plats i huset.</em></h1>
+  <div class="row">
+    <div class="ph rv"><img src="img/nh14.jpg" alt="Norra Hamngatan 14 vid Stora Hamnkanalen, speglat i vattnet" style="object-position:50% 40%"><span>Norra Hamngatan 14</span></div>
     <div class="rv">
-      <span class="crumb">&gt; avantgardet · norra hamngatan 14 &amp; 6 · göteborg</span>
-      <h1 class="big">Ett eget rum.<br>En plats i huset<span class="dot">.</span></h1>
-      <p class="lead" style="margin-top:26px">Avantgardet är ett kollektivt kontor i ett 1700-talshus vid Stora Hamnkanalen. Hyr ett eget kontorsrum eller en flexplats, och bli en del av ett hus där det <span class="serif">händer saker</span>.</p>
-      <div class="ctas"><a class="pill solid" href="#kontakt">boka visning →</a><a class="pill" href="#hyra">se erbjudandet</a></div>
-    </div>
-    <div class="phw rv"><div class="ph"><img src="img/nh14.jpg" alt="Norra Hamngatan 14 vid Stora Hamnkanalen, speglat i vattnet" style="object-position:50% 42%"></div><a class="stamp" href="#event" id="stamp"></a></div>
-  </div>
-</section>
-
-<section class="scene ink" id="om" data-c="avantgardet">
-  <div class="wrap">
-    <h2 class="md2 rv"><span class="md">##</span> varför avantgardet</h2>
-    <div class="word rv">AVANTGARDET<span class="dot">.</span></div>
-    <p class="term rv" style="margin:14px 0 34px">&gt; av franskans avant-garde, ”förtrupp”.</p>
-    <div class="split" style="align-items:start">
-      <p class="say rv">Personer, verk och rörelser som är experimentella, nyskapande och ligger före sin tid.</p>
-      <div class="rv">
-        <p class="lead" style="color:#c9c2b8">Inom konst, kultur, mode och politik har avantgardet alltid brutit normer och utmanat det etablerade. Det är så vi vill arbeta på Norra Hamngatan: en förtrupp inom tech och ingenjörskap, i ett hus som stod färdigt 1753.</p>
-        <p class="lead" style="margin-top:18px">Det nya, <span class="serif">i det gamla</span>.</p>
-      </div>
-    </div>
-    <div class="term rv" style="margin:56px 0 0">&gt; ett kollektivt kontor.<br>&gt; drivs av matic tribe och miss prym.<br>&gt; adress: norra hamngatan 14, göteborg<b>▌</b></div>
-<div class="facts">
-      <div class="rv"><b>220 m²</b><span>möblerade gemensamma ytor</span></div>
-      <div class="rv"><b>2</b><span>konferensrum, stort och litet</span></div>
-      <div class="rv"><b>1</b><span>terrass under bar himmel</span></div>
-      <div class="rv"><b>17</b><span>rum till, med option</span></div>
+      <p class="lead">Avantgardet är ett kollektivt kontor i ett 1700-talshus vid Stora Hamnkanalen. Hyr ett eget kontorsrum eller en flexplats, och bli en del av ett hus där det händer saker.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn bl" href="#kontakt">Boka visning →</a><a class="btn ln" href="#hyra" style="border-radius:8px;font:500 14px var(--fm);letter-spacing:.06em;text-transform:uppercase">Se erbjudandet</a></div>
+      <p class="meta">15 000 kr/mån · eget rum<br>220 m² gemensamma ytor<br>byggt 1753 · byggnadsminne</p>
+      <a class="nextev" href="#event" id="nextev"></a>
     </div>
   </div>
-</section>
+</div></section>
 
-<section class="scene green" id="hyra" data-c="hyra">
+<section class="dark" id="om"><div class="wrap">
+  <p class="lbl rv">Varför Avantgardet</p>
+  <h2 class="g word rv">AVANT<span class="grad">GARDET.</span></h2>
+  <p class="rv" style="font:400 15px var(--fm);color:#a8a8a8;margin:18px 0 44px">av franskans avant-garde, ”förtrupp”</p>
+  <div class="two">
+    <p class="def rv">Personer, verk och rörelser som är <span class="grad">experimentella, nyskapande</span> och ligger före sin tid.</p>
+    <div class="rv">
+      <p style="font-size:19px">Inom konst, kultur, mode och politik har avantgardet alltid brutit normer och utmanat det etablerade. Det är så vi vill arbeta på Norra Hamngatan: en förtrupp inom tech, AI och ingenjörskap, i ett hus som stod färdigt 1753.</p>
+      <p class="g" style="font-size:26px;margin-top:20px;color:#f5f5f5">Det nya, <span class="grad">i det gamla.</span></p>
+    </div>
+  </div>
+  <div class="stats">
+    <div class="rv"><b>220 m²</b><span>möblerade gemensamma ytor</span></div>
+    <div class="rv"><b>2</b><span>konferensrum, stort och litet</span></div>
+    <div class="rv"><b>1</b><span>terrass under bar himmel</span></div>
+    <div class="rv"><b>17</b><span>rum till, med option</span></div>
+  </div>
+</div></section>
+
+<section class="cyan" id="hyra">
+  <svg class="tri" style="right:-40px;top:-30px;width:min(46vw,520px)" viewBox="0 0 300 160" aria-hidden="true"><path d="M0 0h60L30 52z" fill="#fcd34d"/><path d="M60 0h60L90 52z" fill="#4664ea"/><path d="M30 52h60L60 0z" fill="#fb7f9a"/><path d="M120 0h60l-30 52z" fill="#7fd8a0"/><path d="M90 52h60L120 0z" fill="#3c5078"/><path d="M180 0h60l-30 52z" fill="#fb7f9a"/><path d="M150 52h60L180 0z" fill="#fcd34d"/><path d="M240 0h60l-30 52z" fill="#4664ea"/><path d="M210 52h60L240 0z" fill="#fff"/><path d="M90 52h60l-30 52z" fill="#fcd34d"/><path d="M150 52h60l-30 52z" fill="#4664ea"/><path d="M210 52h60l-30 52z" fill="#7fd8a0"/><path d="M180 104h60l-30-52z" fill="#fb7f9a"/><path d="M240 104h60l-30-52z" fill="#3c5078"/><path d="M210 104h60l-30 52z" fill="#fcd34d"/></svg>
   <div class="wrap">
-    <span class="crumb md rv">## hyra</span>
-    <h2 class="head rv">Välj din plats <span class="serif">(rum eller flex)</span><span class="dot">.</span></h2>
+    <p class="lbl rv">Hyra</p>
+    <h2 class="p2 rv">välj din plats<span class="br">.</span><br>rum eller flex<span class="br">.</span></h2>
     <div class="cards">
       <article class="card rv">
-        <div class="ph"><img src="img/rum1.jpg" alt="Kontorsrum med skrivbord, grön bankirlampa och spröjsade fönster"></div>
+        <div class="ph"><img src="img/rum-eget.jpg" alt="Eget kontorsrum med soffa, skrivbord och höj- och sänkbart bord vid fönstret"></div>
         <div class="b">
-          <span class="tag">### eget kontorsrum</span>
+          <span class="k">eget kontorsrum</span>
           <h3>Ett eget rum</h3>
           <div class="price">15 000 kr <small>/ mån exkl. moms</small></div>
-          <ul>
-            <li>Cirka 13 m², plats för 4–6 arbetsplatser</li>
-            <li>Tillgång till alla möblerade gemensamma ytor</li>
-            <li>Du står själv för möbler i rummet och datautrustning</li>
-            <li>Exakt rum bekräftas vid visning</li>
-          </ul>
-          <a class="pill solid" href="#kontakt" data-pick="Eget kontorsrum">boka visning →</a>
+          <ul><li>Cirka 13 m², plats för 4–6 arbetsplatser</li><li>Tillgång till alla möblerade gemensamma ytor</li><li>Du står själv för möbler i rummet och datautrustning</li><li>Exakt rum bekräftas vid visning</li></ul>
+          <a class="btn" href="#kontakt" data-pick="Eget kontorsrum">Boka visning →</a>
         </div>
       </article>
       <article class="card rv">
-        <div class="ph"><img src="img/lounge.jpg" alt="Lounge med soffa och runt bord vid fönstret"></div>
+        <div class="ph"><img src="img/langbord.jpg" alt="Långt gemensamt bord med stolar och en skärm på väggen"></div>
         <div class="b">
-          <span class="tag">### flexplats</span>
+          <span class="k">flexplats</span>
           <h3>En plats i gemenskapen</h3>
           <div class="price">Pris på förfrågan</div>
-          <ul>
-            <li>Jobba i husets gemensamma miljöer</li>
-            <li>Kök, kaffe, kylda drycker och Wi‑Fi</li>
-            <li>Tillgång till konferensrum och terrass</li>
-            <li>Inbjudan till husets event</li>
-          </ul>
-          <a class="pill solid" href="#kontakt" data-pick="Flexplats">anmäl intresse →</a>
+          <ul><li>Jobba i husets gemensamma miljöer</li><li>Kök, kaffe, kylda drycker och Wi‑Fi</li><li>Tillgång till konferensrum och terrass</li><li>Inbjudan till husets event</li></ul>
+          <a class="btn" href="#kontakt" data-pick="Flexplats">Anmäl intresse →</a>
         </div>
       </article>
       <article class="card rv">
-        <div class="ph"><img src="img/konferens.jpg" alt="Konferensrum med ovalt bord vid fönster"></div>
+        <div class="ph"><img src="img/konferens2.jpg" alt="Konferensrum med långbord, matta och taklampa"></div>
         <div class="b">
-          <span class="tag">### ingår i hyran</span>
+          <span class="k">ingår i hyran</span>
           <h3>Möten och samtal</h3>
           <div class="price">Ingår</div>
-          <ul>
-            <li>Ett stort och ett litet möblerat konferensrum</li>
-            <li>Inredda för möten, samtal och presentationer</li>
-            <li>Lounge och väntplats för att ta emot besök</li>
-            <li>Terrass för en kopp kaffe i friska luften</li>
-          </ul>
-          <a class="pill" href="#ingar">allt som ingår</a>
+          <ul><li>Ett stort och ett litet möblerat konferensrum</li><li>Inredda för möten, samtal och presentationer</li><li>Lounge och väntplats för att ta emot besök</li><li>Terrass för en kopp kaffe i friska luften</li></ul>
+          <a class="btn ghost" href="#ingar">Allt som ingår</a>
         </div>
       </article>
     </div>
   </div>
 </section>
 
-<section class="scene yellow" id="ingar" data-c="det här ingår">
-  <div class="wrap split">
+<section id="ingar"><div class="wrap side">
+  <div>
+    <p class="lbl rv" style="color:var(--coral)">Det här ingår</p>
+    <h2 class="x pxh rv">Allt för<br><em>arbetsdagen.</em></h2>
+    <div class="inc" id="inc"></div>
+  </div>
+  <div class="frame rv"><img src="img/terrass.jpg" alt="Terrassen med bord och stolar mot en gul stenfasad"></div>
+</div></section>
+
+<section class="dark" id="event"><div class="wrap">
+  <p class="lbl rv">Event i huset</p>
+  <h2 class="g rv" style="font-size:clamp(40px,6vw,96px)">Det händer saker <span class="grad">här.</span></h2>
+  <p class="rv" style="font-size:19px;margin-top:18px">Frukostar, kvällssamtal, nätverksträffar och löparluncher på Norra Hamngatan. Som hyresgäst är du alltid inbjuden.</p>
+  <figure class="rv" style="margin:44px 0 0;border-radius:24px;overflow:hidden;aspect-ratio:16/8;position:relative"><img src="img/gemenskap.jpg" alt="Hyresgäster och gäster samlade runt det stora bordet" style="object-position:50% 55%"><figcaption style="position:absolute;left:16px;bottom:16px;background:rgba(10,10,10,.7);color:#f5f5f5;font:500 12px var(--fi);letter-spacing:.14em;text-transform:uppercase;padding:8px 12px;border-radius:999px">En kväll kring det stora bordet</figcaption></figure>
+  <div class="evg">
+    <div class="feat rv" id="feat"></div>
+    <div class="rv">
+      <p class="lbl" style="margin-bottom:6px">Har varit</p>
+      <ul class="elist" id="past"></ul>
+      <p class="src">källa: <a href="https://missprym.tech/event/">missprym.tech/event</a> · hämtat 12 dec 2026</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="prym" id="huset"><div class="wrap">
+  <div class="two" style="align-items:center">
     <div>
-      <span class="crumb md rv">## det här ingår</span>
-      <h2 class="head rv">Allt för arbetsdagen<span class="dot">.</span></h2>
-      <p class="lead rv">Samtliga gemensamma utrymmen är inredda och möblerade. Gemensamma funktioner ingår i hyran.</p>
-      <div class="inc" id="inc"></div>
+      <span class="cm rv">## en adress med historia</span>
+      <div class="year rv">1753<span class="dot">.</span></div>
+      <p class="rv" style="font-size:19px;margin-top:24px">Huset på Norra Hamngatan 14 uppfördes för handelskvinnan Brigitta Sahlgren. Den bevarade 1700-talsbyggnaden bär på en lång historia av handel, konst och stadsliv. Under slutet av 1700-talet fanns Gustaf Adolf Sparres betydande konstsamling här.</p>
     </div>
-    <div class="circ rv"><img src="img/terrass.jpg" alt="Terrassen med bord och stolar mot en gul stenfasad"></div>
+    <div class="circ rv"><img src="img/huset.jpg" alt="Sahlgrenska huset och Tyska kyrkans torn vid kanalen"></div>
   </div>
-</section>
-
-<section class="scene cobalt" id="event" data-c="det händer saker">
-  <div class="wrap">
-    <span class="crumb md rv" style="color:var(--yellow)">## event i huset</span>
-    <h2 class="head rv">Det händer saker <span class="serif">här</span><span class="dot">.</span></h2>
-    <p class="lead rv">Frukostar, kvällssamtal, nätverksträffar och löparluncher på Norra Hamngatan. Som hyresgäst är du alltid inbjuden.</p>
-    <div class="evg">
-      <div class="feat rv" id="feat"></div>
-      <div class="rv">
-        <h3 class="mono" style="margin-bottom:8px">### har varit</h3>
-        <ul class="elist" id="past"></ul>
-        <p class="mono" style="margin-top:16px;font-size:14px;opacity:.8">&gt; källa: <a href="https://missprym.tech/event/">missprym.tech/event</a>, hämtat 12 dec 2026</p>
-      </div>
-    </div>
+  <div class="addr">
+    <article class="rv"><div class="ph"><img src="img/fasad.jpg" alt="Fasaden på Norra Hamngatan 14"></div><div class="b"><h3>Norra Hamngatan 14</h3><p>Avantgardet. Kontorsrummen, de gemensamma ytorna, konferensrummen och terrassen. Härifrån startar också husets löparlunch.</p></div></article>
+    <article class="rv"><div class="ph"><img src="img/matic.jpg" alt="Rum med gul neonskylt och växt i fönstret"></div><div class="b"><h3>Norra Hamngatan 6</h3><p>Miss Prym. Här har nätverksträffarna med Kyuritian och sommarfesten hållits. Två adresser längs samma kaj, <span class="s">en gemenskap</span>.</p></div></article>
   </div>
-</section>
+</div></section>
 
-<section class="scene pinkbg" id="huset" data-c="en adress med historia">
-  <div class="wrap">
-    <div class="split">
-      <div>
-        <span class="crumb md rv">## en adress med historia</span>
-        <div class="year rv">1753<span class="dot">.</span></div>
-        <p class="lead rv" style="margin-top:24px">Huset på Norra Hamngatan 14 uppfördes för handelskvinnan Brigitta Sahlgren. Den bevarade 1700-talsbyggnaden bär på en lång historia av handel, konst och stadsliv. Under slutet av 1700-talet fanns Gustaf Adolf Sparres betydande konstsamling här.</p>
-        <p class="mono rv" style="margin-top:18px;font-size:14px">&gt; källor: wikipedia, svenskt kvinnobiografiskt lexikon, higab</p>
-      </div>
-      <div class="circ rv"><img src="img/huset.jpg" alt="Sahlgrenska huset och Tyska kyrkans torn vid kanalen"></div>
-    </div>
-    <div class="two">
-      <div class="addr rv"><div class="ph"><img src="img/nh14.jpg" alt="Fasaden på Norra Hamngatan 14 vid kanalen" style="object-position:50% 25%"></div><div class="b">
-        <h3>Norra Hamngatan 14</h3>
-        <p>Avantgardet. Kontorsrummen, de gemensamma ytorna, konferensrummen och terrassen. Härifrån startar också husets löparlunch.</p>
-      </div></div>
-      <div class="addr rv"><div class="ph"><img src="img/matic.jpg" alt="Rum med gul neonskylt och växt i fönstret"></div><div class="b">
-        <h3>Norra Hamngatan 6</h3>
-        <p>Miss Prym. Här har nätverksträffarna med Kyuritian och sommarfesten hållits. Två adresser längs samma kaj, <span class="serif">en gemenskap</span>.</p>
-      </div></div>
-    </div>
+<section class="hist" id="historia"><div class="wrap">
+  <span class="cm rv">## människorna i huset</span>
+  <h2 class="bh rv">Tre sekler på <span class="s">samma adress</span><span class="dot">.</span></h2>
+  <p class="rv" style="font-size:19px;margin-top:18px">Rådmän, köpmän, en kommerserådinna, en greve med Sveriges näst förnämsta konstsamling, vinhandlare och stadens tjänstemän. Det här är några av dem som har bott och arbetat på Norra Hamngatan 14 före oss.</p>
+  <ol class="tl" id="tl"></ol>
+  <div class="triv">
+    <div class="rv"><b>1733</b>Enligt traditionen dracks den första punschen i Sverige här, på arrak som Ostindiska kompaniets skepp Friedericus Rex Sueciae fört hem.</div>
+    <div class="rv"><b>9</b>fönsteraxlar mot Norra Hamngatan, i gult flensburgertegel som matchar grannen Ostindiska huset.</div>
+    <div class="rv"><b>3</b>paradrum på våningen en trappa upp: röda, blå och gula förmaket, i rokoko och gustaviansk stil.</div>
   </div>
-</section>
+  <p class="rv" style="font:14px 'Courier New',monospace;margin-top:28px">&gt; källor: <a href="https://www.higab.se/vara-hus/sahlgrenska-huset/">higab.se</a> och <a href="https://sv.wikipedia.org/wiki/Sahlgrenska_huset">sv.wikipedia.org/wiki/Sahlgrenska_huset</a>, lästa 12 dec 2026. huset ägs och förvaltas av higab.</p>
+</div></section>
 
-<section class="scene hist" id="historia" data-c="människorna i huset">
-  <div class="wrap">
-    <span class="crumb md rv">## människorna i huset</span>
-    <h2 class="head rv">Tre sekler på <span class="serif">samma adress</span><span class="dot">.</span></h2>
-    <p class="lead rv">Rådmän, köpmän, en kommerserådinna, en greve med Sveriges näst förnämsta konstsamling, vinhandlare och stadens tjänstemän. Det här är några av dem som har bott och arbetat på Norra Hamngatan 14 före oss.</p>
-    <ol class="tl" id="tl"></ol>
-    <div class="trivia">
-      <div class="rv"><b>1733</b>Enligt traditionen dracks den första punschen i Sverige här, på arrak som Ostindiska kompaniets skepp Friedericus Rex Sueciae fört hem.</div>
-      <div class="rv"><b>9</b>fönsteraxlar mot Norra Hamngatan, i gult flensburgertegel som matchar grannen Ostindiska huset.</div>
-      <div class="rv"><b>3</b>paradrum på våningen en trappa upp: röda, blå och gula förmaket, i rokoko och gustaviansk stil.</div>
-    </div>
-    <p class="mono rv" style="margin-top:28px;font-size:14px">&gt; källor: <a href="https://www.higab.se/vara-hus/sahlgrenska-huset/">higab.se</a> och <a href="https://sv.wikipedia.org/wiki/Sahlgrenska_huset">sv.wikipedia.org/wiki/Sahlgrenska_huset</a>, lästa 12 dec 2026. huset ägs och förvaltas av higab.</p>
-  </div>
-</section>
-
-<section class="scene ink" id="vi" data-c="vi är i dag">
-  <div class="wrap">
-    <span class="crumb md rv">## vi är i dag</span>
-    <h2 class="head rv">Vi är <span class="serif">i dag</span><span class="dot">.</span></h2>
-    <p class="lead rv" style="color:#c9c2b8">Fyra bolag inom tech, AI och ingenjörskap under samma tak. Det är de du delar kök, terrass och event med.</p>
-    <div class="ten" id="ten"></div>
-    <div class="split" style="margin-top:72px">
-      <div>
-        <h3 class="mono rv" style="margin-bottom:10px">### plats för goda initiativ</h3>
-        <p class="say rv" style="font-size:clamp(26px,3vw,44px)">Vi har även erbjudit plats i huset pro bono till bland andra Terrafem och Women in Tech.</p>
-      </div>
-      <video class="rv" controls preload="none" poster="img/film-poster.jpg" playsinline><source src="img/film.mp4" type="video/mp4"></video>
-    </div>
-  </div>
-</section>
-
-<section class="scene" id="miljoer" data-c="detaljer">
-  <div class="wrap">
-    <span class="crumb md rv">## kontorets miljöer</span>
-    <h2 class="head rv">Detaljer som ger rummen <span class="serif">karaktär</span><span class="dot">.</span></h2>
-    <div class="gal" id="gal"></div>
-    <div class="gnav"><button class="pill" data-g="-1" aria-label="Föregående bild">←</button><button class="pill" data-g="1" aria-label="Nästa bild">→</button></div>
-  </div>
-</section>
-
-<section class="scene mint" id="planen" data-c="planlösning">
-  <div class="wrap split">
-    <div class="plan rv"><img src="img/planritning.jpg" alt="Planritning över hela kontorsmiljön"></div>
+<section id="vi"><div class="wrap">
+  <p class="lbl rv">Vi är i dag</p>
+  <h2 class="x pxh rv">Fyra bolag.<br><em>Ett hus.</em></h2>
+  <p class="rv" style="font-size:19px;margin-top:18px;color:var(--ink2)">Tech, AI och ingenjörskap under samma tak. Det är de du delar kök, terrass och event med, och den här sajten lånar sin stil från dem alla.</p>
+  <div class="ten" id="ten"></div>
+  <div class="side" style="margin-top:80px">
+    <video class="rv" controls preload="none" poster="img/film-poster.jpg" playsinline><source src="img/film.mp4" type="video/mp4"></video>
     <div>
-      <span class="crumb md rv">## planlösning</span>
-      <h2 class="head rv">Rum i olika <span class="serif">storlekar</span><span class="dot">.</span></h2>
-      <p class="lead rv">Rum i olika storlekar runt de gemensamma ytorna. Rum 324 och 325 är uthyrda, övriga rum erbjuds enligt aktuell tillgänglighet.</p>
+      <p class="lbl rv" style="color:var(--coral)">Plats för goda initiativ</p>
+      <p class="rv" style="font:400 clamp(22px,2.2vw,32px)/1.1 var(--fx);text-transform:uppercase">Vi har även erbjudit plats i huset pro bono till bland andra Terrafem och Women in Tech.</p>
     </div>
   </div>
-</section>
-
-<section class="scene" id="kontakt" data-c="boka visning">
-  <div class="wrap split" style="align-items:start">
+  <div class="side" style="margin-top:64px;grid-template-columns:minmax(0,5fr) minmax(0,7fr)">
     <div>
-      <span class="crumb md rv">## boka visning</span>
-      <h2 class="head rv">Välkommen till <span class="serif">Norra Hamngatan</span><span class="dot">.</span></h2>
-      <p class="lead rv">Kom förbi, så visar vi vilka rum och platser som är lediga just nu.</p>
-      <div class="terms rv">
-        <div><span>betalning</span>Månadsvis i förskott</div>
-        <div><span>uppsägningstid</span>3 månader</div>
-        <div><span>tillträde</span>Enligt överenskommelse</div>
-      </div>
-      <p class="mono rv" style="font-size:14px">&gt; el, värme och fastighetsskatt ingår. priser exkl. moms.</p>
+      <p class="lbl rv" style="color:#d6338a">Vi stöttar Faktum</p>
+      <p class="rv" style="font:400 clamp(22px,2.2vw,32px)/1.1 var(--fx);text-transform:uppercase">Stolta <em style="font-style:normal;color:#d6338a">Faktumpartners.</em></p>
+      <p class="rv" style="margin-top:16px;color:var(--ink2)">Vi vill vara med och bekämpa fattigdom, utanförskap och hemlöshet. Därför stöttar vi Faktum, gatutidningen som sedan 2001 arbetar för en gemenskap där alla har ett hem, en inkomst och ett värdigt liv.</p>
     </div>
-    <form id="lead" class="rv">
-      <div class="row"><label>namn<input id="fName" required autocomplete="name"></label><label>företag<input id="fOrg" autocomplete="organization"></label></div>
-      <div class="row"><label>e‑post<input id="fMail" type="email" required autocomplete="email"></label><label>telefon<input id="fTel" type="tel" autocomplete="tel"></label></div>
-      <label>jag är intresserad av<select id="fWhat"><option>Eget kontorsrum</option><option>Flexplats</option><option>Vet inte än</option></select></label>
-      <label>meddelande<textarea id="fMsg" rows="3" placeholder="Hur många är ni, och när vill ni flytta in?"></textarea></label>
-      <button class="pill solid" type="submit" style="justify-self:start">skicka intresseanmälan →</button>
-      <div class="ok" id="ok" role="status"></div>
-    </form>
+    <div class="rv" style="background:#eeeeec;border-radius:4px;padding:clamp(16px,3vw,32px);display:grid;place-items:center"><img src="img/faktum.jpg" alt="Affisch: Faktumpartner, Vi stöttar Faktum" style="width:min(100%,380px);height:auto"></div>
   </div>
-</section>
+</div></section>
+
+<section style="padding-top:0" id="miljoer"><div class="wrap">
+  <p class="lbl rv">Kontorets miljöer</p>
+  <h2 class="x pxh rv">Detaljer som ger<br><em>karaktär.</em></h2>
+  <div class="gal" id="gal"></div>
+  <div class="gnav"><button data-g="-1" aria-label="Föregående bild">←</button><button data-g="1" aria-label="Nästa bild">→</button></div>
+</div></section>
+
+<section class="cyan" id="planen"><div class="wrap side">
+  <div class="plan rv"><img src="img/plan-nh14.jpg" alt="Planritning över våningen, Nordstaden 11:1 Göteborg"></div>
+  <div>
+    <p class="lbl rv">Planlösning</p>
+    <h2 class="p2 rv">rum i olika storlekar<span class="br">.</span></h2>
+    <p class="rv" style="font:500 18px/1.6 var(--fp)">Rum i olika storlekar runt de gemensamma ytorna. Rum 324 och 325 är uthyrda, övriga rum erbjuds enligt aktuell tillgänglighet.</p>
+  </div>
+</div></section>
+
+<section class="dark" id="kontakt"><div class="wrap two">
+  <div>
+    <p class="lbl rv">Boka visning</p>
+    <h2 class="g rv" style="font-size:clamp(38px,5vw,80px)">Välkommen till <span class="grad">Norra Hamngatan.</span></h2>
+    <p class="rv" style="font-size:19px;margin-top:18px">Kom förbi, så visar vi vilka rum och platser som är lediga just nu.</p>
+    <div class="terms rv"><div><span>Betalning</span>Månadsvis i förskott</div><div><span>Uppsägning</span>3 månader</div><div><span>Tillträde</span>Enligt överenskommelse</div></div>
+    <p class="src rv">el, värme och fastighetsskatt ingår · priser exkl. moms</p>
+  </div>
+  <form id="lead" class="rv">
+    <div class="row"><label>Namn<input id="fName" required autocomplete="name"></label><label>Företag<input id="fOrg" autocomplete="organization"></label></div>
+    <div class="row"><label>E‑post<input id="fMail" type="email" required autocomplete="email"></label><label>Telefon<input id="fTel" type="tel" autocomplete="tel"></label></div>
+    <label>Intresserad av<select id="fWhat"><option>Eget kontorsrum</option><option>Flexplats</option><option>Vet inte än</option></select></label>
+    <label>Meddelande<textarea id="fMsg" rows="3" placeholder="Hur många är ni, och när vill ni flytta in?"></textarea></label>
+    <button class="btn or" type="submit" style="justify-self:start">Skicka intresseanmälan →</button>
+    <div class="ok" id="ok" role="status"></div>
+  </form>
+</div></section>
 </main>
+</div>
+
+<div id="portal">
+  <section class="dark" style="padding-bottom:60px"><div class="wrap">
+    <p class="lbl">För hyresgäster</p>
+    <h1 class="g" id="hello" style="font-size:clamp(44px,7vw,110px)">Välkommen in.</h1>
+    <p style="font-size:19px;margin-top:16px">Event, erbjudanden och allt du behöver veta om huset.</p>
+    <button class="btn ln" id="logout" type="button" style="margin-top:24px">Logga ut</button>
+  </div></section>
+  <section style="padding-top:40px"><div class="wrap"><div class="pgrid">
+    <div class="panel t-ghost"><h2 class="g" style="font-size:34px">Event i huset</h2><ul class="elist" id="pEvents"></ul></div>
+    <div class="panel" style="background:#fff;border:1px solid #e6eef6;color:var(--slate);font-family:var(--fp)"><h2 style="font:700 32px var(--fp)">Erbjudanden<span style="color:var(--cyan)">.</span></h2><div id="pOffers"></div><p class="sample">Exempelinnehåll, byts mot riktiga erbjudanden</p></div>
+    <div class="panel" style="background:#fff;border:1px solid var(--line)"><h2 class="x" style="font-size:26px">Bra att veta</h2><div id="pInfo"></div></div>
+    <div class="panel t-prym"><h2 class="bh" style="font-size:34px">Anslagstavlan<span class="dot">.</span></h2><div id="pBoard"></div><p class="sample">Exempelinnehåll</p></div>
+  </div></div></section>
+</div>
 
 <footer><div class="wrap">
-  <p class="say">Det här huset kommer att fyllas. <span class="dot">Det är meningen.</span></p>
-  <div class="mono">AVANTGARDET.md<br>norra hamngatan 14 &amp; 6, göteborg<br>matic tribe · miss prym</div>
-  <button class="pill" data-login type="button">hyresgäst? logga in →</button>
+  <a class="logo" href="#top"><span class="sq"><i></i><i></i><i></i><i></i></span><b>AVANTGARDET</b></a>
+  <span>Norra Hamngatan 14 &amp; 6 · Göteborg</span>
+  <span>Miss Prym · Matic Tribe · Ghostar · Pixpax</span>
+  <button class="login" type="button" data-login>Hyresgäst? Logga in →</button>
 </div></footer>
-</div>
-
-<!-- Hyresgästportal -->
-<div id="portal">
-  <section class="scene green" style="padding-bottom:40px" data-c="för hyresgäster">
-    <div class="wrap">
-      <span class="crumb md">## för hyresgäster</span>
-      <h1 class="big" id="hello">Välkommen in<span class="dot">.</span></h1>
-      <p class="lead" style="margin-top:18px">Event, erbjudanden och allt du behöver veta om huset.</p>
-      <div class="ctas"><button class="pill" id="logout" type="button">logga ut</button></div>
-    </div>
-  </section>
-  <section class="green" style="padding:1px 0 90px">
-    <div class="wrap"><div class="pgrid">
-      <div class="panel"><h2>Event i huset<span class="dot">.</span></h2><ul class="elist" id="pEvents"></ul></div>
-      <div class="panel" style="background:var(--yellow)"><h2>Erbjudanden<span class="dot">.</span></h2><div id="pOffers"></div><p class="sample">&gt; exempelinnehåll, byts mot riktiga erbjudanden</p></div>
-      <div class="panel"><h2>Bra att veta<span class="dot">.</span></h2><div id="pInfo"></div></div>
-      <div class="panel" style="background:var(--pink)"><h2>Anslagstavlan<span class="dot">.</span></h2><div id="pBoard"></div><p class="sample">&gt; exempelinnehåll</p></div>
-    </div></div>
-  </section>
-</div>
 
 <div class="win" id="loginWin" role="dialog" aria-modal="true" aria-label="Logga in">
   <div class="win__scrim" data-close></div>
-  <div class="win__box">
-    <div class="win__bar"><span>login.md</span><button type="button" data-close>stäng ✕</button></div>
+  <div class="win__box"><div class="rainbow"></div>
+    <button class="close" type="button" data-close aria-label="Stäng">✕</button>
     <div class="win__in">
-      <h2 class="head" style="font-size:44px">Logga in<span class="dot">.</span></h2>
-      <p class="mono" style="margin-bottom:18px">&gt; för dig som redan hyr på norra hamngatan</p>
+      <p class="lbl" style="color:var(--coral)">För hyresgäster</p>
+      <h2 class="x" style="font-size:40px;margin-bottom:20px">Logga in</h2>
       <form id="login">
-        <label>e‑post<input id="lMail" type="email" required autocomplete="email"></label>
-        <label>husets kod<input id="lCode" required autocomplete="off"></label>
+        <label>E‑post<input id="lMail" type="email" required autocomplete="email"></label>
+        <label>Husets kod<input id="lCode" required autocomplete="off"></label>
         <p class="err" id="lErr" role="alert"></p>
-        <button class="pill solid" type="submit" style="justify-self:start">logga in →</button>
-        <p class="mono" style="font-size:13.5px;opacity:.75">&gt; prototyp: valfri e‑post och koden NH14</p>
+        <button class="btn bl" type="submit" style="justify-self:start">Logga in →</button>
+        <p style="font:500 12px var(--fm);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)">Prototyp: valfri e‑post och koden NH14</p>
       </form>
     </div>
-  </div>
-</div>
-
-<div class="win" id="fileWin" role="dialog" aria-modal="true" aria-label="AVANTGARDET.md">
-  <div class="win__scrim" data-close></div>
-  <div class="win__box">
-    <div class="win__bar"><span>AVANTGARDET.md</span><button type="button" id="copy">kopiera</button><button type="button" data-close>stäng ✕</button></div>
-    <div class="win__in"><pre id="mdText"></pre></div>
   </div>
 </div>
 
@@ -503,18 +466,7 @@ const past=[
  {d:'26/5',t:'Digital tvilling: ett designteam',p:'Annika Dahlqvist demade sin digitala tvilling. Nätverksträff med Kyuritian på NH6.',url:EV},
  {d:'24/3',t:'Första nätverksträffen',p:'Den första nätverksträffen med Kyuritian, hos Miss Prym på Norra Hamngatan 6.',url:EV}];
 const inc=[['220 m² gemensam yta','Kök, konferensrum och tysta rum.'],['Möten och samtal','Ett stort och ett litet möblerat konferensrum.'],['Kök och kaffe','Kaffe och kylda drycker.'],['Lounge och service','Lounge, tre toaletter och skrivare.'],['Internet och drift','Wi‑Fi med god uppkoppling. El, värme och fastighetsskatt.'],['Städning och terrass','Städning och tillgång till uteterrassen.']];
-const gal=[['lounge','loungen'],['hornet','hörnet vid fönstret'],['soffa','soffa och konst'],['fonster','fönster mot kanalen'],['trappa','trapphuset'],['vardagsrum','vardagsrummet'],['arbetsplats','arbetsplats'],['skrivbord','skrivbord'],['matic','matic tribe']];
-
-$('#stamp').innerHTML=`nästa event<br>${esc(next.d)}<small>löparlunch</small>`;
-$('#feat').innerHTML=`<span class="mono">### kommande</span><div class="d">${esc(next.d)}</div><h3>${esc(next.t)}</h3><p class="mono" style="font-size:15px">&gt; ${esc(next.date)}<br>&gt; ${esc(next.where)}</p><p>${esc(next.txt)}</p><a class="pill solid" href="${esc(next.url)}">läs mer och anmäl dig →</a>`;
-const li=x=>`<li><span class="dt">${esc(x.d)}</span><div><h3><a href="${esc(x.url)}">${esc(x.t)}</a></h3><p>${esc(x.p)}</p>${x.btn||''}</div></li>`;
-$('#past').innerHTML=past.map(li).join('');
-$('#inc').innerHTML=inc.map(([h,p])=>`<div class="rv"><h3>${h}</h3><p>${p}</p></div>`).join('');
-$('#gal').innerHTML=gal.map(([f,a])=>`<figure><img loading="lazy" src="img/${f}.jpg" alt="${a}"><figcaption>${a}</figcaption></figure>`).join('');
-$$('[data-g]').forEach(b=>b.onclick=()=>{const g=$('#gal');g.scrollBy({left:+b.dataset.g*(g.firstElementChild.offsetWidth+14),behavior:'smooth'})});
-$$('[data-pick]').forEach(a=>a.addEventListener('click',()=>{$('#fWhat').value=a.dataset.pick}));
-$('#lead').addEventListener('submit',ev=>{ev.preventDefault();const o=$('#ok');o.style.display='block';o.textContent=`> tack ${$('#fName').value.trim()}! i den här prototypen skickas anmälan inte vidare. när sajten går live hamnar den hos oss och vi hör av oss om visning.`});
-
+const gal=[['konf-ljus','Det ljusa mötesrummet'],['nonviolence','Non-Violence i ny skrud'],['tangentbord','NFC-taggar till dörrarna'],['soffrum','Rum med soffa'],['kork','Detaljer i kork'],['hall-wc','Hallen med schackrutigt golv'],['korridor','Genom husets dörrar'],['rum-dorr','Utsikt mot gården'],['lounge','Loungen'],['hornet','Hörnet vid fönstret'],['soffa','Soffa och konst'],['fonster','Fönster mot kanalen'],['trappa','Trapphuset'],['vardagsrum','Vardagsrummet'],['arbetsplats','Arbetsplats'],['skrivbord','Skrivbord'],['hall','Hallen'],['matic','Matic Tribe']];
 const tl=[
  ['1674','rådman','Heinrich Eilking','Efter branden 1669 låter rådmannen bygga ett stenhus på tomten. På 1690-talet hyr landshövdingen in sig här när han besöker staden.'],
  ['1717','handelsman','Jacob Sahlgren','Köper huset av Eilkings arvingar. Han hävdar bördsrätt, eftersom hans mor var släkt med Eilking, och går därmed före kaparkaptenen Lars Gathenhielm.'],
@@ -526,73 +478,38 @@ const tl=[
  ['1905','staden','Göteborgs stad','Köper huset för 335 000 kronor. Ivar Tengbom och Ernst Torulf bygger om det, och 1909 flyttar drätselkammaren och byggnadsnämnden in. Fastighetskontoret blir kvar till 1966.'],
  ['1968','kulturarv','Byggnadsminne','Huset förklaras som byggnadsminne den 24 oktober 1968. 1969–74 återställs de tre paradrummen till 1700-talsskick.'],
  ['1991','ägare','Higab','Det kommunala fastighetsbolaget tar över ägandet och förvaltningen.'],
- ['I dag','kollektivet','Avantgardet','Matic Tribe och Miss Prym öppnar huset för likasinnade, med kontorsrum, flexplatser och event. Nästa kapitel skriver vi tillsammans.']];
-$('#tl').innerHTML=tl.map(([y,r,n,t,q])=>`<li class="rv"><span class="yr">${y}</span><div><span class="who2">### ${r}</span><h3>${n}</h3><p>${t}</p>${q?`<p class="q">”${q}”</p>`:''}</div></li>`).join('');
+ ['I dag','kollektivet','Avantgardet','Miss Prym, Matic Tribe, Ghostar och Pixpax öppnar huset för likasinnade, med kontorsrum, flexplatser och event. Nästa kapitel skriver vi tillsammans.']];
 const ten=[
- ['var(--pink)','tech- och ingenjörskonsulter','Miss Prym','Tekniskt djup. Mänskligt omdöme.','Konsulter som förenar teknisk expertis med affärsmässigt omdöme och mänskligt ansvar. Står bakom husets event och verktyg som Agentomaten.',[['missprym.com','https://www.missprym.com'],['missprym.tech','https://missprym.tech']]],
- ['var(--yellow)','digitala produkter och tjänster','Matic Tribe','Pragmatic, transparent, get-it-done.','Hjälper till att ta digitala produkter och tjänster från idé till verklighet, rakt och utan krångel.',[['matictribe.com','https://www.matictribe.com']]],
- ['var(--mint)','AI och e-handel','Ghostar','Din moderna partner inom AI och e-handel.','Bygger e-handel på Shopify och egna generativa AI-system åt varumärken och handlare, i Göteborg och Stockholm. Gör också videopodden Snacka om AI.',[['ghostar.se','https://www.ghostar.se/'],['snacka om ai','https://snackaomai.se/avsnitt/64-sa-anvander-du-ai-i-ett-smaforetag-spara-tid-jobba-smartare-och-fa-mer']]],
- ['var(--lilac)','AI-bildproduktion','Pixpax','Studio craft at large scale.','Gör om produktbilder till färdiga produkt-, miljö- och modellbilder i 4K för e-handel och retail, till fast pris per bild.',[['pixpax.ai','https://www.pixpax.ai/']]]];
-$('#ten').innerHTML=ten.map(([c,k,n,t,d,l])=>`<article class="rv" style="background:${c}"><span class="mono">### ${k}</span><h3>${n}<span class="dot">.</span></h3><p class="tl2">${t}</p><p>${d}</p><div class="links">${l.map(([a,h])=>`<a href="${h}">${a} ↗</a>`).join('')}</div></article>`).join('');
-/* reveal + crumb */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.15});
-$$('.rv').forEach(el=>io.observe(el));
-const scenes=$$('#site [data-c]');
-const cio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$('#crumbT').textContent=e.target.dataset.c}),{rootMargin:'-45% 0px -50% 0px'});
-scenes.forEach(s=>cio.observe(s));
-/* index */
-$('#idxList').innerHTML=scenes.map((s,i)=>`<li><a href="#${s.id}"><span class="md">${String(i+1).padStart(2,'0')}</span><b>${esc(s.dataset.c)}</b></a></li>`).join('');
-const setIdx=o=>{document.body.classList.toggle('idx-open',o);$('#idxBtn').setAttribute('aria-expanded',o);$('#idxBtn').textContent=o?'stäng ✕':'index ☰'};
-$('#idxBtn').onclick=()=>setIdx(!document.body.classList.contains('idx-open'));
-$$('.idx a').forEach(a=>a.onclick=()=>setIdx(false));
-/* eye follows pointer */
-addEventListener('pointermove',e=>{const r=$('.mark').getBoundingClientRect();const dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),d=Math.hypot(dx,dy)||1,k=Math.min(7,d/40);const t=`translate(${dx/d*k}px,${dy/d*k*.6}px)`;$('#iris').style.transform=t;$('#pupil').style.transform=t});
+ ['t-prym','tech- och ingenjörskonsulter','Miss Prym<span class="dot">.</span>','Tekniskt djup. Mänskligt omdöme.','Konsulter som förenar teknisk expertis med affärsmässigt omdöme och mänskligt ansvar. Står bakom husets event och verktyg som Agentomaten.',[['missprym.com','https://www.missprym.com'],['missprym.tech','https://missprym.tech']]],
+ ['t-matic','digitala produkter och tjänster','<span>[P]</span> matic tribe','a pragmatic, transparent, get-it-done enabler.','Hjälper till att ta digitala produkter och tjänster från idé till verklighet, rakt och utan krångel.',[['matictribe.com','https://www.matictribe.com']]],
+ ['t-ghost','AI &amp; e-handel','Ghostar','Din moderna partner inom <span class="grad">AI &amp; e-handel.</span>','Bygger e-handel på Shopify och egna generativa AI-system åt varumärken och handlare, i Göteborg och Stockholm. Gör också videopodden Snacka om AI.',[['ghostar.se →','https://www.ghostar.se/'],['Snacka om AI →','https://snackaomai.se/avsnitt/64-sa-anvander-du-ai-i-ett-smaforetag-spara-tid-jobba-smartare-och-fa-mer']]],
+ ['t-pix','AI-bildproduktion','PixPax','Studio craft at large scale.','Gör om produktbilder till färdiga produkt-, miljö- och modellbilder i 4K för e-handel och retail, till fast pris per bild.',[['pixpax.ai →','https://www.pixpax.ai/']]]];
 
-/* windows */
-const open=id=>{$(id).classList.add('open')},close=w=>w.classList.remove('open');
+$('#nextev').innerHTML=`<small>Nästa event · ${esc(next.d)}</small><b>${esc(next.t)} →</b>`;
+$('#feat').innerHTML=`<p class="lbl" style="margin-bottom:14px">Kommande</p><div class="d grad">${esc(next.d)}</div><h3>${esc(next.t)}</h3><p class="m">${esc(next.date)}<br>${esc(next.where)}</p><p>${esc(next.txt)}</p><a class="btn or" style="margin-top:20px" href="${esc(next.url)}">Läs mer och anmäl dig →</a>`;
+const li=x=>`<li><span class="dt">${esc(x.d)}</span><div><h3><a href="${esc(x.url)}">${esc(x.t)}</a></h3><p>${esc(x.p)}</p>${x.btn||''}</div></li>`;
+$('#past').innerHTML=past.map(li).join('');
+$('#inc').innerHTML=inc.map(([h,p],i)=>`<div class="rv"><span>0${i+1}</span><h3>${h}</h3><p>${p}</p></div>`).join('');
+$('#gal').innerHTML=gal.map(([f,a])=>`<figure><img loading="lazy" src="img/${f}.jpg" alt="${a}"><figcaption>${a}</figcaption></figure>`).join('');
+$('#tl').innerHTML=tl.map(([y,r,n,t,q])=>`<li class="rv"><span class="yr">${y}</span><div><span class="r">### ${r}</span><h3>${n}</h3><p>${t}</p>${q?`<p class="q">”${q}”</p>`:''}</div></li>`).join('');
+$('#ten').innerHTML=ten.map(([c,k,n,t,d,l])=>`<article class="${c} rv"><span class="k">${k}</span><h3>${n}</h3><p class="tg">${t}</p><p>${d}</p><div class="links">${l.map(([a,h])=>`<a href="${h}">${a}</a>`).join('')}</div></article>`).join('');
+$$('[data-g]').forEach(b=>b.onclick=()=>{const g=$('#gal');g.scrollBy({left:+b.dataset.g*(g.firstElementChild.offsetWidth+12),behavior:'smooth'})});
+$$('[data-pick]').forEach(a=>a.addEventListener('click',()=>{$('#fWhat').value=a.dataset.pick}));
+$('#lead').addEventListener('submit',ev=>{ev.preventDefault();const o=$('#ok');o.style.display='block';o.textContent=`Tack ${$('#fName').value.trim()}! I den här prototypen skickas anmälan inte vidare. När sajten går live hamnar den hos oss och vi hör av oss om visning.`});
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12});
+const watch=()=>$$('.rv:not(.on)').forEach(el=>io.observe(el));watch();
+
+const open=id=>$(id).classList.add('open'),close=w=>w.classList.remove('open');
 $$('.win [data-close]').forEach(b=>b.onclick=()=>close(b.closest('.win')));
-addEventListener('keydown',e=>{if(e.key==='Escape'){$$('.win.open').forEach(close);setIdx(false)}});
-const md=`# AVANTGARDET.md
+addEventListener('keydown',e=>{if(e.key==='Escape')$$('.win.open').forEach(close)});
 
-> avantgardet, av franskans avant-garde: förtrupp.
-> experimentellt, nyskapande, före sin tid.
-> ett kollektivt kontor på norra hamngatan 14, göteborg.
-> matic tribe och miss prym erbjuder plats för likasinnade.
-
-## hyra
-- eget kontorsrum: 15 000 kr/mån exkl. moms. ca 13 m², 4–6 arbetsplatser.
-- flexplats: pris på förfrågan.
-- du står själv för möbler i rummet och datautrustning.
-
-## det här ingår
-${inc.map(([h,p])=>`- ${h.toLowerCase()}: ${p.toLowerCase()}`).join('\n')}
-
-## villkor
-- betalning: månadsvis i förskott
-- uppsägningstid: 3 månader
-- tillträde: enligt överenskommelse
-
-## event
-- kommande: ${next.t.toLowerCase()}, ${next.date}
-${past.map(x=>`- har varit: ${x.t.toLowerCase()} (${x.d})`).join('\n')}
-
-## huset
-- sahlgrenska huset, byggnadsminne sedan 1968. ägs av higab.
-${tl.map(([y,r,n])=>`- ${y.toLowerCase()}: ${n.toLowerCase()} (${r})`).join('\n')}
-${ten.map(t=>`- i huset i dag: ${t[2].toLowerCase()}, ${t[1]}`).join('\n')}
-
-den här filen kommer att ändras. det är meningen.`;
-$('#mdText').textContent=md;
-$('#fileBtn').onclick=()=>open('#fileWin');
-$('#copy').onclick=async e=>{try{await navigator.clipboard.writeText(md);e.target.textContent='kopierad ✓'}catch(_){e.target.textContent='markera och kopiera'}};
-
-/* portal */
 const offers=[['Boka konferensrummet','Boka det stora eller det lilla konferensrummet utan kostnad.',''],['Gästplats en dag','Ta med en kollega eller kund och låt dem jobba i loungen en dag.',''],['Event för hyresgäster','Fri entré till husets frukostar och kvällssamtal.','HYRESGAST']];
 const info=[['Terrassen','Öppen för alla hyresgäster under arbetsdagen.'],['Skrivare','Gemensam skrivare i servicedelen.'],['Kök','Kaffe och kylda drycker ingår.'],['Städning','Gemensamma ytor städas löpande.'],['Toaletter','Tre toaletter i den ljusa hallen.'],['Hyra','Månadsvis i förskott, 3 månaders uppsägning.']];
 const board=[['Matic Tribe','Någon som vill hänga med på lunchpromenad på fredagar?'],['Miss Prym','Missa inte löparlunchen den 16 december.']];
 let rs={};try{rs=JSON.parse(localStorage.getItem('avg-rsvp')||'{}')}catch(_){}
 function renderPortal(){
-  const btn=`<button class="pill rsvp ${rs[next.t]?'on':''}" type="button" id="rsvp">${rs[next.t]?'du är anmäld ✓':'jag kommer'}</button>`;
+  const btn=`<button class="btn or rsvp ${rs[next.t]?'on':''}" type="button" id="rsvp">${rs[next.t]?'Du är anmäld ✓':'Jag kommer'}</button>`;
   $('#pEvents').innerHTML=[{...next,p:next.date+'. '+next.where,btn},...past.slice(0,3)].map(li).join('');
   $('#rsvp').onclick=()=>{rs[next.t]=!rs[next.t];try{localStorage.setItem('avg-rsvp',JSON.stringify(rs))}catch(_){}renderPortal()};
   $('#pOffers').innerHTML=offers.map(([h,p,c])=>`<div class="offer"><h3>${h}</h3><p>${p}</p>${c?`<span class="code">kod: ${c}</span>`:''}</div>`).join('');
@@ -602,15 +519,14 @@ function renderPortal(){
 function enter(mail){
   document.body.classList.add('in');
   const n=(mail||'').split('@')[0].split(/[._-]/)[0];
-  $('#hello').innerHTML=(n?`Välkommen in, ${esc(n.charAt(0).toUpperCase()+n.slice(1))}`:'Välkommen in')+'<span class="dot">.</span>';
-  $('#crumbT').textContent='för hyresgäster';$('#loginBtn').style.display='none';
-  renderPortal();scrollTo(0,0);
+  $('#hello').innerHTML=n?`Välkommen in, <span class="grad">${esc(n.charAt(0).toUpperCase()+n.slice(1))}.</span>`:'Välkommen <span class="grad">in.</span>';
+  $('#loginBtn').style.display='none';renderPortal();scrollTo(0,0);
 }
 $$('[data-login]').forEach(b=>b.onclick=()=>{$('#lErr').textContent='';open('#loginWin');setTimeout(()=>$('#lMail').focus(),50)});
 $('#login').addEventListener('submit',ev=>{ev.preventDefault();
-  if($('#lCode').value.trim().toUpperCase()!=='NH14'){$('#lErr').textContent='> fel kod. fråga någon i huset.';return}
+  if($('#lCode').value.trim().toUpperCase()!=='NH14'){$('#lErr').textContent='Fel kod. Fråga någon i huset.';return}
   const m=$('#lMail').value.trim();try{sessionStorage.setItem('avg-user',m)}catch(_){}close($('#loginWin'));enter(m)});
-$('#logout').onclick=()=>{try{sessionStorage.removeItem('avg-user')}catch(_){}document.body.classList.remove('in');$('#loginBtn').style.display='';scrollTo(0,0)};
+$('#logout').onclick=()=>{try{sessionStorage.removeItem('avg-user')}catch(_){}document.body.classList.remove('in');$('#loginBtn').style.display='';scrollTo(0,0);watch()};
 let u=null;try{u=sessionStorage.getItem('avg-user')}catch(_){}
 if(u)enter(u);
 }
