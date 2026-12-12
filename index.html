@@ -73,6 +73,7 @@ body.idx-open .idx{display:block}
 .facts div{border-top:1px solid rgba(244,239,232,.35);padding-top:14px}
 .facts b{display:block;font-weight:700;font-size:clamp(40px,4.4vw,68px);letter-spacing:-.045em;line-height:1}
 .facts span{font-family:var(--fm);font-size:15px;color:#c9c2b8}
+.word{font-weight:800;letter-spacing:-.06em;line-height:.85;font-size:clamp(52px,12.5vw,210px);overflow-wrap:anywhere}
 /* colour scenes */
 .green{background:var(--green);color:var(--paper)}
 .yellow{background:var(--yellow)}
@@ -215,7 +216,7 @@ body.in #site{display:none}body.in #portal{display:block}
 <section class="hero wrap" id="top" data-c="norra hamngatan">
   <div class="g">
     <div class="rv">
-      <span class="crumb">&gt; norra hamngatan 14 &amp; 6 · göteborg</span>
+      <span class="crumb">&gt; avantgardet · norra hamngatan 14 &amp; 6 · göteborg</span>
       <h1 class="big">Ett eget rum.<br>En plats i huset<span class="dot">.</span></h1>
       <p class="lead" style="margin-top:26px">Avantgardet är ett kollektivt kontor i ett 1700-talshus vid Stora Hamnkanalen. Hyr ett eget kontorsrum eller en flexplats, och bli en del av ett hus där det <span class="serif">händer saker</span>.</p>
       <div class="ctas"><a class="pill solid" href="#kontakt">boka visning →</a><a class="pill" href="#hyra">se erbjudandet</a></div>
@@ -224,12 +225,20 @@ body.in #site{display:none}body.in #portal{display:block}
   </div>
 </section>
 
-<section class="scene ink" id="om" data-c="vad det här är">
+<section class="scene ink" id="om" data-c="avantgardet">
   <div class="wrap">
-    <div class="term rv">&gt; ett kollektivt kontor.<br>&gt; drivs av matic tribe och miss prym.<br>&gt; för likasinnade inom tech och ingenjörskap.<br>&gt; adress: norra hamngatan 14, göteborg<b>▌</b></div>
-    <h2 class="md2 rv"><span class="md">##</span> vad det här är</h2>
-    <p class="say rv">Ett varmt välkomnande. Grågrönt, konst och mjukt ljus, i ett hus som stod färdigt 1753.</p>
-    <div class="facts">
+    <h2 class="md2 rv"><span class="md">##</span> varför avantgardet</h2>
+    <div class="word rv">AVANTGARDET<span class="dot">.</span></div>
+    <p class="term rv" style="margin:14px 0 34px">&gt; av franskans avant-garde, ”förtrupp”.</p>
+    <div class="split" style="align-items:start">
+      <p class="say rv">Personer, verk och rörelser som är experimentella, nyskapande och ligger före sin tid.</p>
+      <div class="rv">
+        <p class="lead" style="color:#c9c2b8">Inom konst, kultur, mode och politik har avantgardet alltid brutit normer och utmanat det etablerade. Det är så vi vill arbeta på Norra Hamngatan: en förtrupp inom tech och ingenjörskap, i ett hus som stod färdigt 1753.</p>
+        <p class="lead" style="margin-top:18px">Det nya, <span class="serif">i det gamla</span>.</p>
+      </div>
+    </div>
+    <div class="term rv" style="margin:56px 0 0">&gt; ett kollektivt kontor.<br>&gt; drivs av matic tribe och miss prym.<br>&gt; adress: norra hamngatan 14, göteborg<b>▌</b></div>
+<div class="facts">
       <div class="rv"><b>220 m²</b><span>möblerade gemensamma ytor</span></div>
       <div class="rv"><b>2</b><span>konferensrum, stort och litet</span></div>
       <div class="rv"><b>1</b><span>terrass under bar himmel</span></div>
@@ -528,6 +537,8 @@ $$('.win [data-close]').forEach(b=>b.onclick=()=>close(b.closest('.win')));
 addEventListener('keydown',e=>{if(e.key==='Escape'){$$('.win.open').forEach(close);setIdx(false)}});
 const md=`# AVANTGARDET.md
 
+> avantgardet, av franskans avant-garde: förtrupp.
+> experimentellt, nyskapande, före sin tid.
 > ett kollektivt kontor på norra hamngatan 14, göteborg.
 > matic tribe och miss prym erbjuder plats för likasinnade.
 
