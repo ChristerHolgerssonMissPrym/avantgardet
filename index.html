@@ -155,6 +155,21 @@ footer .say{font-size:clamp(26px,3vw,44px)}
 .win pre{margin:0;white-space:pre-wrap;font:400 15px/1.55 var(--fm)}
 #fileWin .win__box{width:min(760px,100%)}
 .err{color:var(--tomato);font:400 14px var(--fm);min-height:1.2em}
+/* history timeline */
+.hist{background:var(--card)}
+.tl{list-style:none;margin:56px 0 0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:clamp(96px,14vw,200px);top:0;bottom:0;border-left:1.5px dashed var(--ink);opacity:.35}
+.tl li{display:grid;grid-template-columns:clamp(80px,13vw,180px) minmax(0,1fr);gap:clamp(32px,4vw,56px);padding:0 0 46px;position:relative}
+.tl li::after{content:"";position:absolute;left:calc(clamp(96px,14vw,200px) - 7px);top:14px;width:14px;height:14px;border-radius:50%;background:var(--accent);border:2px solid var(--card)}
+.tl .yr{font-weight:800;font-size:clamp(30px,3.6vw,56px);letter-spacing:-.05em;line-height:1;text-align:right}
+.tl .who2{font:400 14px var(--fm);color:var(--accent);display:block;margin-bottom:4px}
+.tl h3{font-family:var(--fs);font-style:italic;font-weight:400;font-size:clamp(28px,3vw,42px);line-height:1;margin-bottom:10px}
+.tl p{max-width:40em}
+.tl .q{font-family:var(--fs);font-style:italic;font-size:21px;line-height:1.25;border-left:3px solid var(--accent);padding-left:14px;margin-top:12px}
+.trivia{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:20px}
+.trivia div{background:var(--paper);border-radius:20px;padding:22px;border:1.5px solid var(--ink)}
+.trivia b{display:block;font-weight:800;font-size:40px;letter-spacing:-.05em;line-height:1;margin-bottom:8px}
+@media(max-width:600px){.tl::before{left:8px}.tl li{grid-template-columns:1fr;gap:6px;padding-left:34px}.tl li::after{left:1px}.tl .yr{text-align:left}}
 /* portal */
 #portal{display:none}
 body.in #site{display:none}body.in #portal{display:block}
@@ -329,6 +344,21 @@ body.in #site{display:none}body.in #portal{display:block}
   </div>
 </section>
 
+<section class="scene hist" id="historia" data-c="människorna i huset">
+  <div class="wrap">
+    <span class="crumb md rv">## människorna i huset</span>
+    <h2 class="head rv">Tre sekler på <span class="serif">samma adress</span><span class="dot">.</span></h2>
+    <p class="lead rv">Rådmän, köpmän, en kommerserådinna, en greve med Sveriges näst förnämsta konstsamling, vinhandlare och stadens tjänstemän. Det här är några av dem som har bott och arbetat på Norra Hamngatan 14 före oss.</p>
+    <ol class="tl" id="tl"></ol>
+    <div class="trivia">
+      <div class="rv"><b>1733</b>Enligt traditionen dracks den första punschen i Sverige här, på arrak som Ostindiska kompaniets skepp Friedericus Rex Sueciae fört hem.</div>
+      <div class="rv"><b>9</b>fönsteraxlar mot Norra Hamngatan, i gult flensburgertegel som matchar grannen Ostindiska huset.</div>
+      <div class="rv"><b>3</b>paradrum på våningen en trappa upp: röda, blå och gula förmaket, i rokoko och gustaviansk stil.</div>
+    </div>
+    <p class="mono rv" style="margin-top:28px;font-size:14px">&gt; källor: <a href="https://www.higab.se/vara-hus/sahlgrenska-huset/">higab.se</a> och <a href="https://sv.wikipedia.org/wiki/Sahlgrenska_huset">sv.wikipedia.org/wiki/Sahlgrenska_huset</a>, lästa 12 dec 2026. huset ägs och förvaltas av higab.</p>
+  </div>
+</section>
+
 <section class="scene ink" id="vi" data-c="vi som jobbar här">
   <div class="wrap split">
     <div>
@@ -465,6 +495,19 @@ $$('[data-g]').forEach(b=>b.onclick=()=>{const g=$('#gal');g.scrollBy({left:+b.d
 $$('[data-pick]').forEach(a=>a.addEventListener('click',()=>{$('#fWhat').value=a.dataset.pick}));
 $('#lead').addEventListener('submit',ev=>{ev.preventDefault();const o=$('#ok');o.style.display='block';o.textContent=`> tack ${$('#fName').value.trim()}! i den här prototypen skickas anmälan inte vidare. när sajten går live hamnar den hos oss och vi hör av oss om visning.`});
 
+const tl=[
+ ['1674','rådman','Heinrich Eilking','Efter branden 1669 låter rådmannen bygga ett stenhus på tomten. På 1690-talet hyr landshövdingen in sig här när han besöker staden.'],
+ ['1717','handelsman','Jacob Sahlgren','Köper huset av Eilkings arvingar. Han hävdar bördsrätt, eftersom hans mor var släkt med Eilking, och går därmed före kaparkaptenen Lars Gathenhielm.'],
+ ['1736','kommerserådinna','Brigitta Sahlgren','Ärver huset efter sin man. Branden 1746 förstör allt, och hon bygger upp det igen. 1753 står ”kommerserådinnan Sahlgrens nya hus” klart, troligen ritat av stadsingenjören Bengt Wilhelm Carlberg. Vissa forskare menar att det var Carl Hårleman.'],
+ ['1753','dottern och sonen','Sara Christina Sparre och Olof Sahlgren','Änkegrevinnan Sparre och hennes söner flyttar in först. Sonen Olof bygger troligen de två flyglarna när han kommer hem från studier utomlands.'],
+ ['1771','greve och konstsamlare','Gustaf Adolf Sparre','Dottersonen ärver huset och inreder paradvåningen. Hans samling, med verk av Rafael, Rubens, Correggio och Rembrandt, var landets näst förnämsta i privat ägo efter Tessins. 1773 väljer Gustav III att övernatta här.'],
+ ['1856','vinhandlare','Carl Emil Billquist','Köper huset och låter Adolf Edelsvärd bygga om det: valmat tak med balustrad och urnor, och lyktstolpar för gasljus vid den fristående trappan.','Har, med vördnad för det gamla, i det fordna skicket återställt flera af rummen. (Octavia Carlén, 1869)'],
+ ['1873','handelsbolag','Johannes Johansson och Johan Christopher Carlander','Inreder kontor och bostäder med stuck och målningar av Reinhold Callmander. Deras initialer J J och C C sitter fortfarande över ytterdörren. Portalen får ny utsmyckning 1892.'],
+ ['1905','staden','Göteborgs stad','Köper huset för 335 000 kronor. Ivar Tengbom och Ernst Torulf bygger om det, och 1909 flyttar drätselkammaren och byggnadsnämnden in. Fastighetskontoret blir kvar till 1966.'],
+ ['1968','kulturarv','Byggnadsminne','Huset förklaras som byggnadsminne den 24 oktober 1968. 1969–74 återställs de tre paradrummen till 1700-talsskick.'],
+ ['1991','ägare','Higab','Det kommunala fastighetsbolaget tar över ägandet och förvaltningen.'],
+ ['I dag','kollektivet','Avantgardet','Matic Tribe och Miss Prym öppnar huset för likasinnade, med kontorsrum, flexplatser och event. Nästa kapitel skriver vi tillsammans.']];
+$('#tl').innerHTML=tl.map(([y,r,n,t,q])=>`<li class="rv"><span class="yr">${y}</span><div><span class="who2">### ${r}</span><h3>${n}</h3><p>${t}</p>${q?`<p class="q">”${q}”</p>`:''}</div></li>`).join('');
 /* reveal + crumb */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.15});
 $$('.rv').forEach(el=>io.observe(el));
@@ -506,7 +549,8 @@ ${inc.map(([h,p])=>`- ${h.toLowerCase()}: ${p.toLowerCase()}`).join('\n')}
 ${past.map(x=>`- har varit: ${x.t.toLowerCase()} (${x.d})`).join('\n')}
 
 ## huset
-- uppfört för brigitta sahlgren, färdigt 1753.
+- sahlgrenska huset, byggnadsminne sedan 1968. ägs av higab.
+${tl.map(([y,r,n])=>`- ${y.toLowerCase()}: ${n.toLowerCase()} (${r})`).join('\n')}
 - i huset i dag: matic tribe, miss prym, pixpax, ghostar.
 
 den här filen kommer att ändras. det är meningen.`;
