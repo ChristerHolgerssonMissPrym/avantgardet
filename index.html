@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AVANTGARDET.md · Norra Hamngatan</title>
+<meta name="claude:search" content="Webbplats för ett kollektivt kontor i ett 1700-talshus vid en kanal i Göteborg. Besökare läser om kontorsrum och flexplatser, ser bilder, film, planritning och husets event, och anmäler intresse för visning. Befintliga hyresgäster loggar in till en portal med erbjudanden, event och husinfo. Färgstarka helbreddsscener, fet grotesk med kursiv serif och skrivmaskinstext, piller-meny och en läsbar .md-fil.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Cutive+Mono&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#201e1f;--paper:#f4efe8;--accent:#fc4109;--pink:#ffabc8;--lilac:#cb9cf8;--cobalt:#0b41c2;--ocker:#c7963c;--green:#1c3d24;--mint:#69b488;--tomato:#e83729;--yellow:#f8d867;--card:#f3ead8;
+--fd:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;--fs:"Instrument Serif",Georgia,serif;--fm:"Cutive Mono",ui-monospace,Menlo,monospace;
+--pad:clamp(16px,2.4vw,40px);--ease:cubic-bezier(.16,1,.3,1);color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--paper);color:var(--ink);font:300 17px/1.45 var(--fd);-webkit-font-smoothing:antialiased;overflow-x:clip}
+::selection{background:var(--accent);color:var(--ink)}
+h1,h2,h3,p{margin:0}
+a{color:inherit}
+img{display:block;width:100%;height:100%;object-fit:cover}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.md{font-family:var(--fm);color:var(--accent);font-weight:400}
+.serif{font-family:var(--fs);font-style:italic;font-weight:400;letter-spacing:-.01em}
+.dot{color:var(--accent)}
+.mono{font-family:var(--fm);font-size:clamp(14px,1.2vw,18px);letter-spacing:-.01em}
+.wrap{max-width:1320px;margin:0 auto;padding:0 var(--pad)}
+.scene{padding:clamp(96px,13vw,170px) 0 clamp(64px,9vw,120px);position:relative}
+.big{font-weight:700;letter-spacing:-.045em;line-height:.92;font-size:clamp(48px,7.4vw,124px)}
+.head{font-weight:700;letter-spacing:-.035em;line-height:.98;font-size:clamp(36px,4.8vw,80px);margin-bottom:.35em}
+.head .serif{font-weight:400}
+.say{font-family:var(--fs);font-style:italic;font-size:clamp(30px,4vw,64px);line-height:1.02;letter-spacing:-.015em}
+.lead{font-size:clamp(18px,1.6vw,23px);max-width:34em}
+.crumb{font-family:var(--fm);font-size:15px;margin-bottom:18px;display:block}
+/* HUD */
+.hud{position:fixed;z-index:60;top:max(var(--pad),18px);left:var(--pad);right:var(--pad);display:flex;justify-content:space-between;align-items:center;pointer-events:none}
+.hud>*{pointer-events:auto}
+.hud__l,.hud__r{display:flex;align-items:center;gap:6px}
+.pill{display:inline-flex;align-items:center;gap:.6em;height:44px;padding:0 18px;border-radius:999px;font-size:15px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;background:var(--paper);color:var(--ink);border:1px solid var(--ink);text-decoration:none}
+.pill.solid{background:var(--ink);color:var(--paper)}
+.pill.pink{background:var(--pink);border-color:var(--pink)}
+.pill.yel{background:var(--yellow);border-color:var(--yellow)}
+.pill i.d{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.mark{display:block;width:56px;height:56px;margin:-6px 4px -6px 0}
+.mark svg{width:100%;height:100%;overflow:visible}
+.crumbp{display:none}
+@media(min-width:900px){.crumbp{display:inline-flex}}
+@media(max-width:560px){.hud .hide-s{display:none}.pill{padding:0 14px}}
+/* index overlay */
+.idx{position:fixed;inset:0;z-index:55;background:var(--pink);padding:110px var(--pad) 40px;overflow:auto;display:none}
+body.idx-open .idx{display:block}
+.idx ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:14px;max-width:1320px;margin:0 auto}
+.idx a{display:block;background:var(--paper);border-radius:18px;padding:22px;text-decoration:none;min-height:150px}
+.idx a b{display:block;font-size:30px;letter-spacing:-.03em;line-height:1;margin-top:28px}
+/* hero */
+.hero{min-height:100svh;display:grid;align-items:center;padding-top:110px}
+.hero .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.phw{position:relative}.hero .ph{aspect-ratio:1;border-radius:50%;overflow:hidden;border:1.5px solid var(--ink)}
+
+.stamp{position:absolute;right:4%;bottom:6%;background:var(--yellow);border-radius:50%;width:clamp(120px,14vw,170px);aspect-ratio:1;display:grid;place-items:center;text-align:center;font-weight:700;letter-spacing:-.02em;line-height:1.05;border:1.5px solid var(--ink);rotate:-10deg;text-decoration:none;padding:10px}
+.stamp small{display:block;font:400 13px var(--fm)}
+.ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+@media(max-width:860px){.hero .g{grid-template-columns:1fr}.phw{max-width:520px;width:100%;justify-self:center}}
+/* term */
+.ink{background:var(--ink);color:var(--paper)}
+#om{padding-top:clamp(120px,14vw,180px)}
+.term{font-family:var(--fm);color:#c9c2b8;font-size:clamp(14px,1.25vw,18px);line-height:1.7;margin-bottom:46px}
+.term b{color:var(--accent);font-weight:400}
+.ink .say{max-width:20em}
+.ink h2.md2{color:var(--ocker);font-weight:700;font-size:clamp(20px,1.8vw,28px);letter-spacing:-.015em;margin-bottom:14px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:18px;margin-top:64px}
+.facts div{border-top:1px solid rgba(244,239,232,.35);padding-top:14px}
+.facts b{display:block;font-weight:700;font-size:clamp(40px,4.4vw,68px);letter-spacing:-.045em;line-height:1}
+.facts span{font-family:var(--fm);font-size:15px;color:#c9c2b8}
+/* colour scenes */
+.green{background:var(--green);color:var(--paper)}
+.yellow{background:var(--yellow)}
+.cobalt{background:var(--cobalt);color:var(--paper)}
+.pinkbg{background:var(--pink)}
+.tomato{background:var(--tomato);color:var(--paper)}
+.mint{background:var(--mint)}
+/* cards (paper notes as in humans) */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:20px;margin-top:44px}
+.card{background:var(--paper);color:var(--ink);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 18px 40px -24px rgba(0,0,0,.45)}
+.card .ph{height:250px}
+.card .b{padding:24px;display:flex;flex-direction:column;flex:1}
+.card h3{font-family:var(--fs);font-style:italic;font-weight:400;font-size:36px;line-height:1;margin:6px 0 8px}
+.price{font-weight:700;font-size:34px;letter-spacing:-.04em;margin-bottom:12px}
+.price small{font:400 14px var(--fm);letter-spacing:0}
+.card ul{list-style:none;margin:0 0 20px;padding:0}
+.card li{padding:8px 0;border-top:1px dashed rgba(32,30,31,.3);font-size:15.5px}
+.card .pill{margin-top:auto;align-self:flex-start}
+.tag{font:400 14px var(--fm);color:var(--accent)}
+/* included */
+.inc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 40px;margin-top:40px}
+.inc div{border-top:1.5px solid var(--ink);padding:18px 0 26px}
+.inc h3{font-weight:700;font-size:28px;letter-spacing:-.03em;line-height:1.05}
+.inc p{font-size:16px;margin-top:6px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
+@media(max-width:860px){.split{grid-template-columns:1fr}}
+.circ{aspect-ratio:1;border-radius:50%;overflow:hidden;border:1.5px solid var(--ink)}
+.circ.rv{clip-path:circle(12% at 50% 50%);transition:clip-path 1.4s var(--ease)}
+.circ.rv.on{clip-path:circle(75% at 50% 50%)}
+/* events */
+.evg{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:44px}
+@media(max-width:900px){.evg{grid-template-columns:1fr}}
+.feat{background:var(--yellow);color:var(--ink);border-radius:24px;padding:30px;box-shadow:0 18px 40px -24px rgba(0,0,0,.6)}
+.feat .d{font-weight:800;font-size:clamp(72px,8vw,120px);letter-spacing:-.06em;line-height:.85}
+.feat h3{font-family:var(--fs);font-style:italic;font-weight:400;font-size:40px;line-height:1;margin:14px 0 10px}
+.feat p{margin-bottom:12px}
+.elist{list-style:none;margin:0;padding:0}
+.elist li{display:grid;grid-template-columns:90px minmax(0,1fr);gap:18px;padding:18px 0;border-top:1px solid rgba(244,239,232,.35)}
+.elist .dt{font-weight:800;font-size:30px;letter-spacing:-.05em;line-height:1}
+.elist h3{font-weight:700;font-size:21px;letter-spacing:-.02em;line-height:1.15}
+.elist p{font-size:15px;opacity:.85;margin-top:4px}
+.elist a{text-decoration:none}.elist a:hover{text-decoration:underline}
+/* history */
+.year{font-weight:800;font-size:clamp(110px,18vw,300px);letter-spacing:-.07em;line-height:.8}
+.addr{background:var(--paper);border-radius:22px;overflow:hidden;box-shadow:0 18px 40px -24px rgba(0,0,0,.4)}
+.addr .ph{height:280px}.addr .b{padding:24px}
+.addr h3{font-weight:700;font-size:30px;letter-spacing:-.03em;margin-bottom:6px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:20px;margin-top:56px}
+.who{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 26px}
+.who span{border:1.5px solid currentColor;border-radius:999px;padding:9px 18px;font-weight:700;font-size:16px}
+video{width:100%;border-radius:22px;display:block;background:#000}
+/* gallery */
+.gal{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;margin-top:36px;scrollbar-width:thin}
+.gal figure{flex:0 0 min(76vw,330px);height:450px;margin:0;scroll-snap-align:start;border-radius:22px;overflow:hidden;position:relative}
+.gal figcaption{position:absolute;left:12px;bottom:12px;background:var(--paper);border-radius:999px;padding:6px 14px;font:400 14px var(--fm)}
+.gnav{display:flex;gap:8px;margin-top:14px}.gnav .pill{width:56px;justify-content:center}
+.plan{background:var(--paper);border-radius:22px;padding:16px;border:1.5px solid var(--ink)}
+.plan img{height:auto;border-radius:10px}
+/* contact */
+.terms{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:30px 0}
+.terms div{border-top:1.5px solid var(--ink);padding-top:10px;font-weight:700;font-size:19px;letter-spacing:-.02em}
+.terms span{display:block;font:400 14px var(--fm)}
+form{display:grid;gap:14px}
+label{font:400 15px var(--fm);display:grid;gap:6px}
+input,select,textarea{font:400 17px var(--fd);padding:12px 16px;border-radius:14px;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);min-height:48px;width:100%}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.ok{background:var(--ink);color:var(--paper);border-radius:16px;padding:16px 18px;display:none;font-family:var(--fm);font-size:15px}
+footer{background:var(--ink);color:var(--paper);padding:56px 0 40px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:28px;justify-content:space-between;align-items:end}
+footer .say{font-size:clamp(26px,3vw,44px)}
+/* file / dialog windows */
+.win{position:fixed;inset:0;z-index:80;display:none;place-items:center;padding:16px}
+.win.open{display:grid}
+.win__scrim{position:absolute;inset:0;background:rgba(32,30,31,.55)}
+.win__box{position:relative;background:var(--paper);border-radius:18px;width:min(560px,100%);max-height:90svh;display:flex;flex-direction:column;overflow:hidden;border:1.5px solid var(--ink)}
+.win__bar{display:flex;align-items:center;gap:14px;padding:12px 16px;background:var(--ink);color:var(--paper);font:400 15px var(--fm)}
+.win__bar span{margin-right:auto}
+.win__bar button{min-height:36px;padding:0 6px}
+.win__in{padding:26px;overflow:auto}
+.win pre{margin:0;white-space:pre-wrap;font:400 15px/1.55 var(--fm)}
+#fileWin .win__box{width:min(760px,100%)}
+.err{color:var(--tomato);font:400 14px var(--fm);min-height:1.2em}
+/* portal */
+#portal{display:none}
+body.in #site{display:none}body.in #portal{display:block}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:20px;margin-top:40px}
+.panel{background:var(--paper);color:var(--ink);border-radius:22px;padding:26px}
+.panel h2{font-weight:700;font-size:32px;letter-spacing:-.035em;margin-bottom:10px}
+.panel .elist li{border-top:1px dashed rgba(32,30,31,.3)}
+.panel .elist .dt{color:var(--accent)}
+.kv{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;border-top:1px dashed rgba(32,30,31,.3);padding:11px 0;font-size:15.5px}
+.kv b{font-weight:700}
+.offer{border-top:1px dashed rgba(32,30,31,.3);padding:14px 0}
+.offer h3{font-family:var(--fs);font-style:italic;font-weight:400;font-size:28px;line-height:1}
+.offer p{font-size:15px;margin:6px 0 8px}
+.code{font:400 14px var(--fm);background:var(--yellow);padding:4px 10px;border-radius:999px}
+.sample{font:400 13px var(--fm);opacity:.7;margin-top:10px}
+.rsvp{margin-top:10px;height:38px;font-size:14px}
+.rsvp.on{background:var(--mint);border-color:var(--mint)}
+/* reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity 1s var(--ease),transform 1.2s var(--ease)}
+.rv.on{opacity:1;transform:none}
+.circ.rv{opacity:1;transform:none;transition:clip-path 1.4s var(--ease)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv,.circ.rv{opacity:1;transform:none;clip-path:none;transition:none}}
+</style>
+</head>
+<body>
+
+<header class="hud">
+  <div class="hud__l">
+    <a class="mark" href="#top" aria-label="Till toppen"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#f3ead8" stroke="#201e1f" stroke-width="1.5"/><path d="M10 32 C 20 18, 44 18, 54 32 C 44 46, 20 46, 10 32 Z" fill="#fff" stroke="#201e1f" stroke-width="1.5"/><circle id="iris" cx="32" cy="32" r="8" fill="#0b41c2"/><circle id="pupil" cx="32" cy="32" r="3.2" fill="#201e1f"/></svg></a>
+    <button class="pill solid" id="fileBtn" type="button">AVANTGARDET<span class="md" style="color:inherit">.md</span><i class="d"></i></button>
+    <span class="pill crumbp" id="crumb"><span class="md" style="color:inherit;opacity:.55">##</span> <span id="crumbT">norra hamngatan</span></span>
+  </div>
+  <div class="hud__r">
+    <button class="pill hide-s" type="button" data-login id="loginBtn">logga in</button>
+    <button class="pill yel" type="button" id="idxBtn" aria-expanded="false">index ☰</button>
+  </div>
+</header>
+
+<nav class="idx" aria-label="Index"><ol id="idxList"></ol></nav>
+
+<div id="site">
+<main>
+<section class="hero wrap" id="top" data-c="norra hamngatan">
+  <div class="g">
+    <div class="rv">
+      <span class="crumb">&gt; norra hamngatan 14 &amp; 6 · göteborg</span>
+      <h1 class="big">Ett eget rum.<br>En plats i huset<span class="dot">.</span></h1>
+      <p class="lead" style="margin-top:26px">Avantgardet är ett kollektivt kontor i ett 1700-talshus vid Stora Hamnkanalen. Hyr ett eget kontorsrum eller en flexplats, och bli en del av ett hus där det <span class="serif">händer saker</span>.</p>
+      <div class="ctas"><a class="pill solid" href="#kontakt">boka visning →</a><a class="pill" href="#hyra">se erbjudandet</a></div>
+    </div>
+    <div class="phw rv"><div class="ph"><img src="img/nh14.jpg" alt="Norra Hamngatan 14 vid Stora Hamnkanalen, speglat i vattnet" style="object-position:50% 42%"></div><a class="stamp" href="#event" id="stamp"></a></div>
+  </div>
+</section>
+
+<section class="scene ink" id="om" data-c="vad det här är">
+  <div class="wrap">
+    <div class="term rv">&gt; ett kollektivt kontor.<br>&gt; drivs av matic tribe och miss prym.<br>&gt; för likasinnade inom tech och ingenjörskap.<br>&gt; adress: norra hamngatan 14, göteborg<b>▌</b></div>
+    <h2 class="md2 rv"><span class="md">##</span> vad det här är</h2>
+    <p class="say rv">Ett varmt välkomnande. Grågrönt, konst och mjukt ljus, i ett hus som stod färdigt 1753.</p>
+    <div class="facts">
+      <div class="rv"><b>220 m²</b><span>möblerade gemensamma ytor</span></div>
+      <div class="rv"><b>2</b><span>konferensrum, stort och litet</span></div>
+      <div class="rv"><b>1</b><span>terrass under bar himmel</span></div>
+      <div class="rv"><b>17</b><span>rum till, med option</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="scene green" id="hyra" data-c="hyra">
+  <div class="wrap">
+    <span class="crumb md rv">## hyra</span>
+    <h2 class="head rv">Välj din plats <span class="serif">(rum eller flex)</span><span class="dot">.</span></h2>
+    <div class="cards">
+      <article class="card rv">
+        <div class="ph"><img src="img/rum1.jpg" alt="Kontorsrum med skrivbord, grön bankirlampa och spröjsade fönster"></div>
+        <div class="b">
+          <span class="tag">### eget kontorsrum</span>
+          <h3>Ett eget rum</h3>
+          <div class="price">15 000 kr <small>/ mån exkl. moms</small></div>
+          <ul>
+            <li>Cirka 13 m², plats för 4–6 arbetsplatser</li>
+            <li>Tillgång till alla möblerade gemensamma ytor</li>
+            <li>Du står själv för möbler i rummet och datautrustning</li>
+            <li>Exakt rum bekräftas vid visning</li>
+          </ul>
+          <a class="pill solid" href="#kontakt" data-pick="Eget kontorsrum">boka visning →</a>
+        </div>
+      </article>
+      <article class="card rv">
+        <div class="ph"><img src="img/lounge.jpg" alt="Lounge med soffa och runt bord vid fönstret"></div>
+        <div class="b">
+          <span class="tag">### flexplats</span>
+          <h3>En plats i gemenskapen</h3>
+          <div class="price">Pris på förfrågan</div>
+          <ul>
+            <li>Jobba i husets gemensamma miljöer</li>
+            <li>Kök, kaffe, kylda drycker och Wi‑Fi</li>
+            <li>Tillgång till konferensrum och terrass</li>
+            <li>Inbjudan till husets event</li>
+          </ul>
+          <a class="pill solid" href="#kontakt" data-pick="Flexplats">anmäl intresse →</a>
+        </div>
+      </article>
+      <article class="card rv">
+        <div class="ph"><img src="img/konferens.jpg" alt="Konferensrum med ovalt bord vid fönster"></div>
+        <div class="b">
+          <span class="tag">### ingår i hyran</span>
+          <h3>Möten och samtal</h3>
+          <div class="price">Ingår</div>
+          <ul>
+            <li>Ett stort och ett litet möblerat konferensrum</li>
+            <li>Inredda för möten, samtal och presentationer</li>
+            <li>Lounge och väntplats för att ta emot besök</li>
+            <li>Terrass för en kopp kaffe i friska luften</li>
+          </ul>
+          <a class="pill" href="#ingar">allt som ingår</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="scene yellow" id="ingar" data-c="det här ingår">
+  <div class="wrap split">
+    <div>
+      <span class="crumb md rv">## det här ingår</span>
+      <h2 class="head rv">Allt för arbetsdagen<span class="dot">.</span></h2>
+      <p class="lead rv">Samtliga gemensamma utrymmen är inredda och möblerade. Gemensamma funktioner ingår i hyran.</p>
+      <div class="inc" id="inc"></div>
+    </div>
+    <div class="circ rv"><img src="img/terrass.jpg" alt="Terrassen med bord och stolar mot en gul stenfasad"></div>
+  </div>
+</section>
+
+<section class="scene cobalt" id="event" data-c="det händer saker">
+  <div class="wrap">
+    <span class="crumb md rv" style="color:var(--yellow)">## event i huset</span>
+    <h2 class="head rv">Det händer saker <span class="serif">här</span><span class="dot">.</span></h2>
+    <p class="lead rv">Frukostar, kvällssamtal, nätverksträffar och löparluncher på Norra Hamngatan. Som hyresgäst är du alltid inbjuden.</p>
+    <div class="evg">
+      <div class="feat rv" id="feat"></div>
+      <div class="rv">
+        <h3 class="mono" style="margin-bottom:8px">### har varit</h3>
+        <ul class="elist" id="past"></ul>
+        <p class="mono" style="margin-top:16px;font-size:14px;opacity:.8">&gt; källa: <a href="https://missprym.tech/event/">missprym.tech/event</a>, hämtat 12 dec 2026</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="scene pinkbg" id="huset" data-c="en adress med historia">
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <span class="crumb md rv">## en adress med historia</span>
+        <div class="year rv">1753<span class="dot">.</span></div>
+        <p class="lead rv" style="margin-top:24px">Huset på Norra Hamngatan 14 uppfördes för handelskvinnan Brigitta Sahlgren. Den bevarade 1700-talsbyggnaden bär på en lång historia av handel, konst och stadsliv. Under slutet av 1700-talet fanns Gustaf Adolf Sparres betydande konstsamling här.</p>
+        <p class="mono rv" style="margin-top:18px;font-size:14px">&gt; källor: wikipedia, svenskt kvinnobiografiskt lexikon, higab</p>
+      </div>
+      <div class="circ rv"><img src="img/huset.jpg" alt="Sahlgrenska huset och Tyska kyrkans torn vid kanalen"></div>
+    </div>
+    <div class="two">
+      <div class="addr rv"><div class="ph"><img src="img/nh14.jpg" alt="Fasaden på Norra Hamngatan 14 vid kanalen" style="object-position:50% 25%"></div><div class="b">
+        <h3>Norra Hamngatan 14</h3>
+        <p>Avantgardet. Kontorsrummen, de gemensamma ytorna, konferensrummen och terrassen. Härifrån startar också husets löparlunch.</p>
+      </div></div>
+      <div class="addr rv"><div class="ph"><img src="img/matic.jpg" alt="Rum med gul neonskylt och växt i fönstret"></div><div class="b">
+        <h3>Norra Hamngatan 6</h3>
+        <p>Miss Prym. Här har nätverksträffarna med Kyuritian och sommarfesten hållits. Två adresser längs samma kaj, <span class="serif">en gemenskap</span>.</p>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<section class="scene ink" id="vi" data-c="vi som jobbar här">
+  <div class="wrap split">
+    <div>
+      <span class="crumb md rv">## vi som jobbar här</span>
+      <h2 class="head rv">Tech och <span class="serif">ingenjörskap</span><span class="dot">.</span></h2>
+      <div class="who rv"><span>Matic Tribe</span><span>Miss Prym</span><span>Pixpax</span><span>Ghostar</span></div>
+      <p class="rv"><b style="font-weight:700">Plats för goda initiativ.</b> Vi har även erbjudit plats i huset pro bono till bland andra Terrafem och Women in Tech.</p>
+    </div>
+    <video class="rv" controls preload="none" poster="img/film-poster.jpg" playsinline><source src="img/film.mp4" type="video/mp4"></video>
+  </div>
+</section>
+
+<section class="scene" id="miljoer" data-c="detaljer">
+  <div class="wrap">
+    <span class="crumb md rv">## kontorets miljöer</span>
+    <h2 class="head rv">Detaljer som ger rummen <span class="serif">karaktär</span><span class="dot">.</span></h2>
+    <div class="gal" id="gal"></div>
+    <div class="gnav"><button class="pill" data-g="-1" aria-label="Föregående bild">←</button><button class="pill" data-g="1" aria-label="Nästa bild">→</button></div>
+  </div>
+</section>
+
+<section class="scene mint" id="planen" data-c="planlösning">
+  <div class="wrap split">
+    <div class="plan rv"><img src="img/planritning.jpg" alt="Planritning över hela kontorsmiljön"></div>
+    <div>
+      <span class="crumb md rv">## planlösning</span>
+      <h2 class="head rv">Rum i olika <span class="serif">storlekar</span><span class="dot">.</span></h2>
+      <p class="lead rv">Rum i olika storlekar runt de gemensamma ytorna. Rum 324 och 325 är uthyrda, övriga rum erbjuds enligt aktuell tillgänglighet.</p>
+    </div>
+  </div>
+</section>
+
+<section class="scene" id="kontakt" data-c="boka visning">
+  <div class="wrap split" style="align-items:start">
+    <div>
+      <span class="crumb md rv">## boka visning</span>
+      <h2 class="head rv">Välkommen till <span class="serif">Norra Hamngatan</span><span class="dot">.</span></h2>
+      <p class="lead rv">Kom förbi, så visar vi vilka rum och platser som är lediga just nu.</p>
+      <div class="terms rv">
+        <div><span>betalning</span>Månadsvis i förskott</div>
+        <div><span>uppsägningstid</span>3 månader</div>
+        <div><span>tillträde</span>Enligt överenskommelse</div>
+      </div>
+      <p class="mono rv" style="font-size:14px">&gt; el, värme och fastighetsskatt ingår. priser exkl. moms.</p>
+    </div>
+    <form id="lead" class="rv">
+      <div class="row"><label>namn<input id="fName" required autocomplete="name"></label><label>företag<input id="fOrg" autocomplete="organization"></label></div>
+      <div class="row"><label>e‑post<input id="fMail" type="email" required autocomplete="email"></label><label>telefon<input id="fTel" type="tel" autocomplete="tel"></label></div>
+      <label>jag är intresserad av<select id="fWhat"><option>Eget kontorsrum</option><option>Flexplats</option><option>Vet inte än</option></select></label>
+      <label>meddelande<textarea id="fMsg" rows="3" placeholder="Hur många är ni, och när vill ni flytta in?"></textarea></label>
+      <button class="pill solid" type="submit" style="justify-self:start">skicka intresseanmälan →</button>
+      <div class="ok" id="ok" role="status"></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <p class="say">Det här huset kommer att fyllas. <span class="dot">Det är meningen.</span></p>
+  <div class="mono">AVANTGARDET.md<br>norra hamngatan 14 &amp; 6, göteborg<br>matic tribe · miss prym</div>
+  <button class="pill" data-login type="button">hyresgäst? logga in →</button>
+</div></footer>
+</div>
+
+<!-- Hyresgästportal -->
+<div id="portal">
+  <section class="scene green" style="padding-bottom:40px" data-c="för hyresgäster">
+    <div class="wrap">
+      <span class="crumb md">## för hyresgäster</span>
+      <h1 class="big" id="hello">Välkommen in<span class="dot">.</span></h1>
+      <p class="lead" style="margin-top:18px">Event, erbjudanden och allt du behöver veta om huset.</p>
+      <div class="ctas"><button class="pill" id="logout" type="button">logga ut</button></div>
+    </div>
+  </section>
+  <section class="green" style="padding:1px 0 90px">
+    <div class="wrap"><div class="pgrid">
+      <div class="panel"><h2>Event i huset<span class="dot">.</span></h2><ul class="elist" id="pEvents"></ul></div>
+      <div class="panel" style="background:var(--yellow)"><h2>Erbjudanden<span class="dot">.</span></h2><div id="pOffers"></div><p class="sample">&gt; exempelinnehåll, byts mot riktiga erbjudanden</p></div>
+      <div class="panel"><h2>Bra att veta<span class="dot">.</span></h2><div id="pInfo"></div></div>
+      <div class="panel" style="background:var(--pink)"><h2>Anslagstavlan<span class="dot">.</span></h2><div id="pBoard"></div><p class="sample">&gt; exempelinnehåll</p></div>
+    </div></div>
+  </section>
+</div>
+
+<div class="win" id="loginWin" role="dialog" aria-modal="true" aria-label="Logga in">
+  <div class="win__scrim" data-close></div>
+  <div class="win__box">
+    <div class="win__bar"><span>login.md</span><button type="button" data-close>stäng ✕</button></div>
+    <div class="win__in">
+      <h2 class="head" style="font-size:44px">Logga in<span class="dot">.</span></h2>
+      <p class="mono" style="margin-bottom:18px">&gt; för dig som redan hyr på norra hamngatan</p>
+      <form id="login">
+        <label>e‑post<input id="lMail" type="email" required autocomplete="email"></label>
+        <label>husets kod<input id="lCode" required autocomplete="off"></label>
+        <p class="err" id="lErr" role="alert"></p>
+        <button class="pill solid" type="submit" style="justify-self:start">logga in →</button>
+        <p class="mono" style="font-size:13.5px;opacity:.75">&gt; prototyp: valfri e‑post och koden NH14</p>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div class="win" id="fileWin" role="dialog" aria-modal="true" aria-label="AVANTGARDET.md">
+  <div class="win__scrim" data-close></div>
+  <div class="win__box">
+    <div class="win__bar"><span>AVANTGARDET.md</span><button type="button" id="copy">kopiera</button><button type="button" data-close>stäng ✕</button></div>
+    <div class="win__in"><pre id="mdText"></pre></div>
+  </div>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const EV='https://missprym.tech/event/';
+const next={d:'16/12',date:'16 december 2026, kl. 11.00–13.00',t:'Löparlunch med Miss Prym',where:'Start vid Sahlgrenska huset, Norra Hamngatan 14',txt:'Cirka 7 km genom stan till Slottsskogen och tillbaka via Linné. Fart efter förmåga, det sociala är viktigare än prestationen. Gemensam lunch för dem som hinner.',url:EV+'loparlunch/'};
+const past=[
+ {d:'26/11',t:'Millenniumskandalen, återträff och dialog',p:'Boksamtal om teknik, styrning, varningssignaler och hur AI hade kunnat hjälpa ledningen.',url:EV+'millenniumskandalen/'},
+ {d:'8/10',t:'AI & juridiken med Helena Brandt',p:'Frukostevent om ansvar, beslut och praktisk AI Governance.',url:EV},
+ {d:'16/9',t:'Rapid Learning Cycle med Martin Linton',p:'Kvällsevent med Kyuritian om att bygga kunskap tidigt och fatta bättre beslut under osäkerhet.',url:EV+'rapid-learning-cycle/'},
+ {d:'24/6',t:'Sommarfest och samtal på NH6',p:'Sommarfest hos Miss Prym på Norra Hamngatan 6.',url:'https://missprym.tech/24/6/'},
+ {d:'26/5',t:'Digital tvilling: ett designteam',p:'Annika Dahlqvist demade sin digitala tvilling. Nätverksträff med Kyuritian på NH6.',url:EV},
+ {d:'24/3',t:'Första nätverksträffen',p:'Den första nätverksträffen med Kyuritian, hos Miss Prym på Norra Hamngatan 6.',url:EV}];
+const inc=[['220 m² gemensam yta','Kök, konferensrum och tysta rum.'],['Möten och samtal','Ett stort och ett litet möblerat konferensrum.'],['Kök och kaffe','Kaffe och kylda drycker.'],['Lounge och service','Lounge, tre toaletter och skrivare.'],['Internet och drift','Wi‑Fi med god uppkoppling. El, värme och fastighetsskatt.'],['Städning och terrass','Städning och tillgång till uteterrassen.']];
+const gal=[['lounge','loungen'],['hornet','hörnet vid fönstret'],['soffa','soffa och konst'],['fonster','fönster mot kanalen'],['trappa','trapphuset'],['vardagsrum','vardagsrummet'],['arbetsplats','arbetsplats'],['skrivbord','skrivbord'],['matic','matic tribe']];
+
+$('#stamp').innerHTML=`nästa event<br>${esc(next.d)}<small>löparlunch</small>`;
+$('#feat').innerHTML=`<span class="mono">### kommande</span><div class="d">${esc(next.d)}</div><h3>${esc(next.t)}</h3><p class="mono" style="font-size:15px">&gt; ${esc(next.date)}<br>&gt; ${esc(next.where)}</p><p>${esc(next.txt)}</p><a class="pill solid" href="${esc(next.url)}">läs mer och anmäl dig →</a>`;
+const li=x=>`<li><span class="dt">${esc(x.d)}</span><div><h3><a href="${esc(x.url)}">${esc(x.t)}</a></h3><p>${esc(x.p)}</p>${x.btn||''}</div></li>`;
+$('#past').innerHTML=past.map(li).join('');
+$('#inc').innerHTML=inc.map(([h,p])=>`<div class="rv"><h3>${h}</h3><p>${p}</p></div>`).join('');
+$('#gal').innerHTML=gal.map(([f,a])=>`<figure><img loading="lazy" src="img/${f}.jpg" alt="${a}"><figcaption>${a}</figcaption></figure>`).join('');
+$$('[data-g]').forEach(b=>b.onclick=()=>{const g=$('#gal');g.scrollBy({left:+b.dataset.g*(g.firstElementChild.offsetWidth+14),behavior:'smooth'})});
+$$('[data-pick]').forEach(a=>a.addEventListener('click',()=>{$('#fWhat').value=a.dataset.pick}));
+$('#lead').addEventListener('submit',ev=>{ev.preventDefault();const o=$('#ok');o.style.display='block';o.textContent=`> tack ${$('#fName').value.trim()}! i den här prototypen skickas anmälan inte vidare. när sajten går live hamnar den hos oss och vi hör av oss om visning.`});
+
+/* reveal + crumb */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.15});
+$$('.rv').forEach(el=>io.observe(el));
+const scenes=$$('#site [data-c]');
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$('#crumbT').textContent=e.target.dataset.c}),{rootMargin:'-45% 0px -50% 0px'});
+scenes.forEach(s=>cio.observe(s));
+/* index */
+$('#idxList').innerHTML=scenes.map((s,i)=>`<li><a href="#${s.id}"><span class="md">${String(i+1).padStart(2,'0')}</span><b>${esc(s.dataset.c)}</b></a></li>`).join('');
+const setIdx=o=>{document.body.classList.toggle('idx-open',o);$('#idxBtn').setAttribute('aria-expanded',o);$('#idxBtn').textContent=o?'stäng ✕':'index ☰'};
+$('#idxBtn').onclick=()=>setIdx(!document.body.classList.contains('idx-open'));
+$$('.idx a').forEach(a=>a.onclick=()=>setIdx(false));
+/* eye follows pointer */
+addEventListener('pointermove',e=>{const r=$('.mark').getBoundingClientRect();const dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),d=Math.hypot(dx,dy)||1,k=Math.min(7,d/40);const t=`translate(${dx/d*k}px,${dy/d*k*.6}px)`;$('#iris').style.transform=t;$('#pupil').style.transform=t});
+
+/* windows */
+const open=id=>{$(id).classList.add('open')},close=w=>w.classList.remove('open');
+$$('.win [data-close]').forEach(b=>b.onclick=()=>close(b.closest('.win')));
+addEventListener('keydown',e=>{if(e.key==='Escape'){$$('.win.open').forEach(close);setIdx(false)}});
+const md=`# AVANTGARDET.md
+
+> ett kollektivt kontor på norra hamngatan 14, göteborg.
+> matic tribe och miss prym erbjuder plats för likasinnade.
+
+## hyra
+- eget kontorsrum: 15 000 kr/mån exkl. moms. ca 13 m², 4–6 arbetsplatser.
+- flexplats: pris på förfrågan.
+- du står själv för möbler i rummet och datautrustning.
+
+## det här ingår
+${inc.map(([h,p])=>`- ${h.toLowerCase()}: ${p.toLowerCase()}`).join('\n')}
+
+## villkor
+- betalning: månadsvis i förskott
+- uppsägningstid: 3 månader
+- tillträde: enligt överenskommelse
+
+## event
+- kommande: ${next.t.toLowerCase()}, ${next.date}
+${past.map(x=>`- har varit: ${x.t.toLowerCase()} (${x.d})`).join('\n')}
+
+## huset
+- uppfört för brigitta sahlgren, färdigt 1753.
+- i huset i dag: matic tribe, miss prym, pixpax, ghostar.
+
+den här filen kommer att ändras. det är meningen.`;
+$('#mdText').textContent=md;
+$('#fileBtn').onclick=()=>open('#fileWin');
+$('#copy').onclick=async e=>{try{await navigator.clipboard.writeText(md);e.target.textContent='kopierad ✓'}catch(_){e.target.textContent='markera och kopiera'}};
+
+/* portal */
+const offers=[['Boka konferensrummet','Boka det stora eller det lilla konferensrummet utan kostnad.',''],['Gästplats en dag','Ta med en kollega eller kund och låt dem jobba i loungen en dag.',''],['Event för hyresgäster','Fri entré till husets frukostar och kvällssamtal.','HYRESGAST']];
+const info=[['Terrassen','Öppen för alla hyresgäster under arbetsdagen.'],['Skrivare','Gemensam skrivare i servicedelen.'],['Kök','Kaffe och kylda drycker ingår.'],['Städning','Gemensamma ytor städas löpande.'],['Toaletter','Tre toaletter i den ljusa hallen.'],['Hyra','Månadsvis i förskott, 3 månaders uppsägning.']];
+const board=[['Matic Tribe','Någon som vill hänga med på lunchpromenad på fredagar?'],['Miss Prym','Missa inte löparlunchen den 16 december.']];
+let rs={};try{rs=JSON.parse(localStorage.getItem('avg-rsvp')||'{}')}catch(_){}
+function renderPortal(){
+  const btn=`<button class="pill rsvp ${rs[next.t]?'on':''}" type="button" id="rsvp">${rs[next.t]?'du är anmäld ✓':'jag kommer'}</button>`;
+  $('#pEvents').innerHTML=[{...next,p:next.date+'. '+next.where,btn},...past.slice(0,3)].map(li).join('');
+  $('#rsvp').onclick=()=>{rs[next.t]=!rs[next.t];try{localStorage.setItem('avg-rsvp',JSON.stringify(rs))}catch(_){}renderPortal()};
+  $('#pOffers').innerHTML=offers.map(([h,p,c])=>`<div class="offer"><h3>${h}</h3><p>${p}</p>${c?`<span class="code">kod: ${c}</span>`:''}</div>`).join('');
+  $('#pInfo').innerHTML=info.map(([k,v])=>`<div class="kv"><b>${k}</b><span>${v}</span></div>`).join('');
+  $('#pBoard').innerHTML=board.map(([k,v])=>`<div class="kv"><b>${k}</b><span>${v}</span></div>`).join('');
+}
+function enter(mail){
+  document.body.classList.add('in');
+  const n=(mail||'').split('@')[0].split(/[._-]/)[0];
+  $('#hello').innerHTML=(n?`Välkommen in, ${esc(n.charAt(0).toUpperCase()+n.slice(1))}`:'Välkommen in')+'<span class="dot">.</span>';
+  $('#crumbT').textContent='för hyresgäster';$('#loginBtn').style.display='none';
+  renderPortal();scrollTo(0,0);
+}
+$$('[data-login]').forEach(b=>b.onclick=()=>{$('#lErr').textContent='';open('#loginWin');setTimeout(()=>$('#lMail').focus(),50)});
+$('#login').addEventListener('submit',ev=>{ev.preventDefault();
+  if($('#lCode').value.trim().toUpperCase()!=='NH14'){$('#lErr').textContent='> fel kod. fråga någon i huset.';return}
+  const m=$('#lMail').value.trim();try{sessionStorage.setItem('avg-user',m)}catch(_){}close($('#loginWin'));enter(m)});
+$('#logout').onclick=()=>{try{sessionStorage.removeItem('avg-user')}catch(_){}document.body.classList.remove('in');$('#loginBtn').style.display='';scrollTo(0,0)};
+let u=null;try{u=sessionStorage.getItem('avg-user')}catch(_){}
+if(u)enter(u);
+}
+</script>
+</body>
+</html>
