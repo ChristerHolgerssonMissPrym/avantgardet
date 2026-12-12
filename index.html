@@ -141,6 +141,16 @@ nav.main a{text-decoration:none}nav.main a:hover{color:var(--pblue)}
 .triv div{background:#faf6ee;border-radius:20px;padding:22px;border:1.5px solid var(--mpink2)}
 .triv b{display:block;font:800 40px/1 var(--fb);letter-spacing:-.05em;margin-bottom:8px}
 @media(max-width:600px){.tl::before{left:8px}.tl li{grid-template-columns:1fr;gap:6px;padding-left:34px}.tl li::after{left:1px}.tl .yr{text-align:left}}
+ .pb{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:44px}
+.pb article{background:#fff;border:1.5px solid var(--mpink2);border-radius:22px;padding:26px;display:flex;flex-direction:column}
+.pb .k{font:14px "Courier New",monospace;color:var(--accent)}
+.pb h3{font:700 36px/1 var(--fb);letter-spacing:-.04em;margin:10px 0}
+.pb p{font-size:16px;margin-bottom:18px}
+.pb a{margin-top:auto;align-self:flex-start;font:15px "Courier New",monospace;background:var(--pink);border-radius:999px;padding:10px 16px;text-decoration:none}
+.pb .faktum{background:#ffe4f0}
+.fk{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:16px;align-items:start}
+.fk img{height:auto;border-radius:6px}
+
 .ten{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:16px;margin-top:48px}
 .ten article{border-radius:22px;padding:28px;display:flex;flex-direction:column;min-height:380px;position:relative;overflow:hidden}
 .ten p{font-size:15.5px}
@@ -222,7 +232,7 @@ body.in #site{display:none}body.in #portal{display:block}
 <div class="rainbow"></div>
 <header class="top"><div class="wrap">
   <a class="logo" href="#top" aria-label="Avantgardet, till toppen"><span class="sq"><i></i><i></i><i></i><i></i></span><b>AVANTGARDET</b></a>
-  <nav class="main"><a href="#hyra">Hyra</a><a href="#event">Event</a><a href="#historia">Historia</a><a href="#vi">Vi är</a><a href="#kontakt">Kontakt</a></nav>
+  <nav class="main"><a href="#hyra">Hyra</a><a href="#event">Event</a><a href="#historia">Historia</a><a href="#vi">Vi är</a><a href="#probono">Pro bono</a><a href="#kontakt">Kontakt</a></nav>
   <button class="login" type="button" data-login id="loginBtn">Logga in</button>
   <a class="btn bl" href="#kontakt">Boka visning →</a>
 </div></header>
@@ -359,20 +369,23 @@ body.in #site{display:none}body.in #portal{display:block}
   <h2 class="x pxh rv">Fyra bolag.<br><em>Ett hus.</em></h2>
   <p class="rv" style="font-size:19px;margin-top:18px;color:var(--ink2)">Tech, AI och ingenjörskap under samma tak. Det är de du delar kök, terrass och event med, och den här sajten lånar sin stil från dem alla.</p>
   <div class="ten" id="ten"></div>
-  <div class="side" style="margin-top:80px">
+  <div class="side" style="margin-top:80px;grid-template-columns:minmax(0,7fr) minmax(0,5fr)">
     <video class="rv" controls preload="none" poster="img/film-poster.jpg" playsinline><source src="img/film.mp4" type="video/mp4"></video>
     <div>
-      <p class="lbl rv" style="color:var(--coral)">Plats för goda initiativ</p>
-      <p class="rv" style="font:400 clamp(22px,2.2vw,32px)/1.1 var(--fx);text-transform:uppercase">Vi har även erbjudit plats i huset pro bono till bland andra Terrafem och Women in Tech.</p>
+      <p class="lbl rv" style="color:var(--coral)">Filmen</p>
+      <p class="rv" style="font:400 clamp(22px,2.2vw,32px)/1.1 var(--fx);text-transform:uppercase">En rundtur i <em style="font-style:normal;color:var(--coral)">Avantgardet.</em></p>
     </div>
   </div>
-  <div class="side" style="margin-top:64px;grid-template-columns:minmax(0,5fr) minmax(0,7fr)">
-    <div>
-      <p class="lbl rv" style="color:#d6338a">Vi stöttar Faktum</p>
-      <p class="rv" style="font:400 clamp(22px,2.2vw,32px)/1.1 var(--fx);text-transform:uppercase">Stolta <em style="font-style:normal;color:#d6338a">Faktumpartners.</em></p>
-      <p class="rv" style="margin-top:16px;color:var(--ink2)">Vi vill vara med och bekämpa fattigdom, utanförskap och hemlöshet. Därför stöttar vi Faktum, gatutidningen som sedan 2001 arbetar för en gemenskap där alla har ett hem, en inkomst och ett värdigt liv.</p>
-    </div>
-    <div class="rv" style="background:#eeeeec;border-radius:4px;padding:clamp(16px,3vw,32px);display:grid;place-items:center"><img src="img/faktum.jpg" alt="Affisch: Faktumpartner, Vi stöttar Faktum" style="width:min(100%,380px);height:auto"></div>
+</div></section>
+
+<section class="prym" id="probono" style="background:#f4efe8"><div class="wrap">
+  <span class="cm rv">## pro bono</span>
+  <h2 class="bh rv">Solidarisk <span class="s">kapitalism</span><span class="dot">.</span></h2>
+  <p class="rv" style="font-size:19px;margin-top:18px">Vi vill vara aktiva affärsaktivister. Som en del av det erbjuder vi plats i huset, pro bono, till verksamheter som vi gärna stöttar, och vi är partner till organisationer som gör skillnad.</p>
+  <div class="pb">
+    <article class="rv"><span class="k">plats i huset, pro bono</span><h3>Terrafem<span class="dot">.</span></h3><p>Ger stöd och skydd till utsatta kvinnor, bland annat genom telefonjour, juristjour och lokala föreningar i flera städer.</p><a href="https://terrafem.org/">terrafem.org ↗</a></article>
+    <article class="rv"><span class="k">plats i huset, pro bono</span><h3>Women in Tech <span class="s">Göteborg</span><span class="dot">.</span></h3><p>Ideell förening och community för kvinnor, icke-binära och allierade i techbranschen, med workshops, event, mentorskap och nätverk för en mer inkluderande bransch.</p><a href="https://womenintechgbg.com/">womenintechgbg.com ↗</a></article>
+    <article class="rv faktum"><span class="k">stolta faktumpartners</span><div class="fk"><div><h3>Faktum<span class="dot">.</span></h3><p>Gatutidningen som sedan 2001 arbetar för en gemenskap där alla har ett hem, en inkomst och ett värdigt liv. Vi stöttar Faktum för att vi tror att sysselsättning och egenmakt är avgörande för ett socialt hållbart samhälle.</p></div><img src="img/faktum.jpg" alt="Affisch: Faktumpartner, Vi stöttar Faktum"></div></article>
   </div>
 </div></section>
 
