@@ -1,6 +1,6 @@
 /* Husboken och guldet. Ett utforskande pusselspel på plan 3, Norra Hamngatan 14.
    Du är fröken Prym och börjar i Miss Pryms rum, 309. Gå runt i planritningen, öppna dörrar,
-   undersök rummen, hitta husbokens fem försvunna sidor och lös gåtorna om husets historia och logik.
+   undersök rummen, hitta husbokens sex försvunna sidor och lös gåtorna om husets historia och logik.
    Främlingen är en blinkning till temat i Paulo Coelhos roman Djävulen och fröken Prym
    (frestelse och guld). Egna formuleringar, inga citat. */
 (()=>{
@@ -88,17 +88,21 @@ const PAGES=[
   text:'En handskriven faktura. Två handelsmän, Johannes Johansson och Johan Christopher Carlander, inredde kontor i huset och lät sätta sina initialer över ytterdörren. De sitter kvar än i dag.',
   q:'Porten är låst med fyra bokstavsrattar. Ställ in initialerna.',
   kind:'dial',set:'ABCGJOS',answer:'JJCC'},
- {id:4,year:'logik',title:'De två vakterna',img:'korridor',
-  text:'En sida med Miss Pryms handstil i marginalen: Fråga inte vad som är sant. Fråga vad den andra skulle säga.',
-  q:'Två dörrar, två vakter. Den ena ljuger alltid, den andra talar alltid sanning, och du vet inte vem som är vem. Du får ställa en enda fråga till en av dem. Vilken?',
-  kind:'choice',opts:['”Vilken dörr skulle den andra vakten peka på?” Sedan väljer du den andra dörren.','”Ljuger du?”','”Var ligger guldet?”'],ok:0},
- {id:5,year:'logik',title:'Det uthyrda',img:'konf-ljus',
-  text:'Sista sidan, med en regel i marginalen: Det som redan är någon annans tar man inte. Under den står var kistan står, i en form som bara går att läsa med logik.',
+ {id:4,year:'lag',title:'Conways lag',img:'korridor',
+  text:'En sida med Miss Pryms handstil i marginalen: Ett system blir format som organisationen som bygger det. Hur människorna pratar med varandra syns i det de bygger. Lagen formulerades av Melvin Conway på 1960-talet.',
+  q:'Tre team som aldrig pratar med varandra ska bygga husets nya bokningssystem. Vad får de, enligt Conways lag?',
+  kind:'choice',opts:['Ett system i tre delar som har svårt att prata med varandra','Ett sömlöst system i ett enda stycke','Ett system helt utan fel'],ok:0},
+ {id:5,year:'lag',title:'Brooks lag',img:'skarmar',
+  text:'En sida med en kaffefläck och Miss Pryms handstil: Ett försenat mjukvaruprojekt blir inte klart fortare av att man sätter in fler personer. Det blir senare. Fred Brooks skrev om det på 1970-talet. Under texten står första raden om var kistan står.',
+  q:'Husets nya bokningssystem är två veckor sent. Chefen vill sätta in fem nya utvecklare i morgon. Vad säger Brooks lag?',
+  kind:'choice',opts:['Det blir ännu senare, eftersom de nya måste läras upp och alla måste prata med fler','Det blir klart fem gånger fortare','Det spelar ingen roll hur många som jobbar'],ok:0},
+ {id:6,year:'lag',title:'Det uthyrda',img:'konf-ljus',
+  text:'Sista sidan, med husets egen lag i marginalen: Det som redan är någon annans tar man inte. Under den står andra raden om var kistan står.',
   q:'Om guldet låg i ett uthyrt rum skulle du inte få ta det. Men guldet får du ta. Vad följer?',
   kind:'choice',opts:['Guldet ligger inte i ett uthyrt rum','Guldet ligger i ett uthyrt rum','Det går inte att veta'],ok:0}
 ];
 const LOOK={
- '309':[['Skrivbordet med de gröna lamporna','Under det rosa tangentbordet ligger en lapp: ”Husboken i konferensrummet saknar fem sidor. Den som hittar dem hittar också kistan.”','rum309-skrivbord'],
+ '309':[['Skrivbordet med de gröna lamporna','Under det rosa tangentbordet ligger en lapp: ”Husboken i konferensrummet saknar sex sidor. Den som hittar dem hittar också kistan.”','rum309-skrivbord'],
         ['Vågen på skåpet','En gammal mässingsvåg. Den ena skålen är tom, den andra också. Den väger ändå jämnt. Kanske är det så man ska tänka: väg varje val innan du gör det.','rum309-vagen'],
         ['Fåtöljerna vid fönstret','Två röda fåtöljer, en flaska som väntar på något att fira. Härifrån ser du ljuset från kanalen.','rum309-fatoljer']],
  '301':[['Stentrappan','Trappan har burits upp och ned sedan 1700-talet. Någon har ritat en liten krona i ledstångens damm.'],['Brevlådorna','Fyra namn: Matic Tribe, Miss Prym, Pixpax och Ghostar. Plats för fler.']],
@@ -142,7 +146,7 @@ function newGame(){
  let chest,clues;
  do{chest=pick(FREE);clues=cluesFor(chest)}while(!clues);
  const common=Object.keys(LOOK).filter(id=>id!=='344'&&id!=='309').flatMap(id=>LOOK[id].map((_,i)=>id+':'+i));
- const holders=[...shuffle(common).slice(0,2),...shuffle(FREE.filter(id=>id!==chest)).slice(0,3).map(id=>id+':0')];
+ const holders=[...shuffle(common).slice(0,3),...shuffle(FREE.filter(id=>id!==chest)).slice(0,3).map(id=>id+':0')];
  const spots={};for(const id of FREE)spots[id]=pick(SPOTS);
  const pageAt={};shuffle(holders).forEach((k,i)=>pageAt[k]=PAGES[i].id);
  S={here:R['309'].ck,code:Array.from({length:4},()=>Math.floor(Math.random()*10)),chest,clues,spots,pageAt,
@@ -181,7 +185,7 @@ function drawBoard(){
   if(r.t==='free'||r.t==='common')r.el.classList.toggle('seen',S.open.has(r.id));
   r.el.classList.toggle('chest',S.over&&r.id===S.chest);
  }
- $('#gjPages').textContent=`${S.found.size}/5`;
+ $('#gjPages').textContent=`${S.found.size}/${PAGES.length}`;
  $('#gjCode').textContent=codeStr();
  $('#gjSteps').textContent=S.steps;
 }
@@ -266,9 +270,9 @@ function bookRoom(){
  S.found.forEach(p=>S.inserted.add(p));drawBook();
  const left=PAGES.filter(P=>S.inserted.has(P.id)&&!S.solved.has(P.id));
  view(`<span class="md">## konferensrummet</span><h3>Husboken<span class="dot">.</span></h3>
-  <p>Den ligger uppslagen på det långa bordet. ${S.sold?'Sidorna du gav bort har lämnat tomma kanter efter sig. Boken säger ingenting mer.':S.inserted.size?'Du lägger in sidorna du har hittat. När du läser en av dem blir rummet suddigt, och du står plötsligt någon annanstans.':'Fem sidor är utrivna. Utan dem tiger boken.'}</p>
+  <p>Den ligger uppslagen på det långa bordet. ${S.sold?'Sidorna du gav bort har lämnat tomma kanter efter sig. Boken säger ingenting mer.':S.inserted.size?'Du lägger in sidorna du har hittat. När du läser en av dem blir rummet suddigt, och du står plötsligt någon annanstans.':'Sex sidor är utrivna. Utan dem tiger boken.'}</p>
   ${S.sold?'':`<div class="gj__ch gj__col">${left.map(P=>`<button class="pill solid" type="button" data-p="${P.id}">läs sidan ${esc(P.year)} · ${esc(P.title.toLowerCase())}</button>`).join('')}</div>`}
-  ${S.solved.size===5?'<p>Alla sidor är lösta. Boken har sagt allt den vet om kistan.</p>':''}`,'konferens');
+  ${S.solved.size===PAGES.length?'<p>Alla sidor är lösta. Boken har sagt allt den vet om kistan.</p>':''}`,'konferens');
  root.querySelectorAll('#gjView [data-p]').forEach(b=>b.onclick=()=>era(+b.dataset.p));
 }
 function era(id,wrong){
@@ -286,7 +290,7 @@ function era(id,wrong){
 function solve(id){
  S.solved.add(id);S.dial=[];drawBoard();drawBook();
  const msg=id<=4?`I marginalen träder en siffra fram: kistans kod, siffra ${id}, är <b>${S.code[id-1]}</b>.`
-  :`Under regeln syns nu två rader om kistans rum: <b>${esc(S.clues[0])}</b>, och <b>${esc(S.clues[1])}</b>.`;
+  :`Under texten syns en rad om kistans rum: <b>${esc(S.clues[id-5])}</b>.`;
  view(`<span class="md">## husboken</span><h3>Rummet <span class="serif">klarnar</span><span class="dot">.</span></h3><p>Du står i konferensrummet igen, med boken framför dig.</p><p>${msg}</p><div class="gj__ch"><button class="pill" type="button" id="gjBack">fortsätt</button></div>`,'konferens');
  $('#gjBack').onclick=bookRoom;
 }
@@ -296,7 +300,7 @@ function drawBook(){
   return `<li class="${st==='saknas'?'miss':''}"><span>${esc(P.year)} · ${esc(P.title.toLowerCase())}</span><i>${st}</i></li>`}).join('');
  $('#gjBook').innerHTML=`<span class="md">## husboken</span><ol class="gj__pages">${rows}</ol>
   <p class="gj__code">kistans kod: <b>${codeStr()}</b></p>
-  ${S.solved.has(5)||S.sold?`<p class="gj__clue">kistans rum: ${S.sold?'<b>'+esc(R[S.chest].n.toLowerCase())+'</b>':esc(S.clues[0])+', och '+esc(S.clues[1])}</p>`:''}
+  ${S.solved.has(5)||S.solved.has(6)||S.sold?`<p class="gj__clue">kistans rum: ${S.sold?'<b>'+esc(R[S.chest].n.toLowerCase())+'</b>':[5,6].filter(i=>S.solved.has(i)).map(i=>esc(S.clues[i-5])).join(', och ')}</p>`:''}
   <p class="gj__keyl"><span><i class="k-own"></i>309, Miss Pryms rum</span><span><i class="k-let"></i>uthyrt, låst</span><span><i class="k-seen"></i>öppnat</span></p>`;
 }
 
@@ -338,7 +342,7 @@ function ending(took){
   :S.sold?['Halvvägs','Du lät guldet ligga, men sidorna är borta. Huset står kvar, lite fattigare på minnen. Det är aldrig för sent att börja om.']
   :S.took?['Det gyllene slutet','Du löste varje gåta själv och går tillbaka till rum 309 med fickorna fulla. Husboken är hel igen, och någon gång kanske du berättar historien för nästa hyresgäst.']
   :['Det ljusa slutet','Du löste varje gåta och lät guldet stanna där det hörde hemma. Husboken är hel, och huset minns dig. I rum 309 lyser de gröna lamporna lite varmare. Främlingen förlorade sitt vad.'];
- view(`<span class="md">## slut</span><h3>${esc(E[0])}<span class="dot">.</span></h3><p>${esc(E[1])}</p><p class="md">&gt; ${S.steps} steg · ${S.doors} dörrar öppnade · ${S.solved.size} av 5 sidor lösta</p>
+ view(`<span class="md">## slut</span><h3>${esc(E[0])}<span class="dot">.</span></h3><p>${esc(E[1])}</p><p class="md">&gt; ${S.steps} steg · ${S.doors} dörrar öppnade · ${S.solved.size} av ${PAGES.length} sidor lösta</p>
   <p>Det riktiga guldet i huset? Ett ledigt rum vid Stora Hamnkanalen, med kaffe, konferensrum och grannar som håller dörren öppen.</p>
   <div class="gj__ch"><a class="pill solid" href="#kontakt">boka visning →</a><button class="pill" type="button" id="gjAgain">spela igen</button></div>`,'nh14');
  $('#gjAgain').onclick=newGame;
