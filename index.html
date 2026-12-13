@@ -422,19 +422,17 @@ body.in #site{display:none}body.in #portal{display:block}
 
 <section class="scene ink gj" id="guldjakt" data-c="guldjakt">
   <div class="wrap">
-    <span class="crumb md rv">## spel · guldjakt i huset</span>
+    <span class="crumb md rv">## spel · husboken och guldet</span>
     <h2 class="head rv">Leta guld som <span class="serif">fröken Prym</span><span class="dot">.</span></h2>
-    <p class="lead rv">Någon har gömt guld i husets lediga kontor, och i de gemensamma ytorna väntar en främling, en präst, en borgmästare och några till. Alla vill något av dig. Hur mycket guld är ditt samvete värt?</p>
-    <div class="gj__bar" aria-live="polite"><span>guld<b id="gjGold">0</b></span><span>samvete<b id="gjHeart">3</b></span><span>sökningar kvar<b id="gjSearch">0</b></span><button class="pill gj__new" type="button" id="gjNew">börja om</button></div>
+    <p class="lead rv">Husboken i konferensrummet saknar fem sidor. Gå runt på våningen, öppna dörrar och undersök rummen. Varje sida du hittar tar dig tillbaka till ett ögonblick i husets historia, och där väntar en gåta. Någonstans står en kista med guld. I väntrummet sitter en främling som erbjuder en genväg.</p>
+    <div class="gj__bar" aria-live="polite"><span>sidor<b id="gjPages">0/5</b></span><span>kistans kod<b id="gjCode">_ _ _ _</b></span><span>steg<b id="gjSteps">0</b></span><button class="pill gj__new" type="button" id="gjNew">börja om</button></div>
     <p class="gj__swipe md">&gt; svep i sidled för att se hela våningen</p>
-    <div class="gj__scroll"><div class="gj__board"><img src="img/planritning.jpg" alt="Planritning över plan 3 på Norra Hamngatan 14"><svg id="gjSvg" viewBox="0 0 1940 1054" preserveAspectRatio="none"></svg></div></div>
+    <div class="gj__scroll"><div class="gj__board" id="gjBoard" tabindex="0" aria-label="Planritning över plan 3. Klicka på ett rum för att gå dit, eller använd piltangenterna och Enter."><img src="img/planritning.jpg" alt="Planritning över plan 3 på Norra Hamngatan 14"><svg id="gjSvg" viewBox="0 0 1940 1054" preserveAspectRatio="none"></svg></div></div>
     <div class="gj__low">
-      <div class="gj__msg" id="gjMsg" role="status" aria-live="polite"></div>
-      <div class="gj__key"><span><i class="k-let"></i>uthyrt: 309, 318, 324, 325</span><br><span><i class="k-free"></i>ledigt kontor, sök guld</span><br><span><i class="k-gold"></i>guld hittat</span><br><span><i class="k-done"></i>redan genomsökt</span>
-        <p>Klicka på ett rum så går fröken Prym dit. Svarta skyltar visar vem som väntar i de gemensamma ytorna.</p>
-        <p class="gj__note">&gt; fritt efter temat i Paulo Coelhos roman Djävulen och fröken Prym. egna ord, inga citat. och ja, Miss Prym sitter i huset på riktigt.</p>
-      </div>
+      <div class="gj__view" id="gjView" aria-live="polite"></div>
+      <div class="gj__book" id="gjBook"></div>
     </div>
+    <p class="gj__note">&gt; röda rum är uthyrda (318, 324, 325) och förblir stängda. gula 309 är Miss Pryms rum, också uthyrt, och där börjar du. filmen därifrån och glimten in i 318 är inspelade i huset. klicka på ett rum för att gå dit, eller använd piltangenterna och enter när planritningen är markerad. utforskandet är inspirerat av klassiska pusselspel, och främlingen är en blinkning till temat i Paulo Coelhos roman Djävulen och fröken Prym. egna ord, inga citat.</p>
   </div>
 </section>
 
