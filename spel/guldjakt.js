@@ -384,6 +384,7 @@ board.addEventListener('keydown',e=>{
 });
 
 build();
-$('#gjNew').onclick=newGame;
+$('#gjNew').onclick=()=>{newGame();$('#gjStart').hidden=true};
 newGame();
+$('#gjGo').onclick=()=>{$('#gjStart').hidden=true;const v=box.querySelector('video');if(v)v.play().catch(()=>{});board.focus({preventScroll:true})};
 })();
