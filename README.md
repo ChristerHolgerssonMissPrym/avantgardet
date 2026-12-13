@@ -6,6 +6,10 @@ Webbplats för Avantgardet, det kollektiva kontoret på Norra Hamngatan 14 (och 
 - Inloggning för hyresgäster: event, erbjudanden, husinfo och anslagstavla. **Prototyp:** inloggningen sker i webbläsaren (valfri e-post, koden `NH14`) och skyddar ingenting på riktigt.
 - Design efter [humans](https://github.com/ChristerHolgerssonMissPrym/humans) (MISSPRYM.md): Bricolage Grotesque, Instrument Serif, Cutive Mono.
 
+## Live
+
+Sajten är publicerad på GitHub Pages: https://christerholgerssonmissprym.github.io/avantgardet/
+
 ## Filer
 
 - `index.html` – hela sajten (HTML, CSS och JS i en fil, inget byggsteg)
