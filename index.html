@@ -479,11 +479,10 @@ body.in #site{display:none}body.in #portal{display:block}
       <h2 class="head" style="font-size:44px">Logga in<span class="dot">.</span></h2>
       <p class="mono" style="margin-bottom:18px">&gt; för dig som redan hyr på norra hamngatan</p>
       <form id="login">
-        <label>e‑post<input id="lMail" type="email" required autocomplete="email"></label>
-        <label>husets kod<input id="lCode" required autocomplete="off"></label>
+        <label>Lösenord<input id="lCode" type="password" required autocomplete="current-password"></label>
         <p class="err" id="lErr" role="alert"></p>
         <button class="pill solid" type="submit" style="justify-self:start">logga in →</button>
-        <p class="mono" style="font-size:13.5px;opacity:.75">&gt; prototyp: valfri e‑post och koden NH14</p>
+
       </form>
     </div>
   </div>
@@ -573,9 +572,13 @@ $('#fileBtn').onclick=()=>open('#fileWin');
 $('#copy').onclick=async e=>{try{await navigator.clipboard.writeText(md);e.target.textContent='kopierad ✓'}catch(_){e.target.textContent='markera och kopiera'}};
 
 /* portal */
-const offers=[['Boka konferensrummet','Boka det stora eller det lilla konferensrummet utan kostnad.',''],['Gästplats en dag','Ta med en kollega eller kund och låt dem jobba i loungen en dag.',''],['Event för hyresgäster','Fri entré till husets frukostar och kvällssamtal.','HYRESGAST']];
-const info=[['Terrassen','Öppen för alla hyresgäster under arbetsdagen.'],['Skrivare','Gemensam skrivare i servicedelen.'],['Kök','Kaffe och te ingår.'],['Städning','Gemensamma ytor städas löpande.'],['Toaletter','Tre toaletter i den ljusa hallen.'],['Hyra','Månadsvis i förskott, 3 månaders uppsägning.']];
-const board=[['Matic Tribe','Någon som vill hänga med på lunchpromenad på fredagar?'],['Miss Prym','Missa inte löparlunchen den 16 december.']];
+let offers=[],info=[],board=[];
+/* Hyresgästinnehållet är krypterat (AES-GCM, nyckel via PBKDF2 från husets lösenord). Lösenordet finns inte i koden. */
+const VAULT={"s": "MqX0bdIass+CXbnojdfkgQ==", "i": "PSQkj2kChmgznpPa", "n": 250000, "c": "5Cl/wvNQfYDSgYhXR1G8f3B8pxffqcO/IYGAzo+b33ZNGUx70fZLNCslswptucZ5ZkTy8fiUl3r45aw1x0JCCE3eEEGG5CL7PNG8kZUdn85EXEEQFiBLtkRlPRe1pyptir32vgfV+aQg8qcYt+ZU63efxW7bPckfaWV1MGCZWJrKr35j55CFiHFQy7ri1QwyUhUDwTMT21Nbdzzi4Jnf2nn0C08oHGpYEVTFoBQCGMhCA6/IK45npacaEo7xLOf9S0nMq9VVS8hjvQmSiFjWoyDPyhkK4/3fX21HwkTM4az7y13j0d5ubRgw/nDWPVRew5C8u33tzPl2XBewKz4a+l47g5cXUQUc67JOW0l8QBqNyZ0/TN9D6zaq/sANaQjEvTae7F+O+hEr+9Y6WPkSO1OItGRKbrRG+qh1as2Td9Yviz8JVhpzgPQUT3IlFdD+2oewVFETkdoOynybUucQZfzsgQHtFj5L+Q4200jlnt3MWbnQYMkZp61pgYiKFxkRGCwccZG7dL2w+YHgnLy+1p0+isO1Qx6MeyvFyua0P0lrqd7tFeJegyiBJxQEpPpJdGNzSPCmX1lhpiClOzC6Ci+7nvMKLRkBovMUsB6QQFTTPKBmahd0kd0WUHx3Zm2heuuW7wBWbeCajqd837wGlwUNPh0RsgmMI/o0+Ld1A4GEeejS8c8nRsUj7gl5E/Q0CYxkrB6/1A1T/pqfSzLukfrSXxTEs3I6TC6PreB2GOWD8cZew0j/2qMy1Vh24l+7xOnBaoeshobmrWo60WtgHwQMgsIOSv6jQmBZ8VMFmxrWCLNysQKHZvxYxJIB84zmS7bhlcEuiAvx+qKabgok0XCDblSf+tuNSk9MayAYRZXtK5uKZjXKzzD0sdpVTPGVK6Hs3YzJyQ+5G80JUhyYWqmUrn+wxfz9VIVupSN5pKCfu6hNerQAlHTPJBCRyQ8hWYkdmpvbhCjpUyrL7Eciu0iCPw6eM0cfBbXDI5GMDbNzv3FlqgEjKiLr9oA7PgXKqYtanQ1ZV7KZEZ6oV4f33T3BRQTl8PuQlg=="};
+const b64=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0)),u64=a=>btoa(String.fromCharCode(...new Uint8Array(a)));
+async function derive(pw){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+  return crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(VAULT.s),iterations:VAULT.n,hash:'SHA-256'},k,{name:'AES-GCM',length:256},true,['decrypt'])}
+async function openVault(key){const d=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(VAULT.i)},key,b64(VAULT.c))));offers=d.offers;info=d.info;board=d.board}
 let rs={};try{rs=JSON.parse(localStorage.getItem('avg-rsvp')||'{}')}catch(_){}
 function renderPortal(){
   const btn=`<button class="pill rsvp ${rs[next.t]?'on':''}" type="button" id="rsvp">${rs[next.t]?'du är anmäld ✓':'jag kommer'}</button>`;
@@ -592,13 +595,14 @@ function enter(mail){
   $('#crumbT').textContent='för hyresgäster';$('#loginBtn').style.display='none';
   renderPortal();scrollTo(0,0);
 }
-$$('[data-login]').forEach(b=>b.onclick=()=>{$('#lErr').textContent='';open('#loginWin');setTimeout(()=>$('#lMail').focus(),50)});
-$('#login').addEventListener('submit',ev=>{ev.preventDefault();
-  if($('#lCode').value.trim().toUpperCase()!=='NH14'){$('#lErr').textContent='> fel kod. fråga någon i huset.';return}
-  const m=$('#lMail').value.trim();try{sessionStorage.setItem('avg-user',m)}catch(_){}close($('#loginWin'));enter(m)});
-$('#logout').onclick=()=>{try{sessionStorage.removeItem('avg-user')}catch(_){}document.body.classList.remove('in');$('#loginBtn').style.display='';scrollTo(0,0)};
-let u=null;try{u=sessionStorage.getItem('avg-user')}catch(_){}
-if(u)enter(u);
+$$('[data-login]').forEach(b=>b.onclick=()=>{$('#lErr').textContent='';open('#loginWin');setTimeout(()=>$('#lCode').focus(),50)});
+$('#login').addEventListener('submit',async ev=>{ev.preventDefault();$('#lErr').textContent='';
+  try{const key=await derive($('#lCode').value.trim());await openVault(key);
+    try{sessionStorage.setItem('avg-key',u64(await crypto.subtle.exportKey('raw',key)))}catch(_){}
+    $('#lCode').value='';close($('#loginWin'));enter('')}catch(_){$('#lErr').textContent='> fel lösenord. fråga någon i huset.'}});
+$('#logout').onclick=()=>{try{sessionStorage.removeItem('avg-key')}catch(_){}document.body.classList.remove('in');$('#loginBtn').style.display='';scrollTo(0,0)};
+let u=null;try{u=sessionStorage.getItem('avg-key')}catch(_){}
+if(u)crypto.subtle.importKey('raw',b64(u),'AES-GCM',false,['decrypt']).then(openVault).then(()=>enter('')).catch(()=>{try{sessionStorage.removeItem('avg-key')}catch(_){}});
 }
 
 (function(){const sec=document.getElementById('planen');if(!sec)return;
