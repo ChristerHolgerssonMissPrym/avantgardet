@@ -42,8 +42,6 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .pill.pink{background:var(--pink);border-color:var(--pink)}
 .pill.yel{background:var(--yellow);border-color:var(--yellow)}
 .pill i.d{width:7px;height:7px;border-radius:50%;background:var(--accent)}
-.mark{display:block;width:56px;height:56px;margin:-6px 4px -6px 0}
-.mark svg{width:100%;height:100%;overflow:visible}
 .crumbp{display:none}
 @media(min-width:900px){.crumbp{display:inline-flex}}
 @media(max-width:560px){.hud .hide-s{display:none}.pill{padding:0 14px}}
@@ -229,7 +227,6 @@ body.in #site{display:none}body.in #portal{display:block}
 
 <header class="hud">
   <div class="hud__l">
-    <a class="mark" href="#top" aria-label="Till toppen"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#f3ead8" stroke="#201e1f" stroke-width="1.5"/><path d="M10 32 C 20 18, 44 18, 54 32 C 44 46, 20 46, 10 32 Z" fill="#fff" stroke="#201e1f" stroke-width="1.5"/><circle id="iris" cx="32" cy="32" r="8" fill="#0b41c2"/><circle id="pupil" cx="32" cy="32" r="3.2" fill="#201e1f"/></svg></a>
     <button class="pill solid" id="fileBtn" type="button">AVANTGARDET<span class="md" style="color:inherit">.md</span><i class="d"></i></button>
     <span class="pill crumbp" id="crumb"><span class="md" style="color:inherit;opacity:.55">##</span> <span id="crumbT">norra hamngatan</span></span>
   </div>
@@ -549,8 +546,6 @@ $('#idxList').innerHTML=scenes.map((s,i)=>`<li><a href="#${s.id}"><span class="m
 const setIdx=o=>{document.body.classList.toggle('idx-open',o);$('#idxBtn').setAttribute('aria-expanded',o);$('#idxBtn').textContent=o?'stäng ✕':'index ☰'};
 $('#idxBtn').onclick=()=>setIdx(!document.body.classList.contains('idx-open'));
 $$('.idx a').forEach(a=>a.onclick=()=>setIdx(false));
-/* eye follows pointer */
-addEventListener('pointermove',e=>{const r=$('.mark').getBoundingClientRect();const dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),d=Math.hypot(dx,dy)||1,k=Math.min(7,d/40);const t=`translate(${dx/d*k}px,${dy/d*k*.6}px)`;$('#iris').style.transform=t;$('#pupil').style.transform=t});
 
 /* windows */
 const open=id=>{$(id).classList.add('open')},close=w=>w.classList.remove('open');
