@@ -1,6 +1,6 @@
 # AVANTGARDET.md
 
-Webbplats för Avantgardet, det kollektiva kontoret på Norra Hamngatan 14 (och Miss Prym på Norra Hamngatan 6) i Göteborg.
+Webbplats för Avantgardet, det kollektiva kontoret på Norra Hamngatan 14 i Göteborg.
 
 - Publik del: kontorsrum och flexplatser, det som ingår, husets event (från missprym.tech/event), historik, bilder, film och planritning, intresseanmälan.
 - Inloggning för hyresgäster: event, erbjudanden, husinfo och anslagstavla. **Prototyp:** inloggningen sker i webbläsaren (valfri e-post, koden `NH14`) och skyddar ingenting på riktigt.
