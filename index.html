@@ -59,6 +59,12 @@ body.idx-open .idx{display:block}
 .phw{position:relative}.hero .ph{aspect-ratio:1;border-radius:50%;overflow:hidden;border:1.5px solid var(--ink)}
 
 .stamp{position:absolute;right:4%;bottom:6%;background:var(--yellow);border-radius:0;width:clamp(120px,14vw,170px);aspect-ratio:1;display:grid;place-items:center;text-align:center;font-weight:700;letter-spacing:-.02em;line-height:1.05;border:1.5px solid var(--ink);rotate:-10deg;text-decoration:none;padding:10px}
+/* hero: filmen i bakgrunden */
+.hero{position:relative;isolation:isolate;color:var(--paper)}
+.herobg{position:absolute;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);z-index:-1;overflow:hidden;background:var(--ink)}
+.herobg video{width:100%;height:100%;object-fit:cover;display:block;border-radius:0}
+.herobg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(32,30,31,.78),rgba(32,30,31,.45))}
+.hero .pill.solid{border-color:var(--paper)}
 .stamp small{display:block;font:400 13px var(--fm)}
 .ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
 @media(max-width:860px){.hero .g{grid-template-columns:1fr}.phw{max-width:520px;width:100%;justify-self:center}}
@@ -243,6 +249,7 @@ body.in #site{display:none}body.in #portal{display:block}
 <div id="site">
 <main>
 <section class="hero wrap" id="top" data-c="norra hamngatan">
+  <div class="herobg" aria-hidden="true"><video autoplay muted loop playsinline preload="auto" poster="img/film-poster.jpg"><source src="img/film.mp4" type="video/mp4"></video></div>
   <div class="g">
     <div class="rv">
       <span class="crumb">&gt; norra hamngatan 14 · göteborg</span>
@@ -609,6 +616,8 @@ if(u)crypto.subtle.importKey('raw',b64(u),'AES-GCM',false,['decrypt']).then(open
 const flip=()=>{const t=sec.querySelector('.planbg__txt');if(t&&!sec.classList.contains('explore'))sec.style.setProperty('--h',t.offsetHeight+'px');const on=sec.classList.toggle('explore');sec.setAttribute('aria-pressed',on)};
 sec.addEventListener('click',flip);
 sec.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}});})();
+
+(function(){const v=document.querySelector('.herobg video');if(v&&matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause()}})();
 </script>
 </body>
 </html>
