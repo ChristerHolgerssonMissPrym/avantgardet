@@ -223,6 +223,7 @@ body.in #site{display:none}body.in #portal{display:block}
 .circ.rv{opacity:1;transform:none;transition:clip-path 1.4s var(--ease)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv,.circ.rv{opacity:1;transform:none;clip-path:none;transition:none}}
 </style>
+<link rel="stylesheet" href="spel/guldjakt.css">
 </head>
 <body>
 
@@ -419,6 +420,24 @@ body.in #site{display:none}body.in #portal{display:block}
   </div>
 </section>
 
+<section class="scene ink gj" id="guldjakt" data-c="guldjakt">
+  <div class="wrap">
+    <span class="crumb md rv">## spel · guldjakt i huset</span>
+    <h2 class="head rv">Leta guld som <span class="serif">fröken Prym</span><span class="dot">.</span></h2>
+    <p class="lead rv">Någon har gömt guld i husets lediga kontor, och i de gemensamma ytorna väntar en främling, en präst, en borgmästare och några till. Alla vill något av dig. Hur mycket guld är ditt samvete värt?</p>
+    <div class="gj__bar" aria-live="polite"><span>guld<b id="gjGold">0</b></span><span>samvete<b id="gjHeart">3</b></span><span>sökningar kvar<b id="gjSearch">0</b></span><button class="pill gj__new" type="button" id="gjNew">börja om</button></div>
+    <p class="gj__swipe md">&gt; svep i sidled för att se hela våningen</p>
+    <div class="gj__scroll"><div class="gj__board"><img src="img/planritning.jpg" alt="Planritning över plan 3 på Norra Hamngatan 14"><svg id="gjSvg" viewBox="0 0 1940 1054" preserveAspectRatio="none"></svg></div></div>
+    <div class="gj__low">
+      <div class="gj__msg" id="gjMsg" role="status" aria-live="polite"></div>
+      <div class="gj__key"><span><i class="k-let"></i>uthyrt: 309, 318, 324, 325</span><br><span><i class="k-free"></i>ledigt kontor, sök guld</span><br><span><i class="k-gold"></i>guld hittat</span><br><span><i class="k-done"></i>redan genomsökt</span>
+        <p>Klicka på ett rum så går fröken Prym dit. Svarta skyltar visar vem som väntar i de gemensamma ytorna.</p>
+        <p class="gj__note">&gt; fritt efter temat i Paulo Coelhos roman Djävulen och fröken Prym. egna ord, inga citat. och ja, Miss Prym sitter i huset på riktigt.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="scene" id="kontakt" data-c="boka visning">
   <div class="wrap split" style="align-items:start">
     <div>
@@ -610,5 +629,6 @@ const flip=()=>{const t=sec.querySelector('.planbg__txt');if(t&&!sec.classList.c
 sec.addEventListener('click',flip);
 sec.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}});})();
 </script>
+<script src="spel/guldjakt.js" defer></script>
 </body>
 </html>
