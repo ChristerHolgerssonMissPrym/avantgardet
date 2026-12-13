@@ -6,6 +6,10 @@ Webbplats för Avantgardet, det kollektiva kontoret på Norra Hamngatan 14 i Gö
 - Inloggning för hyresgäster: event, erbjudanden, husinfo och anslagstavla. **Prototyp:** inloggningen sker i webbläsaren (valfri e-post, koden `NH14`) och skyddar ingenting på riktigt.
 - Design: mörk stil inspirerad av missprym.tech/24/6 (Archivo, Space Mono, cyan/röd glitch, numrerad bildskena till vänster).
 
+## Live
+
+Sajten är publicerad på GitHub Pages: https://christerholgerssonmissprym.github.io/avantgardet/
+
 ## Filer
 
 - `index.html` – hela sajten (HTML, CSS och JS i en fil, inget byggsteg)
