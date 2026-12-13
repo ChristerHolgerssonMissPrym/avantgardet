@@ -1,172 +1,383 @@
-/* Guldjakt i huset. Fröken Prym letar guld på plan 3, Norra Hamngatan 14.
-   Fritt inspirerat av temat i Paulo Coelhos "Djävulen och fröken Prym":
-   frestelse, guld och en bys moral. Egna formuleringar, inga citat. */
+/* Husboken och guldet. Ett utforskande pusselspel på plan 3, Norra Hamngatan 14.
+   Du är fröken Prym och börjar i Miss Pryms rum, 309. Gå runt i planritningen, öppna dörrar,
+   undersök rummen, hitta husbokens fem försvunna sidor och lös gåtorna om husets historia och logik.
+   Främlingen är en blinkning till temat i Paulo Coelhos roman Djävulen och fröken Prym
+   (frestelse och guld). Egna formuleringar, inga citat. */
 (()=>{
 const root=document.getElementById('guldjakt');
 if(!root)return;
 const $=s=>root.querySelector(s);
 const NS='http://www.w3.org/2000/svg';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const still=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* Rummen. Koordinater i planritningens pixlar (1940×1054), samma som Martins planlösning.
-   t: free = ledigt kontor (här kan guldet ligga), let = uthyrt, common = gemensamt, off = hör inte till Avantgardet */
+/* ---------- Våningen ----------
+   Koordinater i planritningens pixlar (1940×1054), samma som Martins planlösning.
+   t: free = ledigt kontor, let = uthyrt, common = gemensamt, open = öppen yta, off = hör inte till Avantgardet.
+   d: dörrens vägg (t/b/l/r), k: korridoren dörren leder till, x: dörrens läge längs väggen om inte mitten. */
+const CORR={W:{v:1,at:235,a:164,b:738},S:{v:0,at:738,a:235,b:1190},C:{v:1,at:1190,a:655,b:738},E:{v:0,at:655,a:1190,b:1590}};
 const ROOMS=[
- ['355','Kontor 355',292,112,432,216,'free'],['353','Kontor 353',290,228,437,325,'free'],
- ['351','Kontor 351',262,335,440,455,'free'],['350','Kontor 350',268,465,445,548,'free'],
- ['349','Kontor 349',70,240,168,340,'free'],['348','Kontor 348',72,345,205,447,'free'],
- ['347','Kontor 347',80,452,210,553,'free'],['346','Kontor 346',85,565,205,660,'free'],
- ['345','Kontor 345',95,665,205,768,'free'],['340','Kontor 340',283,772,388,900,'free'],
- ['339','Kontor 339',395,772,500,900,'free'],['327','Kontor 327',510,772,608,900,'free'],
- ['326','Kontor 326',614,772,720,900,'free'],['336','Kontor 336',450,560,598,690,'free'],
- ['335','Kontor 335',603,560,722,690,'free'],
- ['309','Rum 309',1492,737,1666,897,'let'],['318','Sammanträdesrum 318',1227,707,1478,897,'let'],
- ['324','Kontor 324',847,772,934,897,'let'],['325','Kontor 325',731,772,841,897,'let'],
- ['344','Konferensrummet',98,772,276,903,'common'],['315','Pausrummet',977,457,1108,690,'common'],
- ['311','Väntrummet',1372,447,1456,540,'common'],['312','Receptionen',1114,562,1598,688,'common'],
- ['328','Entrén',728,583,838,690,'common'],['322','Korridoren',509,707,1017,768,'common'],
- ['319','Korridoren vid 318',1020,707,1222,770,'common'],['321','De tysta rummen',1027,772,1220,897,'common'],
- ['341','Kopieringen',278,560,443,690,'common'],['301','Trapphallen',1480,450,1650,545,'common'],
+ ['355','Kontor 355',292,112,432,216,'free','l','W'],['353','Kontor 353',290,228,437,325,'free','l','W'],
+ ['351','Kontor 351',262,335,440,455,'free','l','W'],['350','Kontor 350',268,465,445,548,'free','l','W'],
+ ['349','Kontor 349',70,240,168,340,'free','r','W'],['348','Kontor 348',72,345,205,447,'free','r','W'],
+ ['347','Kontor 347',80,452,210,553,'free','r','W'],['346','Kontor 346',85,565,205,660,'free','r','W'],
+ ['345','Kontor 345',95,665,205,768,'free','r','W'],
+ ['340','Kontor 340',283,772,388,900,'free','t','S'],['339','Kontor 339',395,772,500,900,'free','t','S'],
+ ['327','Kontor 327',510,772,608,900,'free','t','S'],['326','Kontor 326',614,772,720,900,'free','t','S'],
+ ['336','Kontor 336',450,560,598,690,'free','b','S'],['335','Kontor 335',603,560,722,690,'free','b','S'],
+ ['325','Kontor 325',731,772,841,897,'let','t','S'],['324','Kontor 324',847,772,934,897,'let','t','S'],
+ ['318','Sammanträdesrum 318',1227,707,1478,897,'let','t','E',1420],['309','Miss Pryms rum, 309',1492,737,1666,897,'let','t','E',1580],
+ ['344','Konferensrummet',98,772,276,903,'common','t','W',235],['341','Kopieringen',278,560,443,690,'common','b','S',360],
+ ['328','Entrén',728,583,838,690,'common','b','S'],['315','Pausrummet',977,457,1108,690,'common','b','S',1042],
+ ['321','De tysta rummen',1027,772,1220,897,'common','t','S',1123],['311','Väntrummet',1372,447,1456,540,'common','b','E'],
+ ['301','Trapphallen',1480,450,1650,545,'common','b','E',1540],['312','Receptionen',1114,562,1370,650,'open','b','E',1300],
  ['306','Salongerna',1650,88,1870,240,'off'],['305','Salongerna',1650,255,1890,535,'off'],
- ['304','Salongerna',1668,550,1905,895,'off'],['307','Köket i salongerna',1465,88,1640,305,'off']
+ ['304','Salongerna',1668,550,1905,895,'off'],['307','Köket vid salongerna',1465,88,1640,305,'off']
 ];
-const R=Object.fromEntries(ROOMS.map(([id,n,x1,y1,x2,y2,t])=>[id,{id,n,x1,y1,x2,y2,t,cx:(x1+x2)/2,cy:(y1+y2)/2}]));
+const R={};
+for(const [id,n,x1,y1,x2,y2,t,d,k,x] of ROOMS){
+ const r={id,n,x1,y1,x2,y2,t,cx:(x1+x2)/2,cy:(y1+y2)/2};
+ if(d){
+  const c=CORR[k];let D,C;
+  if(d==='t'||d==='b'){const dx=x??r.cx;D=[dx,d==='t'?y1:y2];C=[dx,c.at]}
+  else{const dy=x??r.cy;D=[d==='l'?x1:x2,dy];C=[c.at,dy]}
+  Object.assign(r,{side:d,k,D,C});
+ }
+ R[id]=r;
+}
+R['309'].own=true; /* uthyrt, men det är fröken Pryms eget rum */
+const locked=r=>r.t==='let'&&!r.own;
 
-/* Karaktärerna: typer ur bokens värld, med egna ord. g = guld, h = samvete, s = sökningar */
-const PEOPLE={
- '311':{who:'Främlingen',tag:'främlingen',
-  say:'En välklädd främling väntar i väntrummet. Han låter en guldtacka rulla över knogarna. ”Alla har ett pris, fröken Prym. Frågan är bara om någon har frågat dig ännu.”',
-  ch:[{t:'Ta tackan och säg ingenting',g:1,h:-1,r:'Tackan är tyngre än den ser ut. Främlingen ler, som om han just vunnit ett vad med sig själv.'},
-      {t:'Säg att du inte är till salu',h:1,r:'Han stoppar undan tackan. ”Vi får se hur länge det håller.” Du märker att du tror på det mer nu än nyss.'}]},
- '315':{who:'Den gamla vid fönstret',tag:'den gamla',
-  say:'En gammal kvinna sitter vid fönstret i pausrummet. Hon säger att hon sett allt som hänt i huset sedan 1753. ”Två följer med främlingen, en ljus och en mörk. Vem lyssnar du på?”',
-  ch:[{t:'På den ljusa',h:1,hint:1,r:'Hon nickar och pekar med kaffekoppen. ”Titta där det glimmar.” Ett av kontoren lyser svagt på ritningen.'},
-      {t:'På den som lovar mest',h:-1,r:'Hon suckar. ”Då hittar du nog guld. Men inte ro.”'}]},
- '344':{who:'Prästen',tag:'prästen',
-  say:'Prästen har bokat konferensrummet för ett allvarligt samtal. ”Om en enda människa fick bära priset för hela husets lycka, vore det verkligen fel?”',
-  ch:[{t:'Ja, om alla andra vinner på det',g:1,h:-1,r:'Han svarar för fort att han håller med. På bordet ligger en guldtacka som ingen låtsas om. Den följer med dig ut.'},
-      {t:'Ingen ska offras för någon annan',h:1,r:'Han blir tyst en lång stund. Sedan stryker han en rad i sina anteckningar.'}]},
- '312':{who:'Borgmästaren',tag:'borgmästaren',
-  say:'Borgmästaren står i receptionen med en lista och en penna. ”Vi bestämmer det här tillsammans i kväll. Skriv på, så delar vi lika och ingen behöver veta vem som började.”',
-  ch:[{t:'Skriv ditt namn på listan',g:1,h:-1,r:'Han viker listan och ger dig en tacka ”i förskott”. Pennan känns kall.'},
-      {t:'Lämna tillbaka pennan',h:1,r:'”Du kommer att ångra dig”, säger han. Du tror inte det.'}]},
- '328':{who:'Värdshusvärdinnan',tag:'värdinnan',
-  say:'Värdinnan i entrén bjuder på kaffe (det ingår, förstås) och sänker rösten. ”Alla pratar om guldet. Du vet väl var det ligger?”',
-  ch:[{t:'Berätta allt du vet',h:-1,s:-2,r:'Ryktet hinner runt korridoren innan koppen är tom. Nu letar alla, och du förlorar två sökningar.'},
-      {t:'Ta en kopp till och byt ämne',h:1,s:1,r:'Ni pratar om kanalen och om ljuset i fönstren i stället. Du får en extra sökning.'}]},
- '322':{who:'Smeden',tag:'smeden',
-  say:'Smeden lutar sig mot väggen i korridoren och torkar händerna. ”Varje by behöver någon att skylla på. Varför inte den som kom sist?”',
-  ch:[{t:'Peka ut den som kom sist',g:1,h:-1,r:'Han grymtar nöjt och trycker en tacka i din hand. Den är varm från smedjan, eller från något annat.'},
-      {t:'Ställ dig bredvid den nya',h:1,r:'Han ser länge på dig och går sedan därifrån. Korridoren känns bredare.'}]}
-};
-const PLACES={
- '301':'Trapphallen. Härifrån kom du in. Stentrappan har burits upp och ned sedan 1700-talet.',
- '319':'Korridoren mot sammanträdesrummet. Inget guld, men vackra golv.',
- '321':'De tysta rummen. Här hör man bara kanalen. Inget guld, men god koncentration.',
- '341':'Kopieringen. Skrivaren ingår i hyran. Guldet gör det inte.'
-};
-const GOLD_N=5,SEARCH_N=9;
-let S;
+/* ---------- Graf för att gå ---------- */
+const NODES={},ADJ={};
+const key=p=>p[0]+','+p[1];
+function node(p,extra){const k=key(p);if(!NODES[k]){NODES[k]={k,x:p[0],y:p[1],...extra};ADJ[k]=[]}else Object.assign(NODES[k],extra);return k}
+function link(a,b,room){ADJ[a].push({to:b,room});ADJ[b].push({to:a,room})}
+(function buildGraph(){
+ const on={W:[],S:[],C:[],E:[]};
+ const add=(c,p)=>on[c].push(node(p));
+ for(const c in CORR){const o=CORR[c];add(c,o.v?[o.at,o.a]:[o.a,o.at]);add(c,o.v?[o.at,o.b]:[o.b,o.at])}
+ for(const r of Object.values(R)){
+  if(!r.D)continue;
+  add(r.k,r.C);
+  node(r.D,{door:r.id});r.dk=key(r.D);
+  node([r.cx,r.cy],{inside:r.id});r.ck=key([r.cx,r.cy]);
+  link(key(r.C),r.dk);link(r.dk,r.ck,r.id);
+ }
+ for(const c in on){
+  const o=CORR[c],ks=[...new Set(on[c])].sort((a,b)=>o.v?NODES[a].y-NODES[b].y:NODES[a].x-NODES[b].x);
+  for(let i=1;i<ks.length;i++)link(ks[i-1],ks[i]);
+ }
+})();
 
-function newGame(){
- const free=ROOMS.filter(r=>r[6]==='free').map(r=>r[0]).sort(()=>Math.random()-.5);
- S={gold:0,found:0,heart:3,searches:SEARCH_N,here:'301',hidden:new Set(free.slice(0,GOLD_N)),done:new Set(),met:new Set(),hint:null,over:false};
- draw();move('301',true);
- msg(`<span class="md">## start</span><h3>Fröken Prym <span class="serif">kliver in</span><span class="dot">.</span></h3><p>Någon har gömt ${GOLD_N} guldtackor i husets lediga kontor. Du har ${SEARCH_N} sökningar på dig. I de gemensamma ytorna väntar människor som vill något av dig.</p><p>Klicka på ett rum för att gå dit. De röda rummen är uthyrda, där sitter redan någon och jobbar.</p>`);
+/* ---------- Innehåll ----------
+   Sidorna ur husboken. Fakta om huset kommer från sajtens historik (Higab, Wikipedia, Svenskt kvinnobiografiskt lexikon).
+   kind: choice = flerval, dial = rattar. Byt gärna text och gåtor här. */
+const PAGES=[
+ {id:1,year:'1746',title:'Elden',img:'fasad',
+  text:'Den här sidan luktar fortfarande rök. Huset brann ner till grunden 1746. Änkan som hade ärvt det tio år tidigare, kommerserådinnan, lät bygga upp det igen i sten. Sju år efter branden stod det klart.',
+  q:'Du står i ruinerna. En byggmästare räcker fram ritningarna och frågar vem som har beställt huset. Vad svarar du?',
+  kind:'choice',opts:['Brigitta Sahlgren','Gustav III','Göteborgs stad'],ok:0},
+ {id:2,year:'1773',title:'Kungens natt',img:'trappa',
+  text:'En sida ur en gästbok. Tjugo år efter att huset stod klart kom en kung till Göteborg och valde att sova här, hos greven som samlade konst. Räkna ut året och ställ in det på mässingsratten.',
+  q:'Ställ ratten på året då kungen sov i huset.',
+  kind:'dial',set:'0123456789',answer:'1773'},
+ {id:3,year:'1873',title:'Initialerna',img:'hall',
+  text:'En handskriven faktura. Två handelsmän, Johannes Johansson och Johan Christopher Carlander, inredde kontor i huset och lät sätta sina initialer över ytterdörren. De sitter kvar än i dag.',
+  q:'Porten är låst med fyra bokstavsrattar. Ställ in initialerna.',
+  kind:'dial',set:'ABCGJOS',answer:'JJCC'},
+ {id:4,year:'logik',title:'De två vakterna',img:'korridor',
+  text:'En sida med Miss Pryms handstil i marginalen: Fråga inte vad som är sant. Fråga vad den andra skulle säga.',
+  q:'Två dörrar, två vakter. Den ena ljuger alltid, den andra talar alltid sanning, och du vet inte vem som är vem. Du får ställa en enda fråga till en av dem. Vilken?',
+  kind:'choice',opts:['”Vilken dörr skulle den andra vakten peka på?” Sedan väljer du den andra dörren.','”Ljuger du?”','”Var ligger guldet?”'],ok:0},
+ {id:5,year:'logik',title:'Det uthyrda',img:'konf-ljus',
+  text:'Sista sidan, med en regel i marginalen: Det som redan är någon annans tar man inte. Under den står var kistan står, i en form som bara går att läsa med logik.',
+  q:'Om guldet låg i ett uthyrt rum skulle du inte få ta det. Men guldet får du ta. Vad följer?',
+  kind:'choice',opts:['Guldet ligger inte i ett uthyrt rum','Guldet ligger i ett uthyrt rum','Det går inte att veta'],ok:0}
+];
+const LOOK={
+ '309':[['Skrivbordet med de gröna lamporna','Under det rosa tangentbordet ligger en lapp: ”Husboken i konferensrummet saknar fem sidor. Den som hittar dem hittar också kistan.”','rum309-skrivbord'],
+        ['Vågen på skåpet','En gammal mässingsvåg. Den ena skålen är tom, den andra också. Den väger ändå jämnt. Kanske är det så man ska tänka: väg varje val innan du gör det.','rum309-vagen'],
+        ['Fåtöljerna vid fönstret','Två röda fåtöljer, en flaska som väntar på något att fira. Härifrån ser du ljuset från kanalen.','rum309-fatoljer']],
+ '301':[['Stentrappan','Trappan har burits upp och ned sedan 1700-talet. Någon har ritat en liten krona i ledstångens damm.'],['Brevlådorna','Fyra namn: Matic Tribe, Miss Prym, Pixpax och Ghostar. Plats för fler.']],
+ '344':[['Det långa bordet','Här har boksamtal, frukostseminarier och nätverksträffar hållits. Stolarna står fortfarande lite snett efter den senaste.']],
+ '315':[['Kaffemaskinen','Kaffe och te ingår i hyran. Maskinen surrar nöjt.'],['Fönsterbänken','Härifrån ser man rakt ner på gården.']],
+ '328':[['Hatthyllan','En löparjacka hänger kvar efter förra löparlunchen.'],['Nyckelskåpet','Krokarna är numrerade efter rummen. Nycklarna till 318, 324 och 325 saknas, de rummen är uthyrda. På kroken för 309 hänger en nyckel med en liten guldfärgad etikett: Miss Prym.']],
+ '341':[['Skrivaren','Skrivaren ingår i hyran. Den har just skrivit ut en tom sida.'],['Papperskorgen','Ett hopskrynklat utkast till en hyresannons.']],
+ '321':[['Läslampan','I de tysta rummen hörs bara kanalen.']],
+ '312':[['Anslagstavlan','Nästa event, en lista över vem som tar med fika, och en lapp: ”Lediga rum finns. Fråga oss.”']]
+};
+const SPOTS=['Skrivbordslådan','Under mattan','Bakom tavlan','Fönsternischen','Bokhyllan','Elementet'];
+const EMPTY=['Bara dammråttor och en bortglömd laddare.','Ingenting. Men ljuset är fint här på eftermiddagen.','En gammal hyresavi från förra seklet, inget mer.','Tomt. Rummet väntar på någon som vill flytta in.'];
+const IMG={free:['rum1','rum-eget','rum-skrivbord','skrivbord','arbetsplats','soffrum','rum-dorr','hornet'],
+ '301':'trappa','344':'konferens','315':'lounge','328':'hall-wc','341':'kork','321':'fonster','311':'soffa','312':'langbord','309':'v:rum309'};
+
+/* Ledtrådar om kistans rum: två påståenden som tillsammans bara passar ett rum. */
+const FREE=ROOMS.filter(r=>r[6]==='free').map(r=>r[0]);
+const isPrime=n=>{for(let i=2;i*i<=n;i++)if(n%i===0)return false;return n>1};
+const dsum=n=>String(n).split('').reduce((a,b)=>a+ +b,0);
+const ZONE=id=>['345','346','347','348','349'].includes(id)?'v':['350','351','353','355'].includes(id)?'n':['326','327','339','340'].includes(id)?'s':'m';
+const PRED=[
+ ['rummet ligger i raden längst till vänster på ritningen',id=>ZONE(id)==='v'],
+ ['rummet ligger i den övre vänstra flygeln',id=>ZONE(id)==='n'],
+ ['rummet ligger längs den nedre korridoren, på fönstersidan',id=>ZONE(id)==='s'],
+ ['rummet ligger mellan kopieringen och entrén',id=>ZONE(id)==='m'],
+ ['rummets nummer är ett primtal',id=>isPrime(+id)],
+ ['rummets nummer är jämnt',id=>+id%2===0],
+ ['rummets nummer är udda',id=>+id%2===1],
+ ...[7,8,9,11,12,13,14,15,16].map(n=>[`siffrorna i rummets nummer blir ${n} tillsammans`,id=>dsum(id)===n])
+];
+function cluesFor(target){
+ const pairs=[];
+ PRED.forEach((p,i)=>PRED.forEach((q,j)=>{if(j<=i||!p[1](target)||!q[1](target))return;
+  if(FREE.filter(id=>p[1](id)&&q[1](id)).length===1)pairs.push([p[0],q[0]])}));
+ return pairs.length?pick(pairs):null;
 }
 
-/* SVG */
+/* ---------- Tillstånd ---------- */
+let S,busy=false;
+function newGame(){
+ let chest,clues;
+ do{chest=pick(FREE);clues=cluesFor(chest)}while(!clues);
+ const common=Object.keys(LOOK).filter(id=>id!=='344'&&id!=='309').flatMap(id=>LOOK[id].map((_,i)=>id+':'+i));
+ const holders=[...shuffle(common).slice(0,2),...shuffle(FREE.filter(id=>id!==chest)).slice(0,3).map(id=>id+':0')];
+ const spots={};for(const id of FREE)spots[id]=pick(SPOTS);
+ const pageAt={};shuffle(holders).forEach((k,i)=>pageAt[k]=PAGES[i].id);
+ S={here:R['309'].ck,code:Array.from({length:4},()=>Math.floor(Math.random()*10)),chest,clues,spots,pageAt,
+  found:new Set(),inserted:new Set(),solved:new Set(),looked:new Set(),open:new Set(['309','312']),
+  steps:0,doors:0,sold:false,over:false,dial:[],cd:null};
+ svg.querySelector('#gjTag').classList.remove('gone');
+ drawBoard();placeP(true);drawBook();
+ enter('309',true);
+}
+
+/* ---------- Ritning ---------- */
 const svg=$('#gjSvg');
 function el(n,a,p){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e}
 function build(){
- const d=el('defs',{});
- d.innerHTML='<pattern id="gjHatch" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="16" height="16" fill="rgba(232,55,41,.35)"/><line x1="0" y1="0" x2="0" y2="16" stroke="#c4291d" stroke-width="4"/></pattern><pattern id="gjHatchK" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="14" stroke="#201e1f" stroke-width="2"/></pattern>';
+ el('defs',{}).innerHTML='<pattern id="gjHatch" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="16" height="16" fill="rgba(232,55,41,.35)"/><line x1="0" y1="0" x2="0" y2="16" stroke="#c4291d" stroke-width="4"/></pattern><pattern id="gjHatchK" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="14" stroke="#201e1f" stroke-width="2"/></pattern>';
  for(const r of Object.values(R)){
-  const e=el('rect',{x:r.x1,y:r.y1,width:r.x2-r.x1,height:r.y2-r.y1,class:'gj-r '+r.t,'data-id':r.id,role:'button',tabindex:r.t==='off'?-1:0,'aria-label':label(r)});
+  const e=el('rect',{x:r.x1,y:r.y1,width:r.x2-r.x1,height:r.y2-r.y1,class:'gj-r '+r.t+(r.own?' own':''),'data-id':r.id,role:'button',tabindex:r.t==='off'?-1:0,'aria-label':label(r)});
   r.el=e;
   e.addEventListener('click',()=>go(r.id));
-  e.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();go(r.id)}});
-  if(r.t==='let'){const t=el('text',{x:r.cx,y:r.cy+18,class:'gj-lt'});t.textContent=r.id;const u=el('text',{x:r.cx,y:r.cy+50,class:'gj-lt gj-lt2'});u.textContent='uthyrt'}
+  e.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();ev.stopPropagation();go(r.id)}});
+  if(r.t==='let'){el('text',{x:r.cx,y:r.cy+(r.own?48:18),class:'gj-lt'+(r.own?' own':'')}).textContent=r.id;el('text',{x:r.cx,y:r.cy+(r.own?72:50),class:'gj-lt gj-lt2'+(r.own?' own':'')}).textContent=r.own?'miss prym':'uthyrt'}
  }
- for(const id in PEOPLE){
-  const r=R[id],g=el('g',{class:'gj-tag','aria-hidden':'true'}),w=PEOPLE[id].tag.length*13.5+24;
-  el('rect',{x:r.cx-w/2,y:r.cy-48,width:w,height:34},g);
-  const t=el('text',{x:r.cx,y:r.cy-31},g);t.textContent=PEOPLE[id].tag;
-  r.tagEl=g;
- }
- const p=el('g',{id:'gjP','aria-hidden':'true'});
- el('circle',{r:26},p);const t=el('text',{y:2},p);t.textContent='P';
-}
-function label(r){
- return r.t==='let'?`${r.n}, uthyrt`:r.t==='off'?`${r.n}, hör inte till Avantgardet`:r.t==='free'?`${r.n}, ledigt, sök efter guld`:PEOPLE[r.id]?`${r.n}, här finns ${PEOPLE[r.id].who.toLowerCase()}`:r.n;
-}
-function draw(){
  for(const r of Object.values(R)){
-  if(r.t!=='free')continue;
-  const done=S.done.has(r.id);
-  r.el.classList.toggle('done',done&&!S.hidden.has(r.id));
-  r.el.classList.toggle('gold',done&&S.hidden.has(r.id));
-  r.el.classList.toggle('hint',S.hint===r.id&&!done);
+  if(!r.D||r.t==='open')continue;
+  const h=r.side==='t'||r.side==='b',w=h?Math.min(44,(r.x2-r.x1)*.45):14,ht=h?14:Math.min(44,(r.y2-r.y1)*.45);
+  r.door=el('rect',{x:r.D[0]-w/2,y:r.D[1]-ht/2,width:w,height:ht,class:'gj-door'+(locked(r)?' locked':'')});
  }
- for(const id in PEOPLE)R[id].tagEl.classList.toggle('met',S.met.has(id));
- $('#gjGold').textContent=S.gold;
- $('#gjHeart').textContent=S.heart;
- $('#gjSearch').textContent=S.searches;
+ el('text',{id:'gjTag',x:R['311'].cx,y:R['311'].y1+30,class:'gj-tagt'}).textContent='främlingen';
+ const p=el('g',{id:'gjP','aria-hidden':'true'});el('circle',{r:24},p);el('text',{y:2},p).textContent='P';
 }
-function move(id,instant){
- const r=R[id],p=svg.querySelector('#gjP');
- if(instant){p.style.transition='none';requestAnimationFrame(()=>p.style.transition='')}
- p.style.transform=`translate(${r.cx}px,${r.cy+(PEOPLE[id]?24:0)}px)`;
- S.here=id;
+function label(r){return r.own?'Rum 309, Miss Pryms rum, uthyrt. Här börjar du.':r.t==='let'?`${r.n}, uthyrt och stängt`:r.t==='off'?`${r.n}, hör inte till Avantgardet`:r.t==='free'?`${r.n}, ledigt kontor`:r.n}
+function codeStr(){return S.code.map((d,i)=>S.solved.has(i+1)||S.sold?d:'_').join(' ')}
+function drawBoard(){
+ for(const r of Object.values(R)){
+  if(r.door)r.door.classList.toggle('open',S.open.has(r.id));
+  if(r.t==='free'||r.t==='common')r.el.classList.toggle('seen',S.open.has(r.id));
+  r.el.classList.toggle('chest',S.over&&r.id===S.chest);
+ }
+ $('#gjPages').textContent=`${S.found.size}/5`;
+ $('#gjCode').textContent=codeStr();
+ $('#gjSteps').textContent=S.steps;
 }
-const box=$('#gjMsg');
-function msg(h){box.innerHTML=h}
+function placeP(instant){
+ const n=NODES[S.here],p=svg.querySelector('#gjP');
+ if(instant){p.style.transition='none';requestAnimationFrame(()=>requestAnimationFrame(()=>p.style.transition=''))}
+ p.style.transform=`translate(${n.x}px,${n.y}px)`;
+}
 
+/* ---------- Gå ---------- */
+function path(from,to){
+ const prev={[from]:null},q=[from];
+ while(q.length){const a=q.shift();if(a===to)break;
+  for(const {to:b,room} of ADJ[a]){if(b in prev)continue;if(room&&!S.open.has(room))continue;prev[b]=a;q.push(b)}}
+ if(!(to in prev))return null;
+ const out=[];for(let k=to;k!==from;k=prev[k])out.unshift(k);return out;
+}
+function walk(steps,done){
+ if(!steps||!steps.length){done&&done();return}
+ busy=true;const p=svg.querySelector('#gjP');
+ const next=()=>{
+  if(!steps.length){busy=false;done&&done();return}
+  const a=NODES[S.here],b=NODES[steps.shift()];
+  const ms=Math.max(120,Math.hypot(b.x-a.x,b.y-a.y)*1.1);
+  p.style.transitionDuration=ms+'ms';S.here=b.k;S.steps++;placeP();$('#gjSteps').textContent=S.steps;
+  setTimeout(next,still()?0:ms);
+ };
+ next();
+}
 function go(id){
+ if(busy)return;
  const r=R[id];
- if(r.t==='off'){msg(`<span class="md">## ${esc(r.n.toLowerCase())}</span><p>Salongerna hör inte till Avantgardet. Dörren är stängd, och fröken Prym vet när hon ska vända.</p>`);return}
- if(S.over&&r.t!=='let'){end();return}
- move(id);
- if(r.t==='let'){msg(`<span class="md">## ${esc(r.id)} · uthyrt</span><h3>${esc(r.n)} <span class="serif">är uthyrt</span><span class="dot">.</span></h3><p>Här jobbar redan en hyresgäst. Fröken Prym knackar lätt, säger hej och går vidare. Inget guld här, bara gott grannskap.</p><p class="md">&gt; uthyrda rum just nu: 309, 318, 324, 325</p>`);return}
- if(r.t==='free')return search(r);
- if(PEOPLE[id])return meet(id);
- msg(`<span class="md">## ${esc(r.n.toLowerCase())}</span><p>${esc(PLACES[id]||'Inget guld här.')}</p>`);
+ if(r.t==='off'){view(`<span class="md">## ${esc(r.n.toLowerCase())}</span><p>Salongerna hör inte till Avantgardet. Dörrarna dit är stängda.</p>`);return}
+ if(S.over&&!locked(r)){ending();return}
+ if(NODES[S.here].inside===id){enter(id);return}
+ if(id==='318'){walk(path(S.here,r.dk),()=>view(`<span class="md">## 318 · uthyrt</span><h3>Sammanträdesrummet <span class="serif">är uthyrt</span><span class="dot">.</span></h3><p>Dörren är låst, och här jobbar redan någon. Men genom springan ser du in: skrivborden står i mörkret, och i den stora spegeln över den öppna spisen syns ett annat rum, ljust och med ett långt bord. Det ser ut som konferensrummet.</p><p class="md">&gt; uthyrda rum just nu: 309 (Miss Prym), 318, 324, 325</p>`,'v:rum318'));return}
+ if(locked(r)){walk(path(S.here,r.dk),()=>view(`<span class="md">## ${esc(r.id)} · uthyrt</span><h3>${esc(r.n)} <span class="serif">är uthyrt</span><span class="dot">.</span></h3><p>Dörren är låst. Här jobbar redan någon, och fröken Prym knackar inte. Det som redan är någon annans tar man inte.</p><p class="md">&gt; uthyrda rum just nu: 309 (Miss Prym), 318, 324, 325</p>`));return}
+ const target=S.open.has(id)?r.ck:r.dk;
+ walk(path(S.here,target),()=>S.open.has(id)?enter(id):atDoor(id));
 }
-function search(r){
- if(S.done.has(r.id)){msg(`<span class="md">## ${esc(r.id)} · ledigt</span><p>Du har redan letat i ${esc(r.n.toLowerCase())}.</p>`);return}
- if(S.searches<=0){end();return}
- S.searches--;S.done.add(r.id);
- const hit=S.hidden.has(r.id);
- if(hit){S.gold++;S.found++;if(S.hint===r.id)S.hint=null}
- draw();
- msg(hit
-  ?`<span class="md">## ${esc(r.id)} · ledigt · guld!</span><h3>En guldtacka <span class="serif">under golvtiljan</span><span class="dot">.</span></h3><p>Den låg i ${esc(r.n.toLowerCase())}, inlindad i en gammal hyresavi. ${S.found} av ${GOLD_N} hittade.</p>`
-  :`<span class="md">## ${esc(r.id)} · ledigt</span><h3>Inget guld <span class="serif">i ${esc(r.n.toLowerCase())}</span><span class="dot">.</span></h3><p>Men rummet är ledigt: ca 13 m², plats för 4–6 personer, fönster mot gården eller kanalen. Det kan bli ditt.</p>`);
- if(S.searches===0||S.found===GOLD_N)setTimeout(end,1600);
+function atDoor(id){
+ const r=R[id];
+ view(`<span class="md">## ${esc(r.n.toLowerCase())}</span><h3>En stängd <span class="serif">dörr</span><span class="dot">.</span></h3><p>${r.t==='free'?'Ett ledigt kontor. Dörren är stängd men inte låst.':'Dörren till '+esc(r.n.toLowerCase())+' är stängd.'}</p><div class="gj__ch"><button class="pill solid" type="button" id="gjOpen">öppna dörren</button></div>`);
+ const b=$('#gjOpen');b.onclick=()=>{S.open.add(id);S.doors++;drawBoard();walk([r.ck],()=>enter(id))};b.focus({preventScroll:true});
 }
-function meet(id){
- const P=PEOPLE[id];
- if(S.met.has(id)){msg(`<span class="md">## ${esc(R[id].n.toLowerCase())}</span><p>${esc(P.who)} har sagt sitt. Nu är det upp till dig.</p>`);return}
- msg(`<span class="md">## ${esc(R[id].n.toLowerCase())}</span><h3>${esc(P.who)}<span class="dot">.</span></h3><p>${esc(P.say)}</p><div class="gj__ch">${P.ch.map((c,i)=>`<button class="pill" type="button" data-c="${i}">${esc(c.t)}</button>`).join('')}</div>`);
- box.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>choose(id,+b.dataset.c));
- box.querySelector('[data-c]').focus({preventScroll:true});
+
+/* ---------- I rummen ---------- */
+function spotsIn(id){
+ if(LOOK[id])return LOOK[id].map((l,i)=>({k:id+':'+i,name:l[0],text:l[1],img:l[2]}));
+ if(R[id].t==='free'){const a=[{k:id+':0',name:S.spots[id],text:pick(EMPTY)}];if(id===S.chest)a.push({k:'chest',name:'Den järnbeslagna kistan'});return a}
+ return[];
 }
-function choose(id,i){
- const c=PEOPLE[id].ch[i];
- S.met.add(id);S.gold+=c.g||0;S.heart+=c.h||0;S.searches=Math.max(0,S.searches+(c.s||0));
- if(c.hint){const left=[...S.hidden].filter(x=>!S.done.has(x));S.hint=left[0]||null}
- draw();
- msg(`<span class="md">## ${esc(PEOPLE[id].who.toLowerCase())}</span><p>${esc(c.r)}</p><p class="md">&gt; ${c.g?'+1 guld · ':''}${c.h>0?'+1 samvete':'−1 samvete'}${c.s?` · ${c.s>0?'+':'−'}${Math.abs(c.s)} sökning${Math.abs(c.s)>1?'ar':''}`:''}</p>`);
- if(S.searches===0)setTimeout(end,1600);
+function enter(id,first){
+ const r=R[id];
+ if(id==='311')return stranger();
+ if(id==='344')return bookRoom();
+ const img=r.t==='free'?IMG.free[FREE.indexOf(id)%IMG.free.length]:IMG[id];
+ const sp=spotsIn(id);
+ const intro=id==='309'
+  ?(first?'Det här är Miss Pryms rum, nummer 309. Det är uthyrt, och det är ditt. Lamporna lyser fortfarande grönt över skrivborden. Någon har lämnat något åt dig.':'Tillbaka i Miss Pryms rum. Allt är som du lämnade det.')
+  :(r.t==='free'?'Ett ledigt kontor, ca 13 m² med plats för 4–6 personer. ':'')+(id===S.chest?'Mitt på golvet står en järnbeslagen kista med ett kodlås. ':'');
+ view(`<span class="md">## ${esc(r.n.toLowerCase())}</span><h3>${id==='309'?'Miss Pryms <span class="serif">rum</span>':esc(r.n)}<span class="dot">.</span></h3>
+  <p>${intro} Vad vill du undersöka?</p>
+  <div class="gj__ch">${sp.map((s,i)=>`<button class="pill${S.looked.has(s.k)?' dim':''}" type="button" data-s="${i}">${esc(s.name.toLowerCase())}</button>`).join('')}</div>`,img);
+ root.querySelectorAll('#gjView [data-s]').forEach(b=>b.onclick=()=>look(id,sp[+b.dataset.s]));
 }
-function end(){
- S.over=true;
- const tempted=S.gold-S.found;
- const v=S.heart>=6?['med rak rygg','Du lämnar huset med rak rygg. Främlingen förlorade sitt vad, och huset blev lite bättre av att du var där.']
-  :S.heart<=1?['med tunga fickor','Fickorna är tunga, men du undviker din egen spegelbild i fönstren mot kanalen.']
-  :['någonstans mittemellan','Lite guld, lite tvivel. Precis som de flesta av oss en vanlig tisdag.'];
- msg(`<span class="md">## slut på jakten</span><h3>Du gick ut <span class="serif">${v[0]}</span><span class="dot">.</span></h3><p>${S.gold} guldtackor, varav ${S.found} hittade och ${tempted} tagna av frestelse. Samvete: ${S.heart}.</p><p>${v[1]}</p><p>Det riktiga guldet i huset? Ett ledigt rum vid Stora Hamnkanalen, med kaffe, konferensrum och grannar som håller dörren öppen.</p><div class="gj__ch"><a class="pill solid" href="#kontakt">boka visning →</a><button class="pill" type="button" id="gjAgain">spela igen</button></div>`);
- box.querySelector('#gjAgain').onclick=newGame;
+function look(id,s){
+ if(s.k==='chest')return chest();
+ S.looked.add(s.k);
+ const pg=S.pageAt[s.k];
+ let h=`<p><b>${esc(s.name)}.</b> ${esc(s.text)}</p>`;
+ if(pg&&!S.found.has(pg)&&!S.sold){S.found.add(pg);const P=PAGES[pg-1];
+  h=`<p><b>${esc(s.name)}:</b> där ligger en vikt, gulnad sida. Överst står det <b>${esc(P.year)} · ${esc(P.title)}</b>.</p><p>Den ser ut att höra hemma i husboken i konferensrummet.</p>`}
+ drawBoard();drawBook();
+ enter(id);
+ if(s.img)setPic(s.img);
+ $('#gjView .gj__txt').insertAdjacentHTML('beforeend',`<div class="gj__found">${h}</div>`);
 }
+
+/* ---------- Husboken ---------- */
+function bookRoom(){
+ S.found.forEach(p=>S.inserted.add(p));drawBook();
+ const left=PAGES.filter(P=>S.inserted.has(P.id)&&!S.solved.has(P.id));
+ view(`<span class="md">## konferensrummet</span><h3>Husboken<span class="dot">.</span></h3>
+  <p>Den ligger uppslagen på det långa bordet. ${S.sold?'Sidorna du gav bort har lämnat tomma kanter efter sig. Boken säger ingenting mer.':S.inserted.size?'Du lägger in sidorna du har hittat. När du läser en av dem blir rummet suddigt, och du står plötsligt någon annanstans.':'Fem sidor är utrivna. Utan dem tiger boken.'}</p>
+  ${S.sold?'':`<div class="gj__ch gj__col">${left.map(P=>`<button class="pill solid" type="button" data-p="${P.id}">läs sidan ${esc(P.year)} · ${esc(P.title.toLowerCase())}</button>`).join('')}</div>`}
+  ${S.solved.size===5?'<p>Alla sidor är lösta. Boken har sagt allt den vet om kistan.</p>':''}`,'konferens');
+ root.querySelectorAll('#gjView [data-p]').forEach(b=>b.onclick=()=>era(+b.dataset.p));
+}
+function era(id,wrong){
+ const P=PAGES[id-1];
+ let ui='';
+ if(P.kind==='choice')ui=`<div class="gj__ch gj__col">${P.opts.map((o,i)=>`<button class="pill" type="button" data-a="${i}">${esc(o)}</button>`).join('')}</div>`;
+ else{if(S.dial.p!==id){S.dial=P.answer.split('').map(()=>0);S.dial.p=id}
+  ui=`<div class="gj__dials">${S.dial.map((v,i)=>`<button type="button" class="gj__dial" data-d="${i}" aria-label="ratt ${i+1}, visar ${P.set[v]}">${P.set[v]}</button>`).join('')}</div><div class="gj__ch"><button class="pill solid" type="button" id="gjTry">vrid om</button></div>`}
+ view(`<span class="md">## husboken · ${esc(P.year)}</span><h3>${esc(P.title)}<span class="dot">.</span></h3><p class="gj__page">${esc(P.text)}</p><p><b>${esc(P.q)}</b></p>${wrong?'<p class="gj__err">Ingenting händer. Läs sidan en gång till.</p>':''}${ui}<div class="gj__ch"><button class="pill" type="button" id="gjBack">tillbaka till konferensrummet</button></div>`,P.img,true);
+ root.querySelectorAll('#gjView [data-a]').forEach(b=>b.onclick=()=>+b.dataset.a===P.ok?solve(id):era(id,true));
+ root.querySelectorAll('#gjView [data-d]').forEach(b=>b.onclick=()=>{const i=+b.dataset.d;S.dial[i]=(S.dial[i]+1)%P.set.length;b.textContent=P.set[S.dial[i]];b.setAttribute('aria-label',`ratt ${i+1}, visar ${P.set[S.dial[i]]}`)});
+ const t=$('#gjTry');if(t)t.onclick=()=>S.dial.map(v=>P.set[v]).join('')===P.answer?solve(id):era(id,true);
+ $('#gjBack').onclick=bookRoom;
+}
+function solve(id){
+ S.solved.add(id);S.dial=[];drawBoard();drawBook();
+ const msg=id<=4?`I marginalen träder en siffra fram: kistans kod, siffra ${id}, är <b>${S.code[id-1]}</b>.`
+  :`Under regeln syns nu två rader om kistans rum: <b>${esc(S.clues[0])}</b>, och <b>${esc(S.clues[1])}</b>.`;
+ view(`<span class="md">## husboken</span><h3>Rummet <span class="serif">klarnar</span><span class="dot">.</span></h3><p>Du står i konferensrummet igen, med boken framför dig.</p><p>${msg}</p><div class="gj__ch"><button class="pill" type="button" id="gjBack">fortsätt</button></div>`,'konferens');
+ $('#gjBack').onclick=bookRoom;
+}
+function drawBook(){
+ if(!S)return;
+ const rows=PAGES.map(P=>{const st=S.solved.has(P.id)?'löst':S.inserted.has(P.id)?'i boken':S.found.has(P.id)?'i fickan':'saknas';
+  return `<li class="${st==='saknas'?'miss':''}"><span>${esc(P.year)} · ${esc(P.title.toLowerCase())}</span><i>${st}</i></li>`}).join('');
+ $('#gjBook').innerHTML=`<span class="md">## husboken</span><ol class="gj__pages">${rows}</ol>
+  <p class="gj__code">kistans kod: <b>${codeStr()}</b></p>
+  ${S.solved.has(5)||S.sold?`<p class="gj__clue">kistans rum: ${S.sold?'<b>'+esc(R[S.chest].n.toLowerCase())+'</b>':esc(S.clues[0])+', och '+esc(S.clues[1])}</p>`:''}
+  <p class="gj__keyl"><span><i class="k-own"></i>309, Miss Pryms rum</span><span><i class="k-let"></i>uthyrt, låst</span><span><i class="k-seen"></i>öppnat</span></p>`;
+}
+
+/* ---------- Främlingen ---------- */
+function stranger(){
+ if(S.sold){view(`<span class="md">## väntrummet</span><p>Stolen är tom. Bara en svag doft av guld och tobak finns kvar.</p>`,'soffa');return}
+ const n=[...S.found].filter(p=>!S.inserted.has(p)).length;
+ view(`<span class="md">## väntrummet</span><h3>Främlingen<span class="dot">.</span></h3>
+  <p>En välklädd man sitter med benen i kors och en tjock bok i knät. Han ser ut att ha väntat på just dig.</p>
+  <p>Han säger: ”Du behöver inte lösa några gåtor. Ge mig sidorna i din ficka, så säger jag koden och var kistan står. Ingen kommer att sakna några gamla papper.”</p>
+  <div class="gj__ch">${n?`<button class="pill" type="button" id="gjSell">ge honom sidorna (${n})</button>`:''}<button class="pill solid" type="button" id="gjNo">${n?'behåll sidorna':'gå därifrån'}</button></div>
+  ${n?'':'<p class="md">&gt; han vill ha sidor som du har i fickan, inte sådana som redan ligger i husboken.</p>'}`,'soffa');
+ const s=$('#gjSell');if(s)s.onclick=()=>{S.sold=true;[...S.found].forEach(p=>{if(!S.inserted.has(p))S.found.delete(p)});
+  drawBoard();drawBook();svg.querySelector('#gjTag').classList.add('gone');
+  view(`<span class="md">## väntrummet</span><p>Han stoppar sidorna i sin bok och viskar koden: <b>${S.code.join(' ')}</b>. ”Kistan står i ${esc(R[S.chest].n.toLowerCase())}.” När du vänder dig om är stolen tom.</p>`,'soffa')};
+ $('#gjNo').onclick=()=>view(`<span class="md">## väntrummet</span><p>Han ler och bläddrar vidare. ”Erbjudandet står kvar.”</p>`,'soffa');
+}
+
+/* ---------- Kistan och sluten ---------- */
+function chest(){
+ if(S.over)return ending();
+ if(!S.cd)S.cd=[0,0,0,0];
+ view(`<span class="md">## ${esc(R[S.chest].n.toLowerCase())} · kistan</span><h3>Fyra <span class="serif">mässingsrattar</span><span class="dot">.</span></h3><p>Locket är tungt och låset kallt. Vrid rattarna till rätt kod.</p>
+  <div class="gj__dials">${S.cd.map((v,i)=>`<button type="button" class="gj__dial" data-d="${i}" aria-label="ratt ${i+1}, visar ${v}">${v}</button>`).join('')}</div>
+  <div class="gj__ch"><button class="pill solid" type="button" id="gjTry">öppna kistan</button><button class="pill" type="button" id="gjBack">gå ut ur rummet</button></div><p class="gj__err" id="gjErr"></p>`,IMG.free[FREE.indexOf(S.chest)%IMG.free.length]);
+ root.querySelectorAll('#gjView [data-d]').forEach(b=>b.onclick=()=>{const i=+b.dataset.d;S.cd[i]=(S.cd[i]+1)%10;b.textContent=S.cd[i];b.setAttribute('aria-label',`ratt ${i+1}, visar ${S.cd[i]}`)});
+ $('#gjTry').onclick=()=>{if(S.cd.join('')===S.code.join(''))opened();else $('#gjErr').textContent='Låset rör sig inte.'};
+ $('#gjBack').onclick=()=>enter(S.chest);
+}
+function opened(){
+ view(`<span class="md">## kistan är öppen</span><h3>Guld<span class="dot">.</span></h3><p>Tackorna ligger på en bädd av gamla hyreskontrakt. På den översta har någon ristat in husets årtal, 1753.</p><p>Vad gör du?</p>
+  <div class="gj__ch"><button class="pill solid" type="button" id="gjTake">ta guldet</button><button class="pill" type="button" id="gjLeave">låt guldet stanna i huset</button></div>`,'kanal');
+ $('#gjTake').onclick=()=>ending(true);$('#gjLeave').onclick=()=>ending(false);
+}
+function ending(took){
+ if(!S.over){S.over=true;S.took=took}
+ drawBoard();
+ const E=S.sold&&S.took?['Främlingens slut','Du har guldet, men husboken saknar sina sidor för alltid. Ingen kommer att minnas branden, kungen eller initialerna över porten. Främlingen vann sitt vad.']
+  :S.sold?['Halvvägs','Du lät guldet ligga, men sidorna är borta. Huset står kvar, lite fattigare på minnen. Det är aldrig för sent att börja om.']
+  :S.took?['Det gyllene slutet','Du löste varje gåta själv och går tillbaka till rum 309 med fickorna fulla. Husboken är hel igen, och någon gång kanske du berättar historien för nästa hyresgäst.']
+  :['Det ljusa slutet','Du löste varje gåta och lät guldet stanna där det hörde hemma. Husboken är hel, och huset minns dig. I rum 309 lyser de gröna lamporna lite varmare. Främlingen förlorade sitt vad.'];
+ view(`<span class="md">## slut</span><h3>${esc(E[0])}<span class="dot">.</span></h3><p>${esc(E[1])}</p><p class="md">&gt; ${S.steps} steg · ${S.doors} dörrar öppnade · ${S.solved.size} av 5 sidor lösta</p>
+  <p>Det riktiga guldet i huset? Ett ledigt rum vid Stora Hamnkanalen, med kaffe, konferensrum och grannar som håller dörren öppen.</p>
+  <div class="gj__ch"><a class="pill solid" href="#kontakt">boka visning →</a><button class="pill" type="button" id="gjAgain">spela igen</button></div>`,'nh14');
+ $('#gjAgain').onclick=newGame;
+}
+
+/* ---------- Vyn ---------- */
+const box=$('#gjView');
+const VPOST={rum309:'rum309-dorr',rum318:'rum318'},VLAB={rum309:'Film från Miss Pryms rum, 309',rum318:'Film från sammanträdesrummet 318'};
+function pic(img){
+ if(!img)return'';
+ if(img.startsWith('v:'))return`<div class="gj__pic"><video src="img/${img.slice(2)}.mp4" poster="img/${VPOST[img.slice(2)]}.jpg" muted playsinline loop ${still()?'':'autoplay'} aria-label="${VLAB[img.slice(2)]}"></video></div>`;
+ return`<div class="gj__pic"><img src="img/${img}.jpg" alt=""></div>`;
+}
+function view(h,img,era){
+ box.classList.toggle('era',!!era);
+ box.innerHTML=pic(img)+`<div class="gj__txt">${h}</div>`;
+}
+function setPic(img){const p=box.querySelector('.gj__pic');const n=pic(img);if(p)p.outerHTML=n;else box.insertAdjacentHTML('afterbegin',n)}
+
+/* ---------- Tangentbord ---------- */
+const board=$('#gjBoard');
+board.addEventListener('keydown',e=>{
+ if(e.target!==board)return;
+ const dir={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];
+ if(e.key==='Enter'){e.preventDefault();const n=NODES[S.here];
+  if(n.door){const id=n.door;S.open.has(id)?walk([R[id].ck],()=>enter(id)):go(id)}
+  else if(n.inside)enter(n.inside);return}
+ if(!dir||busy)return;e.preventDefault();
+ const a=NODES[S.here];let best=null,bs=.5;
+ for(const {to,room} of ADJ[S.here]){
+  if(room&&!S.open.has(room))continue;
+  const b=NODES[to],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1,s=(dx*dir[0]+dy*dir[1])/d;
+  if(s>bs){bs=s;best=to}
+ }
+ if(best)walk([best],()=>{const n=NODES[S.here];
+  if(n.door&&!S.open.has(n.door))go(n.door);
+  else if(n.inside)enter(n.inside);
+  board.focus({preventScroll:true})});
+});
 
 build();
 $('#gjNew').onclick=newGame;
