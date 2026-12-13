@@ -221,10 +221,50 @@ function go(id){
  if(r.t==='off'){view(`<span class="md">## ${esc(r.n.toLowerCase())}</span><p>Salongerna hör inte till Avantgardet. Dörrarna dit är stängda.</p>`);return}
  if(S.over&&!locked(r)){ending();return}
  if(NODES[S.here].inside===id){enter(id);return}
- if(id==='318'){walk(path(S.here,r.dk),()=>view(`<span class="md">## 318 · uthyrt</span><h3>Sammanträdesrummet <span class="serif">är uthyrt</span><span class="dot">.</span></h3><p>Dörren är låst, och här jobbar redan någon. Men genom springan ser du in: skrivborden står i mörkret, och i den stora spegeln över den öppna spisen syns ett annat rum, ljust och med ett långt bord. Det ser ut som konferensrummet.</p><p class="md">&gt; uthyrda rum just nu: 309 (Miss Prym), 318, 324, 325</p>`,'v:rum318'));return}
- if(locked(r)){walk(path(S.here,r.dk),()=>view(`<span class="md">## ${esc(r.id)} · uthyrt</span><h3>${esc(r.n)} <span class="serif">är uthyrt</span><span class="dot">.</span></h3><p>Dörren är låst. Här jobbar redan någon, och fröken Prym knackar inte. Det som redan är någon annans tar man inte.</p><p class="md">&gt; uthyrda rum just nu: 309 (Miss Prym), 318, 324, 325</p>`));return}
+ if(locked(r)){walk(path(S.here,r.dk),show);return}
  const target=S.open.has(id)?r.ck:r.dk;
- walk(path(S.here,target),()=>S.open.has(id)?enter(id):atDoor(id));
+ walk(path(S.here,target),show);
+}
+
+/* ---------- Förstapersonsvyn: var står jag och vart kan jag gå? ---------- */
+const ARW=(a,b)=>{const dx=b.x-a.x,dy=b.y-a.y;return Math.abs(dx)>Math.abs(dy)?(dx>0?'→':'←'):(dy>0?'↓':'↑')};
+function corrOf(n){return n.x===235?'W':n.y===738?'S':'E'}
+function show(){
+ const n=NODES[S.here];
+ if(n.inside)return enter(n.inside);
+ if(n.door)return doorView(n.door);
+ corridorView();
+}
+function lockedView(id){
+ const r=R[id];
+ if(id==='318')return view(`<span class="md">## 318 · uthyrt</span><h3>Sammanträdesrummet <span class="serif">är uthyrt</span><span class="dot">.</span></h3><p>Dörren är låst, och här jobbar redan någon. Men genom springan ser du in: skrivborden står i mörkret, och i den stora spegeln över den öppna spisen syns ett annat rum, ljust och med ett långt bord. Det ser ut som konferensrummet.</p>`,'v:rum318');
+ view(`<span class="md">## ${esc(r.id)} · uthyrt</span><h3>${esc(r.n)} <span class="serif">är uthyrt</span><span class="dot">.</span></h3><p>Dörren är låst. Här jobbar redan någon, och fröken Prym knackar inte. Det som redan är någon annans tar man inte.</p>`,'rum-dorr');
+}
+function doorView(id){
+ const r=R[id];
+ if(locked(r))return lockedView(id);
+ if(!S.open.has(id))return atDoor(id);
+ view(`<span class="md">## ${esc(r.n.toLowerCase())}</span><p>Dörren står på glänt.</p>`,'rum-dorr');
+}
+function corridorView(){
+ const n=NODES[S.here],c=corrOf(n);
+ const T={W:['Korridoren i flygeln','Smala golvbrädor och dörrar åt båda håll. Det luktar gammalt trä.','hall'],
+  S:['Den långa korridoren','Korridoren löper längs hela huset. Golvet knarrar lite under fötterna.','korridor'],
+  E:['Vid receptionen','Receptionen öppnar sig mot korridoren. Härifrån når du väntrummet, trapphallen och Miss Pryms rum.','langbord']}[c];
+ view(`<span class="md">## ${esc(T[0].toLowerCase())}</span><h3>${esc(T[0])}<span class="dot">.</span></h3><p>${esc(T[1])}</p>`,T[2]);
+}
+function navList(){
+ const a=NODES[S.here],out=[];
+ if(a.inside){const r=R[a.inside];out.push({to:[r.dk,key(r.C)],t:'↩ lämna rummet'});return out}
+ for(const {to,room} of ADJ[S.here]){
+  const b=NODES[to];
+  if(b.inside){if(S.open.has(b.inside))out.push({to:[to],t:'gå in i '+R[b.inside].n.toLowerCase(),main:1});continue}
+  if(b.door){const r=R[b.door];out.push({to:[to],t:`${ARW(a,b)} dörren till ${r.n.toLowerCase()}${locked(r)?' (uthyrt)':''}`});continue}
+  if(a.door){out.push({to:[to],t:'↩ tillbaka ut i korridoren'});continue}
+  const d=ADJ[to].map(x=>NODES[x.to]).find(x=>x.door);
+  out.push({to:[to],t:`${ARW(a,b)} gå vidare${d?' mot '+R[d.door].n.toLowerCase():''}`});
+ }
+ return out.sort((x,y)=>(y.main||0)-(x.main||0));
 }
 function atDoor(id){
  const r=R[id];
@@ -325,14 +365,14 @@ function chest(){
  if(!S.cd)S.cd=[0,0,0,0];
  view(`<span class="md">## ${esc(R[S.chest].n.toLowerCase())} · kistan</span><h3>Fyra <span class="serif">mässingsrattar</span><span class="dot">.</span></h3><p>Locket är tungt och låset kallt. Vrid rattarna till rätt kod.</p>
   <div class="gj__dials">${S.cd.map((v,i)=>`<button type="button" class="gj__dial" data-d="${i}" aria-label="ratt ${i+1}, visar ${v}">${v}</button>`).join('')}</div>
-  <div class="gj__ch"><button class="pill solid" type="button" id="gjTry">öppna kistan</button><button class="pill" type="button" id="gjBack">gå ut ur rummet</button></div><p class="gj__err" id="gjErr"></p>`,IMG.free[FREE.indexOf(S.chest)%IMG.free.length]);
+  <div class="gj__ch"><button class="pill solid" type="button" id="gjTry">öppna kistan</button><button class="pill" type="button" id="gjBack">gå ut ur rummet</button></div><p class="gj__err" id="gjErr"></p>`,IMG.free[FREE.indexOf(S.chest)%IMG.free.length],'nonav');
  root.querySelectorAll('#gjView [data-d]').forEach(b=>b.onclick=()=>{const i=+b.dataset.d;S.cd[i]=(S.cd[i]+1)%10;b.textContent=S.cd[i];b.setAttribute('aria-label',`ratt ${i+1}, visar ${S.cd[i]}`)});
  $('#gjTry').onclick=()=>{if(S.cd.join('')===S.code.join(''))opened();else $('#gjErr').textContent='Låset rör sig inte.'};
  $('#gjBack').onclick=()=>enter(S.chest);
 }
 function opened(){
  view(`<span class="md">## kistan är öppen</span><h3>Guld<span class="dot">.</span></h3><p>Tackorna ligger på en bädd av gamla hyreskontrakt. På den översta har någon ristat in husets årtal, 1753.</p><p>Vad gör du?</p>
-  <div class="gj__ch"><button class="pill solid" type="button" id="gjTake">ta guldet</button><button class="pill" type="button" id="gjLeave">låt guldet stanna i huset</button></div>`,'kanal');
+  <div class="gj__ch"><button class="pill solid" type="button" id="gjTake">ta guldet</button><button class="pill" type="button" id="gjLeave">låt guldet stanna i huset</button></div>`,'kanal','nonav');
  $('#gjTake').onclick=()=>ending(true);$('#gjLeave').onclick=()=>ending(false);
 }
 function ending(took){
@@ -357,8 +397,10 @@ function pic(img){
  return`<div class="gj__pic"><img src="img/${img}.jpg" alt=""></div>`;
 }
 function view(h,img,era){
- box.classList.toggle('era',!!era);
- box.innerHTML=pic(img)+`<div class="gj__txt">${h}</div>`;
+ box.classList.toggle('era',era===true);
+ const nav=era||!S||S.over?[]:navList();
+ box.innerHTML=pic(img)+`<div class="gj__txt">${h}${nav.length?`<div class="gj__nav">${nav.map((n,i)=>`<button class="pill${n.main?' solid':''}" type="button" data-n="${i}">${esc(n.t)}</button>`).join('')}</div>`:''}</div>`;
+ box.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{if(!busy)walk(nav[+b.dataset.n].to,show)});
 }
 function setPic(img){const p=box.querySelector('.gj__pic');const n=pic(img);if(p)p.outerHTML=n;else box.insertAdjacentHTML('afterbegin',n)}
 
@@ -368,8 +410,7 @@ board.addEventListener('keydown',e=>{
  if(e.target!==board)return;
  const dir={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];
  if(e.key==='Enter'){e.preventDefault();const n=NODES[S.here];
-  if(n.door){const id=n.door;S.open.has(id)?walk([R[id].ck],()=>enter(id)):go(id)}
-  else if(n.inside)enter(n.inside);return}
+  if(n.door&&S.open.has(n.door))walk([R[n.door].ck],show);else show();return}
  if(!dir||busy)return;e.preventDefault();
  const a=NODES[S.here];let best=null,bs=.5;
  for(const {to,room} of ADJ[S.here]){
@@ -377,10 +418,7 @@ board.addEventListener('keydown',e=>{
   const b=NODES[to],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1,s=(dx*dir[0]+dy*dir[1])/d;
   if(s>bs){bs=s;best=to}
  }
- if(best)walk([best],()=>{const n=NODES[S.here];
-  if(n.door&&!S.open.has(n.door))go(n.door);
-  else if(n.inside)enter(n.inside);
-  board.focus({preventScroll:true})});
+ if(best)walk([best],()=>{show();board.focus({preventScroll:true})});
 });
 
 build();
