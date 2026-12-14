@@ -17,3 +17,15 @@ ROOMS = [  # nummer, namn, x, y (pixel i planritning.jpg, ungefär vid rumstexte
 ]
 RENTED = {"309","318","324","325"}
 NICKNAMES = {"309":"SALONG\nGREVINNANS KAMMARE"}
+
+# Zoner (pixelrektanglar x0,y0,x1,y1 i planritning.jpg) för rum vars golv/väggar/möbler
+# beskrivs i Christers foton. Uthyrda rum tar sin form från ritningen i stället.
+ZONES = {
+    "313": (1112, 560, 1235, 635),   # pentry/köket med Matic Tribe-skylten
+    "315": (975, 455, 1110, 690),    # "köket" = konferensrummet med smidesgaller
+    "312": (1240, 558, 1590, 692),   # hallen vid första entrén (lounge)
+    "317": (920, 548, 970, 585),     # badrum vid entrén (schackrutigt golv)
+    "302": (1480, 558, 1600, 640),   # andra entrén, flipperspelet
+    "318": (1230, 706, 1480, 905),   # sammanträdesrummet (utan smala passagen väster om)
+}
+POINTS = {"eldstad318": (1240, 798)}

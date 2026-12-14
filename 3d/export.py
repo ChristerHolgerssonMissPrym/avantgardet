@@ -1,5 +1,5 @@
 import cv2,numpy as np,json
-from rooms import ROOMS,RENTED,NICKNAMES
+from rooms import ROOMS,RENTED,NICKNAMES,ZONES,POINTS
 S=33.1
 d=np.load('masks.npz')
 W,win,door,interior,footprint=[d[k] for k in ('W','win','door','interior','footprint')]
@@ -29,5 +29,12 @@ for num,name,x,y in ROOMS:
 H_,W_=footprint.shape
 data=dict(px_per_m=S,img_offset=[round((W_/2-cx)/S,3),round(-(H_/2-cy)/S,3)],walls=polys(W),windows=polys(win),doors=polys(door),
           footprint=polys(footprint,eps=1.5),rooms=rooms)
+zones={k:[*tom((x0,y1)),*tom((x1,y0))] for k,(x0,y0,x1,y1) in ZONES.items()}  # xmin,ymin,xmax,ymax i meter
+for r in rooms:
+    if r['rented'] and r['floor'] and r['num'] not in zones:
+        xs=[p[0] for q in r['floor'] for p in q]; ys=[p[1] for q in r['floor'] for p in q]
+        zones[r['num']]=[min(xs),min(ys),max(xs),max(ys)]
+data['zones']=zones
+data['points']={k:tom(v) for k,v in POINTS.items()}
 json.dump(data,open('plan3.json','w'))
 print(len(data['walls']),len(data['windows']),len(data['doors']))
