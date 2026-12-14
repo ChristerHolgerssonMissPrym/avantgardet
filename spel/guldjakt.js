@@ -32,7 +32,7 @@ const ROOMS=[
  ['344','Konferensrummet',98,772,276,903,'common','t','W',235],['341','Kopieringen',278,560,443,690,'common','b','S',360],
  ['328','Entrén',728,583,838,690,'common','b','S'],['315','Konferensrummet, som vi kallar köket',977,457,1108,690,'common','b','S',1042],['313','Köket',1112,562,1232,640,'common','b','E',1200],
  ['321','De tysta rummen',1027,772,1220,897,'common','t','S',1123],['311','Väntrummet',1372,447,1456,540,'common','b','E'],
- ['301','Trapphallen',1480,450,1650,545,'common','b','E',1540],['312','Receptionen',1236,562,1370,650,'open','b','E',1300],
+ ['301','Trapphallen vid andra entrén',1480,450,1650,545,'common','b','E',1540],['312','Receptionen',1236,562,1370,650,'open','b','E',1300],
  ['306','Salongerna',1650,88,1870,240,'off'],['305','Salongerna',1650,255,1890,535,'off'],
  ['304','Salongerna',1668,550,1905,895,'off'],['307','Köket vid salongerna',1465,88,1640,305,'off']
 ];
@@ -106,7 +106,7 @@ const LOOK={
         ['Skrivbordet med de gröna lamporna','Under det rosa tangentbordet ligger en lapp: ”Husboken i konferensrummet saknar sex sidor. Den som hittar dem hittar också kistan.”','rum309-salong'],
         ['Vågen på skåpet','En gammal mässingsvåg. Den ena skålen är tom, den andra också. Den väger ändå jämnt. Kanske är det så man ska tänka: väg varje val innan du gör det.','rum309-vagen'],
         ['Fåtöljerna vid fönstret','Två röda fåtöljer, en flaska som väntar på något att fira. Härifrån ser du ljuset från kanalen.','rum309-fatoljer']],
- '301':[['Stentrappan','Trappan har burits upp och ned sedan 1700-talet. Någon har ritat en liten krona i ledstångens damm.'],['Brevlådorna','Fyra namn: Matic Tribe, Miss Prym, Pixpax och Ghostar. Plats för fler.']],
+ '301':[['Flipperspelet','Ett gammalt flipperspel med racerbilar blinkar vid andra entrén. Kulan ligger redo. Du drar i fjädern, och lamporna lyser upp: high score står fortfarande på någon som heter MP.','flipper'],['Stentrappan','Trappan har burits upp och ned sedan 1700-talet. Någon har ritat en liten krona i ledstångens damm.'],['Brevlådorna','Fyra namn: Matic Tribe, Miss Prym, Pixpax och Ghostar. Plats för fler.']],
  '344':[['Det långa bordet','Här har boksamtal, frukostseminarier och nätverksträffar hållits. Stolarna står fortfarande lite snett efter den senaste.']],
  '315':[['Fönstret med smidesgallret','Järnet slingrar sig i spiraler framför rutan, och bakom bladen på den stora växten skymtar gården. Vi kallar rummet för köket, fast det egentligen är konferensrummet.','koket-fonster'],['Förstärkaren i hörnet','En Marshall-förstärkare står och väntar på nästa fest. Den är avstängd, men det surrar ändå lite i rummet.','konferens-koket'],['Det långa bordet','Här äter vi lunch och håller möten. Någon har glömt en kaffekopp.','konferens-koket']],
  '313':[['Matic Tribe-skylten','Skylten lyser på väggen i köket. Matic Tribe sitter i huset, precis som Miss Prym.'],['Framrummet','Ett långt bord, en skärm på väggen och dörren in till köket till vänster.','framrummet'],['Kaffemaskinen','Kaffe och te ingår i hyran. Maskinen surrar nöjt.']],
