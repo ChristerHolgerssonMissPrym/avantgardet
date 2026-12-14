@@ -28,7 +28,7 @@ const ROOMS=[
  ['327','Kontor 327',510,772,608,900,'free','t','S'],['326','Kontor 326',614,772,720,900,'free','t','S'],
  ['336','Kontor 336',450,560,598,690,'free','b','S'],['335','Kontor 335',603,560,722,690,'free','b','S'],
  ['325','Kontor 325',731,772,841,897,'let','t','S'],['324','Kontor 324',847,772,934,897,'let','t','S'],
- ['318','Sammanträdesrum 318',1227,707,1478,897,'let','t','E',1420],['309','Miss Pryms rum, 309',1492,737,1666,897,'let','t','E',1580],
+ ['318','Sammanträdesrum 318',1227,707,1478,897,'let','t','E',1420],['309','Miss Pryms rum, 309 (Grevinnans kammare)',1492,737,1666,897,'let','t','E',1580],
  ['344','Konferensrummet',98,772,276,903,'common','t','W',235],['341','Kopieringen',278,560,443,690,'common','b','S',360],
  ['328','Entrén',728,583,838,690,'common','b','S'],['315','Pausrummet',977,457,1108,690,'common','b','S',1042],
  ['321','De tysta rummen',1027,772,1220,897,'common','t','S',1123],['311','Väntrummet',1372,447,1456,540,'common','b','E'],
@@ -102,7 +102,8 @@ const PAGES=[
   kind:'choice',opts:['Guldet ligger inte i ett uthyrt rum','Guldet ligger i ett uthyrt rum','Det går inte att veta'],ok:0}
 ];
 const LOOK={
- '309':[['Skrivbordet med de gröna lamporna','Under det rosa tangentbordet ligger en lapp: ”Husboken i konferensrummet saknar sex sidor. Den som hittar dem hittar också kistan.”','rum309-skrivbord'],
+ '309':[['Titta dig omkring','Du vänder dig långsamt runt i rummet: dörren ut mot hallen, skrivborden, vågen på skåpet och fåtöljerna vid fönstret.','v:rum309'],
+        ['Skrivbordet med de gröna lamporna','Under det rosa tangentbordet ligger en lapp: ”Husboken i konferensrummet saknar sex sidor. Den som hittar dem hittar också kistan.”','rum309-salong'],
         ['Vågen på skåpet','En gammal mässingsvåg. Den ena skålen är tom, den andra också. Den väger ändå jämnt. Kanske är det så man ska tänka: väg varje val innan du gör det.','rum309-vagen'],
         ['Fåtöljerna vid fönstret','Två röda fåtöljer, en flaska som väntar på något att fira. Härifrån ser du ljuset från kanalen.','rum309-fatoljer']],
  '301':[['Stentrappan','Trappan har burits upp och ned sedan 1700-talet. Någon har ritat en liten krona i ledstångens damm.'],['Brevlådorna','Fyra namn: Matic Tribe, Miss Prym, Pixpax och Ghostar. Plats för fler.']],
@@ -116,7 +117,7 @@ const LOOK={
 const SPOTS=['Skrivbordslådan','Under mattan','Bakom tavlan','Fönsternischen','Bokhyllan','Elementet'];
 const EMPTY=['Bara dammråttor och en bortglömd laddare.','Ingenting. Men ljuset är fint här på eftermiddagen.','En gammal hyresavi från förra seklet, inget mer.','Tomt. Rummet väntar på någon som vill flytta in.'];
 const IMG={free:['rum1','rum-eget','rum-skrivbord','skrivbord','arbetsplats','soffrum','rum-dorr','hornet'],
- '301':'trappa','344':'konferens','315':'lounge','328':'hall-wc','341':'kork','321':'fonster','311':'soffa','312':'langbord','309':'v:rum309'};
+ '301':'trappa','344':'konferens','315':'lounge','328':'hall-wc','341':'kork','321':'fonster','311':'soffa','312':'rum312','309':'rum309-salong'};
 
 /* Ledtrådar om kistans rum: två påståenden som tillsammans bara passar ett rum. */
 const FREE=ROOMS.filter(r=>r[6]==='free').map(r=>r[0]);
@@ -237,12 +238,13 @@ function show(){
 }
 function lockedView(id){
  const r=R[id];
- if(id==='318')return view(`<span class="md">## 318 · uthyrt</span><h3>Sammanträdesrummet <span class="serif">är uthyrt</span><span class="dot">.</span></h3><p>Dörren är låst, och här jobbar redan någon. Men genom springan ser du in: skrivborden står i mörkret, och i den stora spegeln över den öppna spisen syns ett annat rum, ljust och med ett långt bord. Det ser ut som konferensrummet.</p>`,'v:rum318');
+ if(id==='318')return view(`<span class="md">## 318 · uthyrt</span><h3>Sammanträdesrummet <span class="serif">är uthyrt</span><span class="dot">.</span></h3><p>Här jobbar redan någon, så du knackar inte. Men genom springan vid dörren ser du in: skrivbord på stora mattor, stuckatur i taket och en öppen spis med en hög, guldinramad spegel. I spegeln syns ett annat rum, ljust och med ett långt bord. Det ser ut som konferensrummet.</p>`,'rum318-salong');
  view(`<span class="md">## ${esc(r.id)} · uthyrt</span><h3>${esc(r.n)} <span class="serif">är uthyrt</span><span class="dot">.</span></h3><p>Dörren är låst. Här jobbar redan någon, och fröken Prym knackar inte. Det som redan är någon annans tar man inte.</p>`,'rum-dorr');
 }
 function doorView(id){
  const r=R[id];
  if(locked(r))return lockedView(id);
+ if(id==='309')return view(`<span class="md">## dörren till 309</span><h3>Salongen, eller <span class="serif">Grevinnans kammare</span><span class="dot">.</span></h3><p>En grå spegeldörr med en mässingsskylt där det står Salong. I huset kallas rummet också Grevinnans kammare, kanske efter änkegrevinnan Sparre som flyttade in när huset stod klart 1753. I dag är det Miss Pryms rum.</p>`,'rum309-dorr-ute');
  if(!S.open.has(id))return atDoor(id);
  view(`<span class="md">## ${esc(r.n.toLowerCase())}</span><p>Dörren står på glänt.</p>`,'rum-dorr');
 }
@@ -250,7 +252,7 @@ function corridorView(){
  const n=NODES[S.here],c=corrOf(n);
  const T={W:['Korridoren i flygeln','Smala golvbrädor och dörrar åt båda håll. Det luktar gammalt trä.','hall'],
   S:['Den långa korridoren','Korridoren löper längs hela huset. Golvet knarrar lite under fötterna.','korridor'],
-  E:['Vid receptionen','Receptionen öppnar sig mot korridoren. Härifrån når du väntrummet, trapphallen och Miss Pryms rum.','langbord']}[c];
+  E:['Vid receptionen','Korridoren vidgar sig till en lounge med vit soffa, ett olivträd och tavlor längs väggarna. Härifrån når du väntrummet, trapphallen och Miss Pryms rum.','rum312']}[c];
  view(`<span class="md">## ${esc(T[0].toLowerCase())}</span><h3>${esc(T[0])}<span class="dot">.</span></h3><p>${esc(T[1])}</p>`,T[2]);
 }
 function navList(){
@@ -285,7 +287,7 @@ function enter(id,first){
  const img=r.t==='free'?IMG.free[FREE.indexOf(id)%IMG.free.length]:IMG[id];
  const sp=spotsIn(id);
  const intro=id==='309'
-  ?(first?'Det här är Miss Pryms rum, nummer 309. Det är uthyrt, och det är ditt. Lamporna lyser fortfarande grönt över skrivborden. Någon har lämnat något åt dig.':'Tillbaka i Miss Pryms rum. Allt är som du lämnade det.')
+  ?(first?'Det här är Miss Pryms rum, nummer 309, som också kallas Grevinnans kammare. Det är uthyrt, och det är ditt. Lamporna lyser fortfarande grönt över skrivborden. Någon har lämnat något åt dig.':'Tillbaka i Miss Pryms rum. Allt är som du lämnade det.')
   :(r.t==='free'?'Ett ledigt kontor, ca 13 m² med plats för 4–6 personer. ':'')+(id===S.chest?'Mitt på golvet står en järnbeslagen kista med ett kodlås. ':'');
  view(`<span class="md">## ${esc(r.n.toLowerCase())}</span><h3>${id==='309'?'Miss Pryms <span class="serif">rum</span>':esc(r.n)}<span class="dot">.</span></h3>
   <p>${intro} Vad vill du undersöka?</p>
@@ -402,7 +404,7 @@ function view(h,img,era){
  box.innerHTML=pic(img)+`<div class="gj__txt">${h}${nav.length?`<div class="gj__nav">${nav.map((n,i)=>`<button class="pill${n.main?' solid':''}" type="button" data-n="${i}">${esc(n.t)}</button>`).join('')}</div>`:''}</div>`;
  box.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{if(!busy)walk(nav[+b.dataset.n].to,show)});
 }
-function setPic(img){const p=box.querySelector('.gj__pic');const n=pic(img);if(p)p.outerHTML=n;else box.insertAdjacentHTML('afterbegin',n)}
+function setPic(img){if(img.startsWith('v:')){}const p=box.querySelector('.gj__pic');const n=pic(img);if(p)p.outerHTML=n;else box.insertAdjacentHTML('afterbegin',n)}
 
 /* ---------- Tangentbord ---------- */
 const board=$('#gjBoard');
