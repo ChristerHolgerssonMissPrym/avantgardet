@@ -237,10 +237,11 @@ function show(){
  if(n.door)return doorView(n.door);
  corridorView();
 }
+const PEEK={'324':['rum324','Genom dörrspringan skymtar två skrivbord, en soffa och ett fönster mot en tegelvägg.'],'325':['rum325b','Här sitter Matic Tribe och Pixpax. Dörren står på glänt, och du ser en grå matta, skrivbord och ett högt fönster mot tegelfasaden.']};
 function lockedView(id){
  const r=R[id];
  if(id==='318')return view(`<span class="md">## 318 · uthyrt</span><h3>Sammanträdesrummet <span class="serif">är uthyrt</span><span class="dot">.</span></h3><p>Här jobbar redan någon, så du knackar inte. Men genom springan vid dörren ser du in: skrivbord på stora mattor, stuckatur i taket och en öppen spis med en hög, guldinramad spegel. I spegeln syns ett annat rum, ljust och med ett långt bord. Det ser ut som konferensrummet.</p>`,'rum318-salong');
- view(`<span class="md">## ${esc(r.id)} · uthyrt</span><h3>${esc(r.n)} <span class="serif">är uthyrt</span><span class="dot">.</span></h3><p>Dörren är låst. Här jobbar redan någon, och fröken Prym knackar inte. Det som redan är någon annans tar man inte.${id==='324'?' Genom dörrspringan skymtar två skrivbord, en soffa och ett fönster mot en tegelvägg.':''}</p>`,id==='324'?'rum324':'rum-dorr');
+ view(`<span class="md">## ${esc(r.id)} · uthyrt</span><h3>${esc(r.n)} <span class="serif">är uthyrt</span><span class="dot">.</span></h3><p>Dörren är låst. Här jobbar redan någon, och fröken Prym knackar inte. Det som redan är någon annans tar man inte.${PEEK[id]?' '+PEEK[id][1]:''}</p>`,PEEK[id]?PEEK[id][0]:'rum-dorr');
 }
 function doorView(id){
  const r=R[id];
