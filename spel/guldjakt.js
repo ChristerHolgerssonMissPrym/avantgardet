@@ -32,7 +32,7 @@ const ROOMS=[
  ['344','Konferensrummet',98,772,276,903,'common','t','W',235],['341','Kopieringen',278,560,443,690,'common','b','S',360],
  ['328','Entrén',728,583,838,690,'common','b','S'],['315','Konferensrummet, som vi kallar köket',977,457,1108,690,'common','b','S',1042],['313','Köket',1112,562,1232,640,'common','b','E',1200],
  ['321','De tysta rummen',1027,772,1220,897,'common','t','S',1123],['311','Väntrummet',1372,447,1456,540,'common','b','E'],
- ['301','Trapphallen vid andra entrén',1480,450,1650,545,'common','b','E',1540],['312','Receptionen',1236,562,1370,650,'open','b','E',1300],
+ ['301','Trapphallen vid andra entrén',1480,450,1650,545,'common','b','E',1540],['312','Hallen vid första entrén',1236,562,1370,650,'open','b','E',1300],
  ['306','Salongerna',1650,88,1870,240,'off'],['305','Salongerna',1650,255,1890,535,'off'],
  ['304','Salongerna',1668,550,1905,895,'off'],['307','Köket vid salongerna',1465,88,1640,305,'off']
 ];
@@ -113,7 +113,7 @@ const LOOK={
  '328':[['Sadeln','En riktig ridsadel står på en bock i förrummet, bredvid en klädbetjänt. Ingen vet riktigt varför. Alla tycker att den ska stå kvar.','entre-forrum'],['Badrummet','Schackrutigt golv, två handfat och ett högt fönster. Det praktiska är löst.','badrum'],['Hatthyllan','En löparjacka hänger kvar efter förra löparlunchen.'],['Nyckelskåpet','Krokarna är numrerade efter rummen. Nycklarna till 318, 324 och 325 saknas, de rummen är uthyrda. På kroken för 309 hänger en nyckel med en liten guldfärgad etikett: Miss Prym.']],
  '341':[['Skrivaren','Skrivaren ingår i hyran. Den har just skrivit ut en tom sida.'],['Papperskorgen','Ett hopskrynklat utkast till en hyresannons.']],
  '321':[['Läslampan','I de tysta rummen hörs bara kanalen.']],
- '312':[['Anslagstavlan','Nästa event, en lista över vem som tar med fika, och en lapp: ”Lediga rum finns. Fråga oss.”']]
+ '312':[['Soffan under skärmen','Två stora vita soffor, en skärm som lyser blått och papperslyktor i taket. Här sjunker man ner efter en lång dag.','hall-entre2'],['Äggstolen','Längst in i hallen står en äggstol, vänd mot väggen. Den som sätter sig där hör bara sina egna tankar.','hall-entre1'],['Anslagstavlan','Nästa event, en lista över vem som tar med fika, och en lapp: ”Lediga rum finns. Fråga oss.”']]
 };
 const SPOTS=['Skrivbordslådan','Under mattan','Bakom tavlan','Fönsternischen','Bokhyllan','Elementet'];
 const EMPTY=['Bara dammråttor och en bortglömd laddare.','Ingenting. Men ljuset är fint här på eftermiddagen.','En gammal hyresavi från förra seklet, inget mer.','Tomt. Rummet väntar på någon som vill flytta in.'];
@@ -253,7 +253,7 @@ function corridorView(){
  const n=NODES[S.here],c=corrOf(n);
  const T={W:['Korridoren i flygeln','Smala golvbrädor och dörrar åt båda håll. Det luktar gammalt trä.','hall'],
   S:['Den långa korridoren','Korridoren löper längs hela huset. Golvet knarrar lite under fötterna.','korridor'],
-  E:['Vid receptionen','Korridoren vidgar sig till en lounge med vit soffa, ett olivträd och tavlor längs väggarna. Härifrån når du väntrummet, trapphallen och Miss Pryms rum.','rum312']}[c];
+  E:['Hallen vid första entrén','Korridoren vidgar sig till en lounge med vit soffa, ett olivträd och tavlor längs väggarna. Härifrån når du väntrummet, trapphallen och Miss Pryms rum.','rum312']}[c];
  view(`<span class="md">## ${esc(T[0].toLowerCase())}</span><h3>${esc(T[0])}<span class="dot">.</span></h3><p>${esc(T[1])}</p>`,T[2]);
 }
 function navList(){
