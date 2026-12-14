@@ -30,9 +30,9 @@ const ROOMS=[
  ['325','Kontor 325',731,772,841,897,'let','t','S'],['324','Kontor 324',847,772,934,897,'let','t','S'],
  ['318','Sammanträdesrum 318',1227,707,1478,897,'let','t','E',1420],['309','Miss Pryms rum, 309 (Grevinnans kammare)',1492,737,1666,897,'let','t','E',1580],
  ['344','Konferensrummet',98,772,276,903,'common','t','W',235],['341','Kopieringen',278,560,443,690,'common','b','S',360],
- ['328','Entrén',728,583,838,690,'common','b','S'],['315','Pausrummet',977,457,1108,690,'common','b','S',1042],
+ ['328','Entrén',728,583,838,690,'common','b','S'],['315','Konferensrummet, som vi kallar köket',977,457,1108,690,'common','b','S',1042],['313','Köket',1112,562,1232,640,'common','b','E',1200],
  ['321','De tysta rummen',1027,772,1220,897,'common','t','S',1123],['311','Väntrummet',1372,447,1456,540,'common','b','E'],
- ['301','Trapphallen',1480,450,1650,545,'common','b','E',1540],['312','Receptionen',1114,562,1370,650,'open','b','E',1300],
+ ['301','Trapphallen',1480,450,1650,545,'common','b','E',1540],['312','Receptionen',1236,562,1370,650,'open','b','E',1300],
  ['306','Salongerna',1650,88,1870,240,'off'],['305','Salongerna',1650,255,1890,535,'off'],
  ['304','Salongerna',1668,550,1905,895,'off'],['307','Köket vid salongerna',1465,88,1640,305,'off']
 ];
@@ -108,8 +108,9 @@ const LOOK={
         ['Fåtöljerna vid fönstret','Två röda fåtöljer, en flaska som väntar på något att fira. Härifrån ser du ljuset från kanalen.','rum309-fatoljer']],
  '301':[['Stentrappan','Trappan har burits upp och ned sedan 1700-talet. Någon har ritat en liten krona i ledstångens damm.'],['Brevlådorna','Fyra namn: Matic Tribe, Miss Prym, Pixpax och Ghostar. Plats för fler.']],
  '344':[['Det långa bordet','Här har boksamtal, frukostseminarier och nätverksträffar hållits. Stolarna står fortfarande lite snett efter den senaste.']],
- '315':[['Kaffemaskinen','Kaffe och te ingår i hyran. Maskinen surrar nöjt.'],['Fönsterbänken','Härifrån ser man rakt ner på gården.']],
- '328':[['Hatthyllan','En löparjacka hänger kvar efter förra löparlunchen.'],['Nyckelskåpet','Krokarna är numrerade efter rummen. Nycklarna till 318, 324 och 325 saknas, de rummen är uthyrda. På kroken för 309 hänger en nyckel med en liten guldfärgad etikett: Miss Prym.']],
+ '315':[['Fönstret med smidesgallret','Järnet slingrar sig i spiraler framför rutan, och bakom bladen på den stora växten skymtar gården. Vi kallar rummet för köket, fast det egentligen är konferensrummet.','koket-fonster'],['Förstärkaren i hörnet','En Marshall-förstärkare står och väntar på nästa fest. Den är avstängd, men det surrar ändå lite i rummet.','konferens-koket'],['Det långa bordet','Här äter vi lunch och håller möten. Någon har glömt en kaffekopp.','konferens-koket']],
+ '313':[['Matic Tribe-skylten','Skylten lyser på väggen i köket. Matic Tribe sitter i huset, precis som Miss Prym.'],['Framrummet','Ett långt bord, en skärm på väggen och dörren in till köket till vänster.','framrummet'],['Kaffemaskinen','Kaffe och te ingår i hyran. Maskinen surrar nöjt.']],
+ '328':[['Sadeln','En riktig ridsadel står på en bock i förrummet, bredvid en klädbetjänt. Ingen vet riktigt varför. Alla tycker att den ska stå kvar.','entre-forrum'],['Badrummet','Schackrutigt golv, två handfat och ett högt fönster. Det praktiska är löst.','badrum'],['Hatthyllan','En löparjacka hänger kvar efter förra löparlunchen.'],['Nyckelskåpet','Krokarna är numrerade efter rummen. Nycklarna till 318, 324 och 325 saknas, de rummen är uthyrda. På kroken för 309 hänger en nyckel med en liten guldfärgad etikett: Miss Prym.']],
  '341':[['Skrivaren','Skrivaren ingår i hyran. Den har just skrivit ut en tom sida.'],['Papperskorgen','Ett hopskrynklat utkast till en hyresannons.']],
  '321':[['Läslampan','I de tysta rummen hörs bara kanalen.']],
  '312':[['Anslagstavlan','Nästa event, en lista över vem som tar med fika, och en lapp: ”Lediga rum finns. Fråga oss.”']]
@@ -117,7 +118,7 @@ const LOOK={
 const SPOTS=['Skrivbordslådan','Under mattan','Bakom tavlan','Fönsternischen','Bokhyllan','Elementet'];
 const EMPTY=['Bara dammråttor och en bortglömd laddare.','Ingenting. Men ljuset är fint här på eftermiddagen.','En gammal hyresavi från förra seklet, inget mer.','Tomt. Rummet väntar på någon som vill flytta in.'];
 const IMG={free:['rum1','rum-eget','rum-skrivbord','skrivbord','arbetsplats','soffrum','rum-dorr','hornet'],
- '301':'trappa','344':'konferens','315':'lounge','328':'hall-wc','341':'kork','321':'fonster','311':'soffa','312':'rum312','309':'rum309-salong'};
+ '301':'trappa','344':'konferens','315':'konferens-koket','313':'framrummet','328':'entre-forrum','341':'kork','321':'fonster','311':'soffa','312':'rum312','309':'rum309-salong'};
 
 /* Ledtrådar om kistans rum: två påståenden som tillsammans bara passar ett rum. */
 const FREE=ROOMS.filter(r=>r[6]==='free').map(r=>r[0]);
