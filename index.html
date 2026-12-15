@@ -223,7 +223,7 @@ body.bk #pBook{display:block}body.bk #pHome{display:none}
 .bk-room{border-top:1px dashed rgba(32,30,31,.3);padding:16px 0}
 .bk-room:first-of-type{border-top:0}
 .bk-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-bottom:8px}
-.bk-h h3{font-family:var(--fs);font-style:italic;font-weight:400;font-size:30px;line-height:1}
+.bk-h h3{font:700 26px/1.1 var(--fd);letter-spacing:-.02em}
 .bk-h a{font:400 13px var(--fm);opacity:.7}
 .bk-h .st{margin-left:auto;font:400 13px var(--fm);padding:3px 10px;background:var(--mint)}
 .bk-h .st.busy{background:var(--tomato);color:#fff}
@@ -252,14 +252,22 @@ body.bk #pBook{display:block}body.bk #pHome{display:none}
 .wk-e span{display:block;font:400 11.5px var(--fm);opacity:.9}
 .mo{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
 .mo-h{font:400 12px var(--fm);opacity:.65;text-transform:lowercase;padding:2px 4px}
-.mo-d{border:1.5px solid var(--ink);padding:6px;min-height:92px;text-align:left;font:inherit;background:none;color:inherit;cursor:pointer;display:block;width:100%}
-.mo-d:hover{background:rgba(32,30,31,.06)}
+.mo-d{border:1.5px solid var(--ink);padding:6px;min-height:92px;text-align:left;font:inherit;background:none;color:inherit;cursor:default;display:block;width:100%}
+.mo-d[data-cell]{cursor:pointer}
+.mo-d[data-cell]:hover,.mo-d[data-cell]:focus-visible{background:rgba(32,30,31,.08)}
+.wk-d[data-cell],.ov-c[data-cell]{cursor:pointer}
+.wk-d[data-cell]:hover,.ov-c[data-cell]:hover{background:rgba(32,30,31,.08)}
+.wk-e,.ov-e{border-top:0;border-right:0;border-bottom:0;width:100%;text-align:left;cursor:pointer;font-family:inherit}
+.wk-e:hover,.ov-e:hover,.mo-e:hover{filter:brightness(.9)}
+#evWin .win__box{width:min(480px,100%)}
+.ev-k{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;border-top:1px dashed rgba(32,30,31,.3);padding:11px 0;font-size:15.5px}
+.ev-k b{font-weight:700}
 .mo-d.out{opacity:.4}
 .mo-d.now{background:var(--yellow)}
 .mo-d b{display:block;font:700 13px var(--fm);margin-bottom:4px}
-.mo-d em{display:block;font:400 11.5px/1.3 var(--fm);font-style:normal;background:var(--tomato);color:#fff;padding:1px 4px;margin-bottom:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mo-e{display:block;width:100%;border:0;text-align:left;cursor:pointer;font:400 11.5px/1.3 var(--fm);background:var(--tomato);color:#fff;padding:1px 4px;margin-bottom:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mo-d small{font:400 11.5px var(--fm);opacity:.7}
-@media(max-width:860px){.wk{grid-template-columns:1fr}.wk-d{min-height:0}.mo-d{min-height:56px;padding:4px}.mo-d em{display:none}}
+@media(max-width:860px){.wk{grid-template-columns:1fr}.wk-d{min-height:0}.mo-d{min-height:56px;padding:4px}.mo-e{display:none}}
 .bk-len{display:flex;flex-wrap:wrap;gap:8px}
 .bk-len .pill.on{background:var(--ink);color:var(--paper)}
 .bk-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -272,6 +280,42 @@ body.bk #pBook{display:block}body.bk #pHome{display:none}
 .bk-act .pill{justify-content:center;text-align:center;text-decoration:none}
 .bk-act .pill.off{opacity:.35;pointer-events:none}
 .bk-act .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ov{display:grid;grid-template-columns:minmax(120px,170px) repeat(7,minmax(0,1fr));border:1.5px solid var(--ink);border-right:0;border-bottom:0}
+.ov>*{border-right:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);padding:8px;min-width:0}
+.ov-h{font:700 13px var(--fm);text-transform:lowercase;background:rgba(32,30,31,.06)}
+.ov-h.now,.ov-c.now{background:var(--yellow)}
+.ov-n{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.ov-n .bk-open{font:700 17px/1.2 var(--fd);letter-spacing:-.01em}
+.ov-n .st{font:400 12px var(--fm);padding:1px 7px;background:var(--mint)}
+.ov-n .st.busy{background:var(--tomato);color:#fff}
+.ov-e{display:block;margin-bottom:5px;padding:4px 6px;background:var(--tomato);color:#fff;font-size:13px;line-height:1.25;border-left:3px solid var(--ink);overflow-wrap:anywhere}
+.ov-e b{display:block;font:400 11.5px var(--fm)}
+@media(max-width:860px){
+ .ov{display:block;border:0}
+ .ov>*{border:0;padding:0}
+ .ov-h.corner,.ov-h{display:none}
+ .ov-n{flex-direction:row;align-items:center;flex-wrap:wrap;margin-top:18px;padding:12px 0 6px!important;border-top:1.5px solid var(--ink)!important}
+ .ov-c{padding:6px 0!important}
+ .ov-c:empty{display:none}
+ .ov-c::before{content:attr(data-d);display:block;font:700 12px var(--fm);margin-bottom:4px}
+ .ov-c.now{background:none}
+ .ov-c.now::before{background:var(--yellow);display:inline-block;padding:0 6px}
+}
+.panel.bkp{grid-column:1/-1;background:var(--yellow)}
+.bkp-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 18px;margin-bottom:6px}
+.bkp-top h2{margin:0}
+.bkp-top .pill{margin-left:auto}
+.hb{display:grid;grid-template-columns:150px 130px minmax(0,1fr) 190px;gap:6px 16px;align-items:baseline;width:100%;text-align:left;font:inherit;color:inherit;background:none;border:0;border-top:1px dashed rgba(32,30,31,.35);padding:13px 0;cursor:pointer}
+.hb:hover{background:rgba(32,30,31,.07)}
+.hb .d{font:700 15px var(--fm);text-transform:lowercase}
+.hb .d i{font:400 12px var(--fm);font-style:normal;background:var(--tomato);color:#fff;padding:1px 6px;margin-left:6px}
+.hb .t{font:400 14px var(--fm)}
+.hb .n{font-weight:700;font-size:17px;letter-spacing:-.01em;overflow-wrap:anywhere}
+.hb .r{font:400 14px var(--fm);opacity:.75;text-align:right}
+.hb-none{font:400 14px var(--fm);opacity:.7;border-top:1px dashed rgba(32,30,31,.35);padding:13px 0}
+@media(max-width:860px){.hb{grid-template-columns:1fr auto;grid-template-areas:"d t" "n n" "r r"}.hb .d{grid-area:d}.hb .t{grid-area:t}.hb .n{grid-area:n}.hb .r{grid-area:r;text-align:left}}
+#logoutBtn{display:none}body.in #logoutBtn{display:inline-flex}
+@media(max-width:560px){body.in .hud .pill{padding:0 10px;font-size:13px;gap:.4em}body.in .hud__l{gap:6px}body.in .hud__r{gap:6px}body.in #crumb{display:none}}
 /* reveal */
 .rv{opacity:0;transform:translateY(28px);transition:opacity 1s var(--ease),transform 1.2s var(--ease)}
 .rv.on{opacity:1;transform:none}
@@ -289,6 +333,7 @@ body.bk #pBook{display:block}body.bk #pHome{display:none}
   </div>
   <div class="hud__r">
     <button class="pill hide-s" type="button" data-login id="loginBtn">logga in</button>
+    <button class="pill" type="button" data-logout id="logoutBtn">logga ut</button>
     <button class="pill yel" type="button" id="idxBtn" aria-expanded="false">index ☰</button>
   </div>
 </header>
@@ -529,13 +574,13 @@ body.bk #pBook{display:block}body.bk #pHome{display:none}
       <span class="crumb md">## för hyresgäster</span>
       <h1 class="big" id="hello">Välkommen in<span class="dot">.</span></h1>
       <p class="lead" style="margin-top:18px">Event, erbjudanden och allt du behöver veta om huset.</p>
-      <div class="ctas"><button class="pill yel" type="button" data-view="bok">bokningar →</button><button class="pill" id="logout" type="button">logga ut</button></div>
     </div>
   </section>
   <section class="green" style="padding:1px 0 90px">
     <div class="wrap"><div class="pgrid">
+      <div class="panel bkp"><div class="bkp-top"><h2>Kommande rumsbokningar<span class="dot">.</span></h2><button class="pill" type="button" data-view="bok">Boka rum →</button></div><div id="pBook5" aria-live="polite"></div></div>
       <div class="panel"><h2>Event i huset<span class="dot">.</span></h2><ul class="elist" id="pEvents"></ul></div>
-      <div class="panel" style="background:var(--yellow)"><h2>Erbjudanden<span class="dot">.</span></h2><div id="pOffers"></div><p class="sample">&gt; exempelinnehåll, byts mot riktiga erbjudanden</p></div>
+      <div class="panel" style="background:var(--lilac)"><h2>Erbjudanden<span class="dot">.</span></h2><div id="pOffers"></div><p class="sample">&gt; exempelinnehåll, byts mot riktiga erbjudanden</p></div>
       <div class="panel"><h2>Bra att veta<span class="dot">.</span></h2><div id="pInfo"></div></div>
       <div class="panel" style="background:var(--pink)"><h2>Anslagstavlan<span class="dot">.</span></h2><div id="pBoard"></div><p class="sample">&gt; exempelinnehåll</p></div>
     </div></div>
@@ -547,16 +592,28 @@ body.bk #pBook{display:block}body.bk #pHome{display:none}
       <span class="crumb md">## bokningar</span>
       <h1 class="big">Bokningar<span class="dot">.</span></h1>
       <p class="lead" style="margin-top:18px">Vilka rum är upptagna och när. Hämtas från rummens kalendrar.</p>
-      <div class="ctas"><button class="pill" type="button" data-view="hem">← översikt</button><button class="pill" type="button" data-logout>logga ut</button></div>
+      <div class="ctas"><button class="pill" type="button" data-view="hem">← översikt</button></div>
     </div>
   </section>
   <section class="green" style="padding:1px 0 90px">
     <div class="wrap" style="margin-top:40px"><div class="panel">
-      <div class="bk-nav" id="bkNav"><button class="pill" type="button" id="bkPrev" aria-label="Föregående dag">←</button><button class="pill" type="button" id="bkToday">idag</button><button class="pill" type="button" id="bkNext" aria-label="Nästa dag">→</button><span class="day" id="bkDay"></span></div>
+      <div class="bk-nav" id="bkNav"><button class="pill" type="button" id="bkPrev" aria-label="Föregående vecka">←</button><button class="pill" type="button" id="bkToday">idag</button><button class="pill" type="button" id="bkNext" aria-label="Nästa vecka">→</button><span class="day" id="bkDay"></span></div>
       <div id="bkRooms"></div>
       <p class="sample" id="bkNote"></p>
     </div></div>
   </section>
+  </div>
+</div>
+
+<div class="win" id="evWin" role="dialog" aria-modal="true" aria-label="Bokning">
+  <div class="win__scrim" data-close></div>
+  <div class="win__box">
+    <div class="win__bar"><span>bokning.md</span><button type="button" data-close>stäng ✕</button></div>
+    <div class="win__in">
+      <h2 class="head" style="font-size:36px;overflow-wrap:anywhere" id="evT"></h2>
+      <div id="evBody" style="margin:14px 0 18px"></div>
+      <button class="pill" type="button" id="evBook">boka rummet en annan tid →</button>
+    </div>
   </div>
 </div>
 
@@ -697,6 +754,7 @@ function renderPortal(){
   $('#pOffers').innerHTML=offers.map(([h,p,c])=>`<div class="offer"><h3>${h}</h3><p>${p}</p>${c?`<span class="code">kod: ${c}</span>`:''}</div>`).join('');
   $('#pInfo').innerHTML=info.map(([k,v])=>`<div class="kv"><b>${k}</b><span>${v}</span></div>`).join('');
   $('#pBoard').innerHTML=board.map(([k,v])=>`<div class="kv"><b>${k}</b><span>${v}</span></div>`).join('');
+  renderHomeBookings();
 }
 function enter(mail){
   document.body.classList.add('in');
@@ -726,38 +784,39 @@ function demo(i){const out=[],t=['Veckomöte','Kundbesök','Lunchworkshop','Styr
   return out}
 let bkDate=new Date();bkDate.setHours(0,0,0,0);
 const API=location.hostname.endsWith('azurestaticapps.net')?'':'https://yellow-pebble-00ff8d403.8.azurestaticapps.net';
-const pw=()=>{try{return encodeURIComponent(sessionStorage.getItem('avg-pw')||'')}catch(_){return''}};
+const pw=()=>{try{return sessionStorage.getItem('avg-pw')||''}catch(_){return''}};
 const toD=(v,a)=>{if(a){const[y,m,d]=v.split('-').map(Number);return new Date(y,m-1,d)}return new Date(v)};
 let bkP=null,bkAt=0;
 function loadAll(force){if(!force&&bkP&&Date.now()-bkAt<6e4)return bkP;bkAt=Date.now();
   return bkP=(async()=>{const d={};
-    try{const x=await fetch(API+'/api/bokningar',{headers:{'x-house-password':pw()}});if(!x.ok)throw x.status;const j=await x.json();
-      ROOMS.forEach(r=>d[r.m]={ev:(j[r.m]||[]).map(e=>({s:toD(e.s,e.a),e:toD(e.e,e.a),a:e.a,t:e.t}))})}
+    try{const x=await fetch(API+'/api/bokningar',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({pw:pw()})});if(!x.ok)throw x.status;const j=await x.json();
+      ROOMS.forEach(r=>d[r.m]={ev:(j[r.m]||[]).map(e=>({s:toD(e.s,e.a),e:toD(e.e,e.a),a:e.a,t:e.t,o:e.o}))})}
     catch(_){ROOMS.forEach((r,i)=>d[r.m]=location.hostname==='localhost'?{demo:true,ev:demo(i)}:{err:true,ev:[]})}
     return d})()}
 async function loadRoom(r){return (await loadAll())[r.m]}
 const hm=d=>d.toLocaleTimeString('sv-SE',{hour:'2-digit',minute:'2-digit'});
 async function renderBook(){
-  const d0=bkDate,d1=new Date(d0.getFullYear(),d0.getMonth(),d0.getDate()+1),now=new Date();
+  const d0=mon(bkDate),now=new Date();
   const isToday=+d0===+new Date(now.getFullYear(),now.getMonth(),now.getDate());
   $('#bkDay').textContent=d0.toLocaleDateString('sv-SE',{weekday:'long',day:'numeric',month:'long'});
   if(bkRoom!==null){$('#bkNav').style.display='none';return renderDetail()}
   $('#bkNav').style.display='';
+  evReg=[];
   const rs2=await Promise.all(ROOMS.map(loadRoom));
   let anyDemo=false,anyErr=false;
-  $('#bkRooms').innerHTML=ROOMS.map((r,i)=>{const R=rs2[i];anyDemo=anyDemo||!!R.demo;anyErr=anyErr||!!R.err;
-    const ev=R.ev.filter(e=>e.s<d1&&e.e>d0).sort((a,b)=>a.s-b.s);
-    const a=+d0+H0*36e5,span=(H1-H0)*36e5;
-    const busy=isToday&&ev.some(e=>e.s<=now&&e.e>now);
-    const blocks=ev.map(e=>{const l=Math.max(0,(+e.s-a)/span*100),rt=Math.min(100,(+e.e-a)/span*100);return rt>l?`<i style="left:${l}%;width:${rt-l}%" title="${esc(e.t)}"></i>`:''}).join('');
-    const nowL=isToday?(+now-a)/span*100:-1;
-    return `<div class="bk-room"><div class="bk-h"><h3><button type="button" class="bk-open" data-room="${i}">${esc(r.n)}</button></h3><button type="button" class="bk-more" data-room="${i}">vecka &amp; månad →</button><button type="button" class="bk-more bk-book" data-book="${i}">boka</button><a href="mailto:${r.m}?subject=${encodeURIComponent('Bokning: '+r.n)}">${r.m}</a>${R.err?'<span class="st busy">kalendern kunde inte hämtas</span>':isToday?`<span class="st ${busy?'busy':''}">${busy?'upptaget nu':'ledigt nu'}</span>`:''}</div>
-    <div class="bk-bar">${blocks}${nowL>=0&&nowL<=100?`<u style="left:${nowL}%"></u>`:''}</div>
-    <div class="bk-hrs"><span>${H0}</span><span>${(H0+H1)/2}</span><span>${H1}</span></div>
-    ${ev.length?`<ul class="bk-list">${ev.map(e=>`<li><span class="tm">${e.a||(e.s<=d0&&e.e>=d1)?'heldag':hm(e.s)+'–'+hm(e.e)}</span><span>${esc(e.t)}</span></li>`).join('')}</ul>`:'<p class="bk-none">&gt; inga bokningar</p>'}</div>`}).join('');
+  const days=[0,1,2,3,4,5,6].map(k=>dd(d0,k)),td=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  $('#bkDay').textContent=days[0].toLocaleDateString('sv-SE',{day:'numeric',month:'short'})+' – '+days[6].toLocaleDateString('sv-SE',{day:'numeric',month:'short'});
+  const dn=d=>(+d===+td?'idag':WD[(d.getDay()+6)%7])+' '+d.getDate();
+  $('#bkRooms').innerHTML='<div class="ov"><div class="ov-h corner"></div>'+days.map(d=>`<div class="ov-h ${+d===+td?'now':''}">${dn(d)}</div>`).join('')+
+  ROOMS.map((r,i)=>{const R=rs2[i];anyDemo=anyDemo||!!R.demo;anyErr=anyErr||!!R.err;
+    const busy=R.ev.some(e=>e.s<=now&&e.e>now&&!e.a);
+    const nm=`<div class="ov-n"><button type="button" class="bk-open" data-room="${i}">${esc(r.n)}</button>${R.err?'<span class="st busy">kunde inte hämtas</span>':`<span class="st ${busy?'busy':''}">${busy?'upptaget nu':'ledigt nu'}</span>`}<button type="button" class="bk-more bk-book" data-book="${i}">boka</button></div>`;
+    return nm+days.map(d=>`<div class="ov-c ${+d===+td?'now':''}" data-d="${dn(d)}" ${d>=td?`data-cell="${i}:${+d}"`:''}>${evOn(R.ev,d).map(e=>evBtn('ov-e',i,e,d,`<b>${tmTxt(e,d)}</b>${esc(e.t)}`)).join('')}</div>`).join('')}).join('')+'</div>';
   $('#bkNote').textContent=anyDemo?'> exempeldata (lokal förhandsvisning).':anyErr?'> någon kalender kunde inte hämtas.':'> boka med knappen, eller skicka en kalenderinbjudan till rummets adress.'}
 
 /* rumsvy: vecka & månad */
+let evReg=[];
+const evBtn=(cls,r,e,d,inner)=>`<button type="button" class="${cls}" data-ev="${evReg.push({r,e,d})-1}">${inner}</button>`;
 let bkRoom=null,bkMode='week',bkAnchor=new Date();
 const dd=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
 const mon=d=>dd(d,-((d.getDay()+6)%7));
@@ -766,39 +825,64 @@ const evOn=(ev,d)=>{const b=dd(d,1);return ev.filter(e=>e.s<b&&e.e>d).sort((x,y)
 const tmTxt=(e,d)=>e.a||(e.s<=d&&e.e>=dd(d,1))?'heldag':hm(e.s)+'–'+hm(e.e);
 const WD=['mån','tis','ons','tor','fre','lör','sön'];
 async function renderDetail(){
-  const r=ROOMS[bkRoom],R=await loadRoom(r,bkRoom),a=new Date(bkAnchor.getFullYear(),bkAnchor.getMonth(),bkAnchor.getDate());
+  evReg=[];const r=ROOMS[bkRoom],R=await loadRoom(r,bkRoom),a=new Date(bkAnchor.getFullYear(),bkAnchor.getMonth(),bkAnchor.getDate());
   const td=new Date();td.setHours(0,0,0,0);let label,body;
   if(bkMode==='week'){const m=mon(a);label=`vecka ${isoWk(m)} · ${m.toLocaleDateString('sv-SE',{day:'numeric',month:'short'})}–${dd(m,6).toLocaleDateString('sv-SE',{day:'numeric',month:'short'})}`;
-    body='<div class="wk">'+[0,1,2,3,4,5,6].map(k=>{const d=dd(m,k);return `<div class="wk-d ${+d===+td?'now':''} ${k>4?'we':''}"><b>${WD[k]} ${d.getDate()}</b>${evOn(R.ev,d).map(e=>`<div class="wk-e">${esc(e.t)}<span>${tmTxt(e,d)}</span></div>`).join('')}</div>`}).join('')+'</div>'}
+    body='<div class="wk">'+[0,1,2,3,4,5,6].map(k=>{const d=dd(m,k);return `<div class="wk-d ${+d===+td?'now':''} ${k>4?'we':''}" ${d>=td?`data-cell="${bkRoom}:${+d}"`:''}><b>${WD[k]} ${d.getDate()}</b>${evOn(R.ev,d).map(e=>evBtn('wk-e',bkRoom,e,d,`${esc(e.t)}<span>${tmTxt(e,d)}</span>`)).join('')}</div>`}).join('')+'</div>'}
   else{const f=new Date(a.getFullYear(),a.getMonth(),1),st=mon(f);label=f.toLocaleDateString('sv-SE',{month:'long',year:'numeric'});
     const n=Math.ceil((((f.getDay()+6)%7)+new Date(a.getFullYear(),a.getMonth()+1,0).getDate())/7)*7;
     body='<div class="mo">'+WD.map(w=>`<div class="mo-h">${w}</div>`).join('')+Array.from({length:n},(_,k)=>{const d=dd(st,k),ev=evOn(R.ev,d);
-      return `<button type="button" class="mo-d ${d.getMonth()!==f.getMonth()?'out':''} ${+d===+td?'now':''}" data-day="${+d}"><b>${d.getDate()}</b>${ev.slice(0,3).map(e=>`<em title="${esc(e.t)}">${e.a?'':String(e.s.getHours()).padStart(2,'0')+' '}${esc(e.t)}</em>`).join('')}${ev.length>3?`<small>+${ev.length-3} till</small>`:''}${ev.length?`<small class="cnt">${ev.length} bokn.</small>`:''}</button>`}).join('')+'</div>'}
+      return `<div class="mo-d ${d.getMonth()!==f.getMonth()?'out':''} ${+d===+td?'now':''}" ${d>=td?`data-cell="${bkRoom}:${+d}" tabindex="0" role="button" aria-label="Boka ${d.toLocaleDateString('sv-SE',{weekday:'long',day:'numeric',month:'long'})}"`:''}><b>${d.getDate()}</b>${ev.slice(0,3).map(e=>evBtn('mo-e',bkRoom,e,d,`${e.a?'':String(e.s.getHours()).padStart(2,'0')+' '}${esc(e.t)}`)).join('')}${ev.length>3?`<small>+${ev.length-3} till</small>`:''}${ev.length?`<small class="cnt">${ev.length} bokn.</small>`:''}</div>`}).join('')+'</div>'}
   $('#bkRooms').innerHTML=`<div class="bk-h"><h3>${esc(r.n)}</h3><button type="button" class="bk-more bk-book" data-book="${bkRoom}">boka</button><a href="mailto:${r.m}?subject=${encodeURIComponent('Bokning: '+r.n)}">${r.m}</a></div>
   <div class="bk-dnav"><button class="pill" type="button" data-act="back">← alla rum</button><button class="pill" type="button" data-act="prev" aria-label="Föregående">←</button><button class="pill" type="button" data-act="today">idag</button><button class="pill" type="button" data-act="next" aria-label="Nästa">→</button><span class="day">${label}</span>
   <span class="sp"><button class="pill ${bkMode==='week'?'on':''}" type="button" data-act="week">vecka</button><button class="pill ${bkMode==='month'?'on':''}" type="button" data-act="month">månad</button></span></div>${R.err?'<p class="err">kalendern kunde inte hämtas</p>':''}${body}`;
   $('#bkNote').textContent=R.demo?'> exempeldata (lokal förhandsvisning).':'> boka med knappen, eller skicka en kalenderinbjudan till rummets adress.'}
 $('#bkRooms').addEventListener('click',e=>{
+  const ev=e.target.closest('[data-ev]');if(ev){showEv(+ev.dataset.ev);return}
   const bo=e.target.closest('[data-book]');if(bo){openBook(+bo.dataset.book);return}
-  const o=e.target.closest('[data-room]');if(o){bkRoom=+o.dataset.room;bkMode='week';bkAnchor=new Date();renderBook();return}
-  const dy=e.target.closest('[data-day]');if(dy){bkAnchor=new Date(+dy.dataset.day);bkMode='week';renderBook();return}
+  const o=e.target.closest('[data-room]');if(o){bkRoom=+o.dataset.room;bkMode='month';bkAnchor=new Date();renderBook();return}
   const a=e.target.closest('[data-act]');if(!a)return;const k=a.dataset.act,w=bkMode==='week';
   if(k==='back')bkRoom=null;else if(k==='week'||k==='month')bkMode=k;else if(k==='today')bkAnchor=new Date();
   else{const n=k==='next'?1:-1;bkAnchor=w?dd(bkAnchor,7*n):new Date(bkAnchor.getFullYear(),bkAnchor.getMonth()+n,1)}
   renderBook()});
+$('#pBook5').addEventListener('click',e=>{const b=e.target.closest('[data-ev]');if(b)showEv(+b.dataset.ev)});
+$('#bkRooms').addEventListener('click',e=>{if(e.target.closest('[data-ev],[data-book],[data-room],[data-act]'))return;
+  const c=e.target.closest('[data-cell]');if(!c)return;const [i,t]=c.dataset.cell.split(':');openBook(+i,new Date(+t))});
+$('#bkRooms').addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const c=e.target.closest('.mo-d[data-cell]');if(!c||e.target!==c)return;e.preventDefault();const [i,t]=c.dataset.cell.split(':');openBook(+i,new Date(+t))});
+function showEv(k){const {r,e,d}=evReg[k],room=ROOMS[r];
+  $('#evT').textContent=e.t;
+  const row=(a,b)=>b?`<div class="ev-k"><b>${a}</b><span>${esc(b)}</span></div>`:'';
+  $('#evBody').innerHTML=row('rum',room.n)+row('datum',d.toLocaleDateString('sv-SE',{weekday:'long',day:'numeric',month:'long',year:'numeric'}))+row('tid',tmTxt(e,d))+row('bokad av',(e.o||'').trim());
+  $('#evBook').onclick=()=>{close($('#evWin'));openBook(r,d>=new Date(new Date().setHours(0,0,0,0))?d:new Date())};
+  open('#evWin')}
 
+/* de fem närmaste bokningarna på startsidan */
+async function renderHomeBookings(){
+  const el=$('#pBook5');if(!el)return;evReg=[];
+  const d=await loadAll(),now=new Date(),td=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  if(ROOMS.every(r=>d[r.m].err)){el.innerHTML='<p class="hb-none">&gt; kalendrarna kunde inte hämtas just nu.</p>';return}
+  const all=[];ROOMS.forEach((r,i)=>(d[r.m].ev||[]).forEach(e=>{if(e.e>now)all.push({i,e})}));
+  all.sort((a,b)=>a.e.s-b.e.s||a.i-b.i);
+  const mo=['jan','feb','mar','apr','maj','jun','jul','aug','sep','okt','nov','dec'];
+  el.innerHTML=all.slice(0,5).map(({i,e})=>{
+    const day=new Date(Math.max(+td,+new Date(e.s.getFullYear(),e.s.getMonth(),e.s.getDate()))),diff=Math.round((day-td)/864e5);
+    const lbl=diff===0?'idag':diff===1?'imorgon':WD[(day.getDay()+6)%7]+' '+day.getDate()+' '+mo[day.getMonth()];
+    return evBtn('hb',i,e,day,`<span class="d">${lbl}${e.s<=now&&!e.a?'<i>pågår</i>':''}</span><span class="t">${tmTxt(e,day)}</span><span class="n">${esc(e.t)}</span><span class="r">${esc(ROOMS[i].n)}</span>`)}).join('')||'<p class="hb-none">&gt; inga kommande bokningar.</p>'}
 /* skapa bokning */
 let bkI=0,bkLen=60;
 const pad=n=>String(n).padStart(2,'0');
 const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const okMail=v=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v);
 (()=>{let o='';for(let m=7*60;m<=18.5*60;m+=30)o+=`<option value="${pad(Math.floor(m/60))}:${pad(m%60)}">${pad(Math.floor(m/60))}:${pad(m%60)}</option>`;$('#bStart').innerHTML=o})();
-function openBook(i){bkI=i;const r=ROOMS[i];$('#bName').innerHTML=esc(r.n)+'<span class="dot">.</span>';
-  const today=new Date();today.setHours(0,0,0,0);let d=bkRoom!==null?bkAnchor:bkDate;d=new Date(d.getFullYear(),d.getMonth(),d.getDate());if(d<today)d=today;
+async function openBook(i,date){bkI=i;const r=ROOMS[i];$('#bName').innerHTML=esc(r.n)+'<span class="dot">.</span>';
+  const today=new Date();today.setHours(0,0,0,0);let d=date||(bkRoom!==null?bkAnchor:bkDate);d=new Date(d.getFullYear(),d.getMonth(),d.getDate());if(d<today)d=today;
   $('#bDate').value=ymd(d);$('#bDate').min=ymd(today);
-  const now=new Date();let st='09:00';if(+d===+today){const m=Math.ceil((now.getHours()*60+now.getMinutes())/30)*30;st=m<7*60?'07:00':m>18.5*60?'18:30':pad(Math.floor(m/60))+':'+pad(m%60)}
+  // första lediga starttid den dagen (08:00–17:00)
+  const R=await loadRoom(r),now=new Date();let st='09:00';
+  for(let m=8*60;m<=17*60;m+=30){const s0=new Date(d.getFullYear(),d.getMonth(),d.getDate(),0,m),e0=new Date(+s0+bkLen*6e4);
+    if(s0<now)continue;if(!R.ev.some(x=>x.s<e0&&x.e>s0)){st=pad(Math.floor(m/60))+':'+pad(m%60);break}}
   $('#bStart').value=st;$('#bTitle').value='';
-  let u='';try{u=sessionStorage.getItem('avg-user')||''}catch(_){}$('#bMail').value=u;
+  let u='';try{u=localStorage.getItem('avg-mail')||''}catch(_){}$('#bMail').value=u;
   open('#bookWin');updBook()}
 async function updBook(){
   const r=ROOMS[bkI],dv=$('#bDate').value,st=$('#bStart').value;if(!dv||!st)return;
@@ -815,19 +899,20 @@ $('#bForm').addEventListener('submit',async()=>{
   const r=ROOMS[bkI],[dv,st]=[$('#bDate').value,$('#bStart').value],[y,mo,da]=dv.split('-').map(Number),[h,mi]=st.split(':').map(Number);
   const s0=new Date(y,mo-1,da,h,mi),e0=new Date(+s0+bkLen*6e4),mail=$('#bMail').value.trim(),msg=$('#bMsg'),btn=$('#bGo');
   if(!okMail(mail)){msg.className='bk-msg bad';msg.textContent='> skriv en giltig e-post.';return}
+  try{localStorage.setItem('avg-mail',mail)}catch(_){}
   btn.disabled=true;btn.textContent='bokar…';
-  try{const x=await fetch(API+'/api/boka',{method:'POST',headers:{'Content-Type':'application/json','x-house-password':pw()},body:JSON.stringify({room:r.m,start:s0.toISOString(),end:e0.toISOString(),title:$('#bTitle').value.trim(),mail})});
+  try{const x=await fetch(API+'/api/boka',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({pw:pw(),room:r.m,start:s0.toISOString(),end:e0.toISOString(),title:$('#bTitle').value.trim(),mail})});
     const j=await x.json().catch(()=>({}));if(!x.ok)throw new Error(j.fel||'Bokningen misslyckades.');
     msg.className='bk-msg ok';msg.textContent='> bokat ✓ inbjudan skickas till '+mail;
     await loadAll(true);renderBook();setTimeout(()=>close($('#bookWin')),1600)}
   catch(err){msg.className='bk-msg bad';msg.textContent='> '+err.message.toLowerCase()}
   btn.textContent='boka rummet →';btn.disabled=false});
-function view(v){document.body.classList.toggle('bk',v==='bok');bkRoom=null;if(v==='bok')renderBook();scrollTo(0,0)}
+function view(v){document.body.classList.toggle('bk',v==='bok');bkRoom=null;if(v==='bok')renderBook();else renderHomeBookings();scrollTo(0,0)}
 $$('[data-view]').forEach(b=>b.onclick=()=>view(b.dataset.view));
 const bkGo=n=>{bkDate=new Date(bkDate.getFullYear(),bkDate.getMonth(),bkDate.getDate()+n);renderBook()};
-$('#bkPrev').onclick=()=>bkGo(-1);$('#bkNext').onclick=()=>bkGo(1);
+$('#bkPrev').onclick=()=>bkGo(-7);$('#bkNext').onclick=()=>bkGo(7);
 $('#bkToday').onclick=()=>{bkDate=new Date();bkDate.setHours(0,0,0,0);renderBook()};
-$$('#logout,[data-logout]').forEach(b=>b.onclick=()=>{try{sessionStorage.removeItem('avg-key');sessionStorage.removeItem('avg-pw')}catch(_){}document.body.classList.remove('in','bk');$('#loginBtn').style.display='';scrollTo(0,0)});
+$$('[data-logout]').forEach(b=>b.onclick=()=>{try{sessionStorage.removeItem('avg-key');sessionStorage.removeItem('avg-pw')}catch(_){}document.body.classList.remove('in','bk');$('#loginBtn').style.display='';scrollTo(0,0)});
 let u=null;try{u=sessionStorage.getItem('avg-key')}catch(_){}
 if(u)crypto.subtle.importKey('raw',b64(u),'AES-GCM',false,['decrypt']).then(openVault).then(()=>enter('')).catch(()=>{try{sessionStorage.removeItem('avg-key')}catch(_){}});
 }
