@@ -903,8 +903,9 @@ $('#bForm').addEventListener('submit',async()=>{
   btn.disabled=true;btn.textContent='bokar…';
   try{const x=await fetch(API+'/api/boka',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({pw:pw(),room:r.m,start:s0.toISOString(),end:e0.toISOString(),title:$('#bTitle').value.trim(),mail})});
     const j=await x.json().catch(()=>({}));if(!x.ok)throw new Error(j.fel||'Bokningen misslyckades.');
-    msg.className='bk-msg ok';msg.textContent='> bokat ✓ inbjudan skickas till '+mail;
-    await loadAll(true);renderBook();setTimeout(()=>close($('#bookWin')),1600)}
+    msg.className='bk-msg ok';msg.textContent=j.organizer==='room'?'> bokat ✓ du får en inbjudan till '+mail:'> bokat ✓ mötet ligger i din kalender, du är ansvarig';
+    await loadAll(true);renderBook();setTimeout(()=>close($('#bookWin')),1800);
+    setTimeout(()=>loadAll(true).then(()=>{renderBook();renderHomeBookings()}),6000)}
   catch(err){msg.className='bk-msg bad';msg.textContent='> '+err.message.toLowerCase()}
   btn.textContent='boka rummet →';btn.disabled=false});
 function view(v){document.body.classList.toggle('bk',v==='bok');bkRoom=null;if(v==='bok')renderBook();else renderHomeBookings();scrollTo(0,0)}

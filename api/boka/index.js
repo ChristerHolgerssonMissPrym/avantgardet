@@ -22,18 +22,57 @@ module.exports = async function (context, req) {
       if (hit) return void (context.res = send(req, 409, { fel: `${ROOMS[m]} är upptaget då.` }));
     }
 
-    await graph(`/users/${encodeURIComponent(room)}/events`, {
-      method: 'POST',
-      body: JSON.stringify({
-        subject: title,
-        body: { contentType: 'text', content: 'Bokad via Avantgardets hyresgästsida av ' + mail },
-        start: { dateTime: s.toISOString().slice(0, 19), timeZone: 'UTC' },
-        end: { dateTime: e.toISOString().slice(0, 19), timeZone: 'UTC' },
-        location: { displayName: ROOMS[room] + ', Norra Hamngatan 14' },
-        attendees: [{ emailAddress: { address: mail }, type: 'required' }]
-      })
-    });
-    context.res = send(req, 201, { ok: true });
+    const text = 'Bokad via Avantgardets hyresgästsida av ' + mail;
+    const when = { start: { dateTime: s.toISOString().slice(0, 19), timeZone: 'UTC' }, end: { dateTime: e.toISOString().slice(0, 19), timeZone: 'UTC' } };
+    const loc = ROOMS[room] + ', Norra Hamngatan 14';
+
+    // 1) Den som bokar blir arrangör: mötet skapas i bokarens kalender och rummet bjuds in som resurs.
+    let organizer = 'booker';
+    try {
+      await graph(`/users/${encodeURIComponent(mail)}/events`, {
+        method: 'POST',
+        body: JSON.stringify({
+          subject: title,
+          body: { contentType: 'text', content: text },
+          ...when,
+          location: { displayName: loc, locationEmailAddress: room },
+          attendees: [{ emailAddress: { address: room, name: ROOMS[room] }, type: 'resource' }]
+        })
+      });
+    } catch (err) {
+      // 2) Reserv om adressen saknar brevlåda hos oss (t.ex. extern hyresgäst): rummet är då arrangör
+      //    och den som bokar bjuds in som deltagare.
+      if (!/Graph (404|403|400)/.test(err.message)) throw err;
+      organizer = 'room';
+      await graph(`/users/${encodeURIComponent(room)}/events`, {
+        method: 'POST',
+        body: JSON.stringify({
+          subject: title,
+          body: { contentType: 'text', content: text },
+          ...when,
+          location: { displayName: loc },
+          attendees: [{ emailAddress: { address: mail }, type: 'required' }]
+        })
+      });
+    }
+    // Rummets brevlåda byter ut ämnet mot arrangörens namn när den godkänner inbjudan.
+    // Vänta in rummets kopia och sätt tillbaka titeln som angavs.
+    if (organizer === 'booker') {
+      const t0 = s.toISOString().slice(0, 19);
+      const sleep = ms => new Promise(r => setTimeout(r, ms));
+      for (let i = 0; i < 8; i++) {
+        await sleep(2500);
+        const q = `?startDateTime=${encodeURIComponent(s.toISOString())}&endDateTime=${encodeURIComponent(e.toISOString())}&$select=id,subject,start,end`;
+        const j = await graph(`/users/${encodeURIComponent(room)}/calendarView${q}`);
+        const mine = j.value.find(x => x.start.dateTime.startsWith(t0));
+        if (!mine) continue;
+        if (mine.subject !== title) {
+          await graph(`/users/${encodeURIComponent(room)}/events/${mine.id}`, { method: 'PATCH', body: JSON.stringify({ subject: title }) });
+        }
+        break;
+      }
+    }
+    context.res = send(req, 201, { ok: true, organizer });
   } catch (err) {
     context.log.error(err.message);
     context.res = send(req, 502, { fel: 'Bokningen kunde inte skapas.' });
