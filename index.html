@@ -215,6 +215,63 @@ body.in #site{display:none}body.in #portal{display:block}
 .sample{font:400 13px var(--fm);opacity:.7;margin-top:10px}
 .rsvp{margin-top:10px;height:38px;font-size:14px}
 .rsvp.on{background:var(--mint);border-color:var(--mint)}
+/* bokningar */
+#pBook{display:none}
+body.bk #pBook{display:block}body.bk #pHome{display:none}
+.bk-nav{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 18px}
+.bk-nav .day{font-weight:700;font-size:22px;letter-spacing:-.02em;margin:0 8px;min-width:200px}
+.bk-room{border-top:1px dashed rgba(32,30,31,.3);padding:16px 0}
+.bk-room:first-of-type{border-top:0}
+.bk-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-bottom:8px}
+.bk-h h3{font-family:var(--fs);font-style:italic;font-weight:400;font-size:30px;line-height:1}
+.bk-h a{font:400 13px var(--fm);opacity:.7}
+.bk-h .st{margin-left:auto;font:400 13px var(--fm);padding:3px 10px;background:var(--mint)}
+.bk-h .st.busy{background:var(--tomato);color:#fff}
+.bk-bar{position:relative;height:30px;background:rgba(32,30,31,.07);border:1.5px solid var(--ink);overflow:hidden}
+.bk-bar i{position:absolute;top:0;bottom:0;background:var(--tomato);opacity:.85;border-left:1.5px solid var(--ink);border-right:1.5px solid var(--ink)}
+.bk-bar u{position:absolute;top:0;bottom:0;width:2px;background:var(--ink);text-decoration:none}
+.bk-hrs{display:flex;justify-content:space-between;font:400 11.5px var(--fm);opacity:.6;margin-top:3px}
+.bk-list{list-style:none;margin:10px 0 0;padding:0;font-size:15.5px}
+.bk-list li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;padding:5px 0}
+.bk-list .tm{font:400 14px var(--fm)}
+.bk-none{font:400 14px var(--fm);opacity:.65;margin-top:8px}
+.bk-open{font:inherit;background:none;border:0;padding:0;color:inherit;cursor:pointer;text-align:left}
+.bk-open:hover{text-decoration:underline}
+.bk-more{font:400 13px var(--fm);border:1.5px solid var(--ink);background:none;padding:3px 10px;cursor:pointer;color:inherit}
+.bk-more:hover{background:var(--ink);color:var(--paper)}
+.bk-dnav{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:18px}
+.bk-dnav .day{font-weight:700;font-size:22px;letter-spacing:-.02em;margin:0 8px;min-width:180px}
+.bk-dnav .sp{margin-left:auto;display:flex;gap:10px}
+.bk-dnav .pill.on{background:var(--ink);color:var(--paper)}
+.wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.wk-d{border:1.5px solid var(--ink);padding:10px;min-height:150px;font-size:14px}
+.wk-d.now{background:var(--yellow)}
+.wk-d.we{background:rgba(32,30,31,.05)}
+.wk-d>b{display:block;font:700 13px var(--fm);text-transform:lowercase;margin-bottom:8px}
+.wk-e{display:block;padding:5px 7px;margin-bottom:6px;background:var(--tomato);color:#fff;border-left:3px solid var(--ink);line-height:1.25}
+.wk-e span{display:block;font:400 11.5px var(--fm);opacity:.9}
+.mo{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.mo-h{font:400 12px var(--fm);opacity:.65;text-transform:lowercase;padding:2px 4px}
+.mo-d{border:1.5px solid var(--ink);padding:6px;min-height:92px;text-align:left;font:inherit;background:none;color:inherit;cursor:pointer;display:block;width:100%}
+.mo-d:hover{background:rgba(32,30,31,.06)}
+.mo-d.out{opacity:.4}
+.mo-d.now{background:var(--yellow)}
+.mo-d b{display:block;font:700 13px var(--fm);margin-bottom:4px}
+.mo-d em{display:block;font:400 11.5px/1.3 var(--fm);font-style:normal;background:var(--tomato);color:#fff;padding:1px 4px;margin-bottom:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mo-d small{font:400 11.5px var(--fm);opacity:.7}
+@media(max-width:860px){.wk{grid-template-columns:1fr}.wk-d{min-height:0}.mo-d{min-height:56px;padding:4px}.mo-d em{display:none}}
+.bk-len{display:flex;flex-wrap:wrap;gap:8px}
+.bk-len .pill.on{background:var(--ink);color:var(--paper)}
+.bk-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#bookWin .win__box{width:min(560px,100%)}
+#bookWin form{display:grid;gap:16px}
+.bk-msg{font:400 14px var(--fm);min-height:1.3em}
+.bk-msg.bad{color:var(--tomato)}
+.bk-msg.ok{color:var(--ink)}
+.bk-act{display:grid;gap:10px}
+.bk-act .pill{justify-content:center;text-align:center;text-decoration:none}
+.bk-act .pill.off{opacity:.35;pointer-events:none}
+.bk-act .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 /* reveal */
 .rv{opacity:0;transform:translateY(28px);transition:opacity 1s var(--ease),transform 1.2s var(--ease)}
 .rv.on{opacity:1;transform:none}
@@ -466,12 +523,13 @@ body.in #site{display:none}body.in #portal{display:block}
 
 <!-- Hyresgästportal -->
 <div id="portal">
+  <div id="pHome">
   <section class="scene green" style="padding-bottom:40px" data-c="för hyresgäster">
     <div class="wrap">
       <span class="crumb md">## för hyresgäster</span>
       <h1 class="big" id="hello">Välkommen in<span class="dot">.</span></h1>
       <p class="lead" style="margin-top:18px">Event, erbjudanden och allt du behöver veta om huset.</p>
-      <div class="ctas"><button class="pill" id="logout" type="button">logga ut</button></div>
+      <div class="ctas"><button class="pill yel" type="button" data-view="bok">bokningar →</button><button class="pill" id="logout" type="button">logga ut</button></div>
     </div>
   </section>
   <section class="green" style="padding:1px 0 90px">
@@ -482,6 +540,47 @@ body.in #site{display:none}body.in #portal{display:block}
       <div class="panel" style="background:var(--pink)"><h2>Anslagstavlan<span class="dot">.</span></h2><div id="pBoard"></div><p class="sample">&gt; exempelinnehåll</p></div>
     </div></div>
   </section>
+  </div>
+  <div id="pBook">
+  <section class="scene green" style="padding-bottom:40px" data-c="bokningar">
+    <div class="wrap">
+      <span class="crumb md">## bokningar</span>
+      <h1 class="big">Bokningar<span class="dot">.</span></h1>
+      <p class="lead" style="margin-top:18px">Vilka rum är upptagna och när. Hämtas från rummens kalendrar.</p>
+      <div class="ctas"><button class="pill" type="button" data-view="hem">← översikt</button><button class="pill" type="button" data-logout>logga ut</button></div>
+    </div>
+  </section>
+  <section class="green" style="padding:1px 0 90px">
+    <div class="wrap" style="margin-top:40px"><div class="panel">
+      <div class="bk-nav" id="bkNav"><button class="pill" type="button" id="bkPrev" aria-label="Föregående dag">←</button><button class="pill" type="button" id="bkToday">idag</button><button class="pill" type="button" id="bkNext" aria-label="Nästa dag">→</button><span class="day" id="bkDay"></span></div>
+      <div id="bkRooms"></div>
+      <p class="sample" id="bkNote"></p>
+    </div></div>
+  </section>
+  </div>
+</div>
+
+<div class="win" id="bookWin" role="dialog" aria-modal="true" aria-label="Boka rum">
+  <div class="win__scrim" data-close></div>
+  <div class="win__box">
+    <div class="win__bar"><span>boka.md</span><button type="button" data-close>stäng ✕</button></div>
+    <div class="win__in">
+      <h2 class="head" style="font-size:44px" id="bName">Boka<span class="dot">.</span></h2>
+      <p class="mono" style="margin-bottom:18px">&gt; du och rummet bjuds in, så hamnar bokningen i din kalender</p>
+      <form id="bForm" onsubmit="return false">
+        <div class="bk-two">
+          <label>datum<input id="bDate" type="date" required></label>
+          <label>start<select id="bStart"></select></label>
+        </div>
+        <div><span class="mono" style="display:block;margin-bottom:6px;font-size:15px">hur länge</span><div class="bk-len" id="bLen"><button class="pill" type="button" data-len="30">30 min</button><button class="pill on" type="button" data-len="60">1 tim</button><button class="pill" type="button" data-len="120">2 tim</button><button class="pill" type="button" data-len="180">3 tim</button><button class="pill" type="button" data-len="240">4 tim</button></div></div>
+        <label>vad gäller det? (valfritt)<input id="bTitle" autocomplete="off" placeholder="t.ex. kundmöte"></label>
+        <label>din e‑post<input id="bMail" type="email" required autocomplete="email" placeholder="namn@företag.se"></label>
+        <p class="bk-msg" id="bMsg" role="status"></p>
+        <button class="pill solid" id="bGo" type="submit" style="justify-content:center">boka rummet →</button>
+        <p class="mono" style="font-size:13.5px;opacity:.75">&gt; rummets kalender uppdateras direkt och du får en inbjudan till din e‑post.</p>
+      </form>
+    </div>
+  </div>
 </div>
 
 <div class="win" id="loginWin" role="dialog" aria-modal="true" aria-label="Logga in">
@@ -609,9 +708,126 @@ function enter(mail){
 $$('[data-login]').forEach(b=>b.onclick=()=>{$('#lErr').textContent='';open('#loginWin');setTimeout(()=>$('#lCode').focus(),50)});
 $('#login').addEventListener('submit',async ev=>{ev.preventDefault();$('#lErr').textContent='';
   try{const key=await derive($('#lCode').value.trim());await openVault(key);
-    try{sessionStorage.setItem('avg-key',u64(await crypto.subtle.exportKey('raw',key)))}catch(_){}
+    try{sessionStorage.setItem('avg-key',u64(await crypto.subtle.exportKey('raw',key)));sessionStorage.setItem('avg-pw',$('#lCode').value.trim())}catch(_){}
     $('#lCode').value='';close($('#loginWin'));enter('')}catch(_){$('#lErr').textContent='> fel lösenord. fråga någon i huset.'}});
-$('#logout').onclick=()=>{try{sessionStorage.removeItem('avg-key')}catch(_){}document.body.classList.remove('in');$('#loginBtn').style.display='';scrollTo(0,0)};
+/* bokningar */
+const ROOMS=[
+ {n:'Entrén',m:'rum.entren@matictribe.com'},
+ {n:'Hela kontoret',m:'rum.helakontoret@matictribe.com'},
+ {n:'Köket',m:'rum.koket@matictribe.com'},
+ {n:'Lilla konferensen',m:'rum.lillakonferensen@matictribe.com'},
+];
+const H0=7,H1=19;
+function demo(i){const out=[],t=['Veckomöte','Kundbesök','Lunchworkshop','Styrelsemöte','Intervju','Sprintplanering','Workshop','Demo'];
+  const b=new Date();b.setHours(0,0,0,0);
+  for(let k=-35;k<120;k++){const d=new Date(b.getFullYear(),b.getMonth(),b.getDate()+k);if(d.getDay()===0||d.getDay()===6)continue;
+    const h=(i*31+k*17+d.getDate()*7)%9;if(h>3)continue;
+    for(let j=0;j<=(h%2);j++){const st=8+((h*3+j*5+i)%8),len=1+((h+j)%3);out.push({s:new Date(d.getFullYear(),d.getMonth(),d.getDate(),st),e:new Date(d.getFullYear(),d.getMonth(),d.getDate(),st+len),t:t[(h+j+i+k+80)%t.length]})}}
+  return out}
+let bkDate=new Date();bkDate.setHours(0,0,0,0);
+const API=location.hostname.endsWith('azurestaticapps.net')?'':'https://yellow-pebble-00ff8d403.8.azurestaticapps.net';
+const pw=()=>{try{return encodeURIComponent(sessionStorage.getItem('avg-pw')||'')}catch(_){return''}};
+const toD=(v,a)=>{if(a){const[y,m,d]=v.split('-').map(Number);return new Date(y,m-1,d)}return new Date(v)};
+let bkP=null,bkAt=0;
+function loadAll(force){if(!force&&bkP&&Date.now()-bkAt<6e4)return bkP;bkAt=Date.now();
+  return bkP=(async()=>{const d={};
+    try{const x=await fetch(API+'/api/bokningar',{headers:{'x-house-password':pw()}});if(!x.ok)throw x.status;const j=await x.json();
+      ROOMS.forEach(r=>d[r.m]={ev:(j[r.m]||[]).map(e=>({s:toD(e.s,e.a),e:toD(e.e,e.a),a:e.a,t:e.t}))})}
+    catch(_){ROOMS.forEach((r,i)=>d[r.m]=location.hostname==='localhost'?{demo:true,ev:demo(i)}:{err:true,ev:[]})}
+    return d})()}
+async function loadRoom(r){return (await loadAll())[r.m]}
+const hm=d=>d.toLocaleTimeString('sv-SE',{hour:'2-digit',minute:'2-digit'});
+async function renderBook(){
+  const d0=bkDate,d1=new Date(d0.getFullYear(),d0.getMonth(),d0.getDate()+1),now=new Date();
+  const isToday=+d0===+new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  $('#bkDay').textContent=d0.toLocaleDateString('sv-SE',{weekday:'long',day:'numeric',month:'long'});
+  if(bkRoom!==null){$('#bkNav').style.display='none';return renderDetail()}
+  $('#bkNav').style.display='';
+  const rs2=await Promise.all(ROOMS.map(loadRoom));
+  let anyDemo=false,anyErr=false;
+  $('#bkRooms').innerHTML=ROOMS.map((r,i)=>{const R=rs2[i];anyDemo=anyDemo||!!R.demo;anyErr=anyErr||!!R.err;
+    const ev=R.ev.filter(e=>e.s<d1&&e.e>d0).sort((a,b)=>a.s-b.s);
+    const a=+d0+H0*36e5,span=(H1-H0)*36e5;
+    const busy=isToday&&ev.some(e=>e.s<=now&&e.e>now);
+    const blocks=ev.map(e=>{const l=Math.max(0,(+e.s-a)/span*100),rt=Math.min(100,(+e.e-a)/span*100);return rt>l?`<i style="left:${l}%;width:${rt-l}%" title="${esc(e.t)}"></i>`:''}).join('');
+    const nowL=isToday?(+now-a)/span*100:-1;
+    return `<div class="bk-room"><div class="bk-h"><h3><button type="button" class="bk-open" data-room="${i}">${esc(r.n)}</button></h3><button type="button" class="bk-more" data-room="${i}">vecka &amp; månad →</button><button type="button" class="bk-more bk-book" data-book="${i}">boka</button><a href="mailto:${r.m}?subject=${encodeURIComponent('Bokning: '+r.n)}">${r.m}</a>${R.err?'<span class="st busy">kalendern kunde inte hämtas</span>':isToday?`<span class="st ${busy?'busy':''}">${busy?'upptaget nu':'ledigt nu'}</span>`:''}</div>
+    <div class="bk-bar">${blocks}${nowL>=0&&nowL<=100?`<u style="left:${nowL}%"></u>`:''}</div>
+    <div class="bk-hrs"><span>${H0}</span><span>${(H0+H1)/2}</span><span>${H1}</span></div>
+    ${ev.length?`<ul class="bk-list">${ev.map(e=>`<li><span class="tm">${e.a||(e.s<=d0&&e.e>=d1)?'heldag':hm(e.s)+'–'+hm(e.e)}</span><span>${esc(e.t)}</span></li>`).join('')}</ul>`:'<p class="bk-none">&gt; inga bokningar</p>'}</div>`}).join('');
+  $('#bkNote').textContent=anyDemo?'> exempeldata (lokal förhandsvisning).':anyErr?'> någon kalender kunde inte hämtas.':'> boka med knappen, eller skicka en kalenderinbjudan till rummets adress.'}
+
+/* rumsvy: vecka & månad */
+let bkRoom=null,bkMode='week',bkAnchor=new Date();
+const dd=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const mon=d=>dd(d,-((d.getDay()+6)%7));
+const isoWk=d=>{const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));const n=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-n);return Math.ceil(((t-Date.UTC(t.getUTCFullYear(),0,1))/864e5+1)/7)};
+const evOn=(ev,d)=>{const b=dd(d,1);return ev.filter(e=>e.s<b&&e.e>d).sort((x,y)=>x.s-y.s)};
+const tmTxt=(e,d)=>e.a||(e.s<=d&&e.e>=dd(d,1))?'heldag':hm(e.s)+'–'+hm(e.e);
+const WD=['mån','tis','ons','tor','fre','lör','sön'];
+async function renderDetail(){
+  const r=ROOMS[bkRoom],R=await loadRoom(r,bkRoom),a=new Date(bkAnchor.getFullYear(),bkAnchor.getMonth(),bkAnchor.getDate());
+  const td=new Date();td.setHours(0,0,0,0);let label,body;
+  if(bkMode==='week'){const m=mon(a);label=`vecka ${isoWk(m)} · ${m.toLocaleDateString('sv-SE',{day:'numeric',month:'short'})}–${dd(m,6).toLocaleDateString('sv-SE',{day:'numeric',month:'short'})}`;
+    body='<div class="wk">'+[0,1,2,3,4,5,6].map(k=>{const d=dd(m,k);return `<div class="wk-d ${+d===+td?'now':''} ${k>4?'we':''}"><b>${WD[k]} ${d.getDate()}</b>${evOn(R.ev,d).map(e=>`<div class="wk-e">${esc(e.t)}<span>${tmTxt(e,d)}</span></div>`).join('')}</div>`}).join('')+'</div>'}
+  else{const f=new Date(a.getFullYear(),a.getMonth(),1),st=mon(f);label=f.toLocaleDateString('sv-SE',{month:'long',year:'numeric'});
+    const n=Math.ceil((((f.getDay()+6)%7)+new Date(a.getFullYear(),a.getMonth()+1,0).getDate())/7)*7;
+    body='<div class="mo">'+WD.map(w=>`<div class="mo-h">${w}</div>`).join('')+Array.from({length:n},(_,k)=>{const d=dd(st,k),ev=evOn(R.ev,d);
+      return `<button type="button" class="mo-d ${d.getMonth()!==f.getMonth()?'out':''} ${+d===+td?'now':''}" data-day="${+d}"><b>${d.getDate()}</b>${ev.slice(0,3).map(e=>`<em title="${esc(e.t)}">${e.a?'':String(e.s.getHours()).padStart(2,'0')+' '}${esc(e.t)}</em>`).join('')}${ev.length>3?`<small>+${ev.length-3} till</small>`:''}${ev.length?`<small class="cnt">${ev.length} bokn.</small>`:''}</button>`}).join('')+'</div>'}
+  $('#bkRooms').innerHTML=`<div class="bk-h"><h3>${esc(r.n)}</h3><button type="button" class="bk-more bk-book" data-book="${bkRoom}">boka</button><a href="mailto:${r.m}?subject=${encodeURIComponent('Bokning: '+r.n)}">${r.m}</a></div>
+  <div class="bk-dnav"><button class="pill" type="button" data-act="back">← alla rum</button><button class="pill" type="button" data-act="prev" aria-label="Föregående">←</button><button class="pill" type="button" data-act="today">idag</button><button class="pill" type="button" data-act="next" aria-label="Nästa">→</button><span class="day">${label}</span>
+  <span class="sp"><button class="pill ${bkMode==='week'?'on':''}" type="button" data-act="week">vecka</button><button class="pill ${bkMode==='month'?'on':''}" type="button" data-act="month">månad</button></span></div>${R.err?'<p class="err">kalendern kunde inte hämtas</p>':''}${body}`;
+  $('#bkNote').textContent=R.demo?'> exempeldata (lokal förhandsvisning).':'> boka med knappen, eller skicka en kalenderinbjudan till rummets adress.'}
+$('#bkRooms').addEventListener('click',e=>{
+  const bo=e.target.closest('[data-book]');if(bo){openBook(+bo.dataset.book);return}
+  const o=e.target.closest('[data-room]');if(o){bkRoom=+o.dataset.room;bkMode='week';bkAnchor=new Date();renderBook();return}
+  const dy=e.target.closest('[data-day]');if(dy){bkAnchor=new Date(+dy.dataset.day);bkMode='week';renderBook();return}
+  const a=e.target.closest('[data-act]');if(!a)return;const k=a.dataset.act,w=bkMode==='week';
+  if(k==='back')bkRoom=null;else if(k==='week'||k==='month')bkMode=k;else if(k==='today')bkAnchor=new Date();
+  else{const n=k==='next'?1:-1;bkAnchor=w?dd(bkAnchor,7*n):new Date(bkAnchor.getFullYear(),bkAnchor.getMonth()+n,1)}
+  renderBook()});
+
+/* skapa bokning */
+let bkI=0,bkLen=60;
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const okMail=v=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v);
+(()=>{let o='';for(let m=7*60;m<=18.5*60;m+=30)o+=`<option value="${pad(Math.floor(m/60))}:${pad(m%60)}">${pad(Math.floor(m/60))}:${pad(m%60)}</option>`;$('#bStart').innerHTML=o})();
+function openBook(i){bkI=i;const r=ROOMS[i];$('#bName').innerHTML=esc(r.n)+'<span class="dot">.</span>';
+  const today=new Date();today.setHours(0,0,0,0);let d=bkRoom!==null?bkAnchor:bkDate;d=new Date(d.getFullYear(),d.getMonth(),d.getDate());if(d<today)d=today;
+  $('#bDate').value=ymd(d);$('#bDate').min=ymd(today);
+  const now=new Date();let st='09:00';if(+d===+today){const m=Math.ceil((now.getHours()*60+now.getMinutes())/30)*30;st=m<7*60?'07:00':m>18.5*60?'18:30':pad(Math.floor(m/60))+':'+pad(m%60)}
+  $('#bStart').value=st;$('#bTitle').value='';
+  let u='';try{u=sessionStorage.getItem('avg-user')||''}catch(_){}$('#bMail').value=u;
+  open('#bookWin');updBook()}
+async function updBook(){
+  const r=ROOMS[bkI],dv=$('#bDate').value,st=$('#bStart').value;if(!dv||!st)return;
+  const [y,mo,da]=dv.split('-').map(Number),[h,mi]=st.split(':').map(Number);
+  const s0=new Date(y,mo-1,da,h,mi),e0=new Date(+s0+bkLen*6e4),R=await loadRoom(r);
+  const clash=R.ev.find(e=>e.s<e0&&e.e>s0);
+  const msg=$('#bMsg'),ok=!clash&&s0>new Date(Date.now()-9e5);
+  msg.className='bk-msg '+(clash||!ok?'bad':'ok');
+  msg.textContent=clash?`> upptaget ${tmTxt(clash,new Date(y,mo-1,da))}: ${clash.t}. välj en annan tid.`:!ok?'> tiden har redan passerat.':`> ledigt ${hm(s0)}–${hm(e0)}`;
+  $('#bGo').disabled=!ok}
+['#bDate','#bStart','#bTitle','#bMail'].forEach(k=>$(k).addEventListener('input',updBook));
+$('#bLen').addEventListener('click',e=>{const b=e.target.closest('[data-len]');if(!b)return;bkLen=+b.dataset.len;$$('#bLen .pill').forEach(x=>x.classList.toggle('on',x===b));updBook()});
+$('#bForm').addEventListener('submit',async()=>{
+  const r=ROOMS[bkI],[dv,st]=[$('#bDate').value,$('#bStart').value],[y,mo,da]=dv.split('-').map(Number),[h,mi]=st.split(':').map(Number);
+  const s0=new Date(y,mo-1,da,h,mi),e0=new Date(+s0+bkLen*6e4),mail=$('#bMail').value.trim(),msg=$('#bMsg'),btn=$('#bGo');
+  if(!okMail(mail)){msg.className='bk-msg bad';msg.textContent='> skriv en giltig e-post.';return}
+  btn.disabled=true;btn.textContent='bokar…';
+  try{const x=await fetch(API+'/api/boka',{method:'POST',headers:{'Content-Type':'application/json','x-house-password':pw()},body:JSON.stringify({room:r.m,start:s0.toISOString(),end:e0.toISOString(),title:$('#bTitle').value.trim(),mail})});
+    const j=await x.json().catch(()=>({}));if(!x.ok)throw new Error(j.fel||'Bokningen misslyckades.');
+    msg.className='bk-msg ok';msg.textContent='> bokat ✓ inbjudan skickas till '+mail;
+    await loadAll(true);renderBook();setTimeout(()=>close($('#bookWin')),1600)}
+  catch(err){msg.className='bk-msg bad';msg.textContent='> '+err.message.toLowerCase()}
+  btn.textContent='boka rummet →';btn.disabled=false});
+function view(v){document.body.classList.toggle('bk',v==='bok');bkRoom=null;if(v==='bok')renderBook();scrollTo(0,0)}
+$$('[data-view]').forEach(b=>b.onclick=()=>view(b.dataset.view));
+const bkGo=n=>{bkDate=new Date(bkDate.getFullYear(),bkDate.getMonth(),bkDate.getDate()+n);renderBook()};
+$('#bkPrev').onclick=()=>bkGo(-1);$('#bkNext').onclick=()=>bkGo(1);
+$('#bkToday').onclick=()=>{bkDate=new Date();bkDate.setHours(0,0,0,0);renderBook()};
+$$('#logout,[data-logout]').forEach(b=>b.onclick=()=>{try{sessionStorage.removeItem('avg-key');sessionStorage.removeItem('avg-pw')}catch(_){}document.body.classList.remove('in','bk');$('#loginBtn').style.display='';scrollTo(0,0)});
 let u=null;try{u=sessionStorage.getItem('avg-key')}catch(_){}
 if(u)crypto.subtle.importKey('raw',b64(u),'AES-GCM',false,['decrypt']).then(openVault).then(()=>enter('')).catch(()=>{try{sessionStorage.removeItem('avg-key')}catch(_){}});
 }
