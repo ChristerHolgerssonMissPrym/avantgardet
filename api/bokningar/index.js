@@ -8,7 +8,7 @@ module.exports = async function (context, req) {
     const to = new Date(req.query.to || Date.now() + 120 * 864e5);
     if (isNaN(from) || isNaN(to) || to - from > 200 * 864e5) { context.res = send(req, 400, { fel: 'Ogiltigt intervall.' }); return; }
     const out = {};
-    await Promise.all(Object.keys(ROOMS).map(async m => { out[m] = await events(m, from.toISOString(), to.toISOString()); }));
+    await Promise.all(Object.keys(ROOMS).map(async m => { out[m] = await events(m, from.toISOString(), to.toISOString(), true); }));
     context.res = send(req, 200, out);
   } catch (e) {
     context.log.error(e.message);

@@ -66,16 +66,46 @@ async function graph(path, opts = {}) {
 }
 
 // Bokningar för ett rum i ett tidsintervall (ISO-strängar).
-async function events(room, from, to) {
-  const q = `?startDateTime=${encodeURIComponent(from)}&endDateTime=${encodeURIComponent(to)}&$top=500&$orderby=start/dateTime&$select=subject,start,end,isAllDay,isCancelled,showAs,organizer,bodyPreview`;
+// Med repair=true återställs titlar som rummet bytt mot arrangörens namn: titeln hämtas ur arrangörens
+// egen kalender (om mötet inte är markerat privat) och sätts tillbaka på rummets kopia.
+async function events(room, from, to, repair = false) {
+  const q = `?startDateTime=${encodeURIComponent(from)}&endDateTime=${encodeURIComponent(to)}&$top=500&$orderby=start/dateTime&$select=id,subject,start,end,isAllDay,isCancelled,showAs,organizer,bodyPreview`;
   const j = await graph(`/users/${encodeURIComponent(room)}/calendarView${q}`);
-  return j.value.filter(e => !e.isCancelled && e.showAs !== 'free').map(e => ({
-    s: e.isAllDay ? e.start.dateTime.slice(0, 10) : e.start.dateTime.replace(/\.\d+$/, '') + 'Z',
-    e: e.isAllDay ? e.end.dateTime.slice(0, 10) : e.end.dateTime.replace(/\.\d+$/, '') + 'Z',
-    a: !!e.isAllDay,
-    t: e.subject || 'Upptaget',
-    o: ((/Bokad via Avantgardets hyresgästsida av (\S+@\S+)/.exec(e.bodyPreview || '') || [])[1]) || (e.organizer && e.organizer.emailAddress && e.organizer.emailAddress.name) || ''
-  }));
+  const list = j.value.filter(e => !e.isCancelled && e.showAs !== 'free');
+
+  if (repair) {
+    const orgName = e => ((e.organizer && e.organizer.emailAddress && e.organizer.emailAddress.name) || '').trim();
+    const todo = list.filter(e => !e.isAllDay && e.subject && orgName(e) && e.subject.trim() === orgName(e) &&
+      /@/.test((e.organizer.emailAddress.address || ''))).slice(0, 20);
+    await Promise.all(todo.map(async e => {
+      try {
+        const oa = e.organizer.emailAddress.address;
+        const q2 = `?startDateTime=${encodeURIComponent(e.start.dateTime + 'Z')}&endDateTime=${encodeURIComponent(e.end.dateTime + 'Z')}&$select=subject,start,attendees,sensitivity`;
+        const m = (await graph(`/users/${encodeURIComponent(oa)}/calendarView${q2}`)).value.find(x =>
+          x.sensitivity !== 'private' && x.start.dateTime.slice(0, 16) === e.start.dateTime.slice(0, 16) &&
+          (x.attendees || []).some(a => (a.emailAddress.address || '').toLowerCase() === room));
+        if (m && m.subject && m.subject.trim() !== e.subject.trim()) {
+          await graph(`/users/${encodeURIComponent(room)}/events/${e.id}`, { method: 'PATCH', body: JSON.stringify({ subject: m.subject }) });
+          e.subject = m.subject;
+        }
+      } catch (_) { /* behåll rummets titel om något går fel */ }
+    }));
+  }
+
+  return list.map(e => {
+    const org = (e.organizer && e.organizer.emailAddress) || {};
+    const addr = (org.address || '').toLowerCase();
+    const marker = (/Bokad via Avantgardets hyresgästsida av (\S+@\S+)/.exec(e.bodyPreview || '') || [])[1] || '';
+    const byRoom = !!ROOMS[addr]; // rummet är arrangör (reservläge): den som bokade står i bokningens text
+    return {
+      s: e.isAllDay ? e.start.dateTime.slice(0, 10) : e.start.dateTime.replace(/\.\d+$/, '') + 'Z',
+      e: e.isAllDay ? e.end.dateTime.slice(0, 10) : e.end.dateTime.replace(/\.\d+$/, '') + 'Z',
+      a: !!e.isAllDay,
+      t: e.subject || 'Upptaget',
+      o: byRoom ? marker : (org.name || '').trim(),      // vem som bokade
+      om: byRoom ? '' : (org.address || '')              // bokarens e-post
+    };
+  });
 }
 
 module.exports = { ROOMS, ALL, send, guard, graph, events, body };
