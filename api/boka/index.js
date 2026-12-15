@@ -1,4 +1,4 @@
-const { ROOMS, ALL, send, guard, graph, events } = require('../_shared/graph');
+const { ROOMS, ALL, send, guard, graph, events, body } = require('../_shared/graph');
 
 const okMail = v => typeof v === 'string' && v.length < 200 && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v);
 
@@ -6,7 +6,7 @@ module.exports = async function (context, req) {
   const stop = guard(req);
   if (stop) { context.res = stop; return; }
   try {
-    const b = req.body || {};
+    const b = body(req);
     const room = b.room, s = new Date(b.start), e = new Date(b.end), mail = String(b.mail || '').trim();
     const title = String(b.title || '').trim().slice(0, 120) || 'Bokning ' + (ROOMS[room] || '');
     if (!ROOMS[room]) return void (context.res = send(req, 400, { fel: 'Okänt rum.' }));
