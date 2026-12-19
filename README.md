@@ -25,9 +25,18 @@ python3 -m http.server 8000
 
 GitHub → Settings → Pages → "Deploy from a branch" → `main` / root.
 
+## Intresseanmälan
+
+Formuläret på den publika sidan skickar till `api/intresse`, som mejlar anmälan till assistant@missprym.com via Microsoft Graph (svar går direkt till den som anmälde). Det kräver i Azure Static Web Apps:
+
+- `INTRESSE_FROM`: brevlådan som mejlet skickas från (i samma tenant som Graph-appen)
+- applikationsbehörigheten `Mail.Send` för Graph-appen
+- valfritt `INTRESSE_TO` för att byta mottagare
+
+Om utskicket misslyckas visar sidan en mejllänk till assistant@missprym.com med anmälan ifylld.
+
 ## Att göra
 
 - Pris för flexplats
-- Mottagare för intresseanmälan (formuläret skickar inget i dag)
 - Riktigt innehåll för erbjudanden och anslagstavla i portalen
 - Riktig inloggning (kräver backend, t.ex. Supabase, Netlify Identity eller liknande)
