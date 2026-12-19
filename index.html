@@ -563,7 +563,8 @@ body.bk #pBook{display:block}body.bk #pHome{display:none}
       <div class="row"><label>e‑post<input id="fMail" type="email" required autocomplete="email"></label><label>telefon<input id="fTel" type="tel" autocomplete="tel"></label></div>
       <label>jag är intresserad av<select id="fWhat"><option>Eget kontorsrum</option><option>Flexplats</option><option>Vet inte än</option></select></label>
       <label>meddelande<textarea id="fMsg" rows="3" placeholder="Hur många är ni, och när vill ni flytta in?"></textarea></label>
-      <button class="pill solid" type="submit" style="justify-self:start">skicka intresseanmälan →</button>
+      <label aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden">webbplats<input id="fWeb" tabindex="-1" autocomplete="off"></label>
+      <button class="pill solid" type="submit" id="fGo" style="justify-self:start">skicka intresseanmälan →</button>
       <div class="ok" id="ok" role="status"></div>
     </form>
   </div>
@@ -700,7 +701,15 @@ $('#inc').innerHTML=inc.map(([h,p])=>`<div class="rv"><h3>${h}</h3><p>${p}</p></
 $('#gal').innerHTML=gal.map(([f,a])=>`<figure><img loading="lazy" src="img/${f}.jpg" alt="${a}"><figcaption>${a}</figcaption></figure>`).join('');
 $$('[data-g]').forEach(b=>b.onclick=()=>{const g=$('#gal');g.scrollBy({left:+b.dataset.g*(g.firstElementChild.offsetWidth+14),behavior:'smooth'})});
 $$('[data-pick]').forEach(a=>a.addEventListener('click',()=>{$('#fWhat').value=a.dataset.pick}));
-$('#lead').addEventListener('submit',ev=>{ev.preventDefault();const o=$('#ok');o.style.display='block';o.textContent=`> tack ${$('#fName').value.trim()}! i den här prototypen skickas anmälan inte vidare. när sajten går live hamnar den hos oss och vi hör av oss om visning.`});
+$('#lead').addEventListener('submit',async ev=>{ev.preventDefault();const o=$('#ok'),go=$('#fGo');if(go.disabled)return;
+  const d={name:$('#fName').value.trim(),org:$('#fOrg').value.trim(),mail:$('#fMail').value.trim(),tel:$('#fTel').value.trim(),what:$('#fWhat').value,msg:$('#fMsg').value.trim(),web:$('#fWeb').value};
+  go.disabled=true;go.innerHTML='<span class="spin"></span> skickar …';o.style.display='none';
+  try{const x=await fetch(API+'/api/intresse',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(d)});
+    const j=await x.json().catch(()=>({}));if(!x.ok)throw new Error(j.fel||'');
+    o.style.display='block';o.textContent=`> tack ${d.name}! anmälan är skickad till oss, så hör vi av oss om visning.`;ev.target.reset()}
+  catch(err){const sub=encodeURIComponent('Intresseanmälan Avantgardet: '+d.what),bd=encodeURIComponent(`Namn: ${d.name}\nFöretag: ${d.org}\nE-post: ${d.mail}\nTelefon: ${d.tel}\nIntresserad av: ${d.what}\n\n${d.msg}`);
+    o.style.display='block';o.innerHTML=`&gt; ${esc(err.message||'anmälan kunde inte skickas just nu.')} mejla oss gärna i stället: <a href="mailto:assistant@missprym.com?subject=${sub}&body=${bd}">assistant@missprym.com</a>`}
+  finally{go.disabled=false;go.textContent='skicka intresseanmälan →'}});
 
 /* reveal + crumb */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.15});
