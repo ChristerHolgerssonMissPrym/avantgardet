@@ -29,7 +29,9 @@ function guardTv(req) {
   if (req.method === 'OPTIONS') return { status: 204, headers: cors(req) };
   const want = process.env.TV_TOKEN;
   if (!want) return send(req, 503, { fel: 'TV_TOKEN saknas i serverns inställningar.' });
-  const got = String((req.headers && (req.headers['x-tv-token'] || req.headers['X-TV-Token'])) || '');
+  // Token i body (text/plain) eller header. Azure SWA besvarar preflight själv utan CORS-headers,
+  // så klienten ska skicka en "enkel" begäran: POST text/plain utan egna headers.
+  const got = String(body(req).tok || (req.headers && (req.headers['x-tv-token'] || req.headers['X-TV-Token'])) || '');
   const a = crypto.createHash('sha256').update(got).digest();
   const b = crypto.createHash('sha256').update(want).digest();
   if (!crypto.timingSafeEqual(a, b)) return send(req, 401, { fel: 'Fel token.' });
