@@ -9,19 +9,32 @@ const ROOMS = {
 };
 const ALL = 'rum.helakontoret@matictribe.com'; // krockar med alla andra rum
 
-const ORIGINS = ['https://christerholgerssonmissprym.github.io', 'https://yellow-pebble-00ff8d403.8.azurestaticapps.net', 'http://localhost:8000'];
+const ORIGINS = ['https://christerholgerssonmissprym.github.io', 'https://yellow-pebble-00ff8d403.8.azurestaticapps.net', 'http://localhost:8000', 'http://localhost:8001']
+  .concat((process.env.TV_ORIGINS || '').split(',').map(x => x.trim()).filter(Boolean)); // TV-appens adress(er)
 
 function cors(req) {
   const o = req.headers && (req.headers.origin || req.headers.Origin);
   const h = { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'Vary': 'Origin' };
   if (o && ORIGINS.includes(o)) {
     h['Access-Control-Allow-Origin'] = o;
-    h['Access-Control-Allow-Headers'] = 'content-type,x-house-password';
+    h['Access-Control-Allow-Headers'] = 'content-type,x-house-password,x-tv-token';
     h['Access-Control-Allow-Methods'] = 'GET,POST,OPTIONS';
   }
   return h;
 }
 const send = (req, status, body) => ({ status, headers: cors(req), body: JSON.stringify(body) });
+
+// Skrivskyddad åtkomst för TV:n: header X-TV-Token mot TV_TOKEN (skild från husets lösenord).
+function guardTv(req) {
+  if (req.method === 'OPTIONS') return { status: 204, headers: cors(req) };
+  const want = process.env.TV_TOKEN;
+  if (!want) return send(req, 503, { fel: 'TV_TOKEN saknas i serverns inställningar.' });
+  const got = String((req.headers && (req.headers['x-tv-token'] || req.headers['X-TV-Token'])) || '');
+  const a = crypto.createHash('sha256').update(got).digest();
+  const b = crypto.createHash('sha256').update(want).digest();
+  if (!crypto.timingSafeEqual(a, b)) return send(req, 401, { fel: 'Fel token.' });
+  return null;
+}
 
 // Klienten skickar JSON som text/plain, så att webbläsaren inte behöver något preflight-anrop.
 function body(req) {
@@ -108,4 +121,4 @@ async function events(room, from, to, repair = false) {
   });
 }
 
-module.exports = { ROOMS, ALL, send, guard, graph, events, body };
+module.exports = { ROOMS, ALL, send, guard, guardTv, graph, events, body };
