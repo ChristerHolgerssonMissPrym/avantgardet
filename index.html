@@ -99,6 +99,27 @@ body.idx-open .idx{display:block}
 .circ{aspect-ratio:1;border-radius:50%;overflow:hidden;border:1.5px solid var(--ink)}
 .circ.rv{clip-path:circle(12% at 50% 50%);transition:clip-path 1.4s var(--ease)}
 .circ.rv.on{clip-path:circle(75% at 50% 50%)}
+/* gemenskap: långbordet med en ledig stol */
+.lilacbg{background:var(--lilac)}
+.lilacbg .md{color:var(--ink)}
+.bord{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) minmax(0,.9fr);column-gap:20px;margin-top:clamp(40px,5vw,72px)}
+.bord__t{grid-column:1/3;grid-row:2;background:var(--ocker);border:1.5px solid var(--ink);padding:clamp(24px,3vw,44px);display:flex;flex-direction:column;justify-content:center;min-height:210px}
+.bord__t b{font-weight:700;font-size:clamp(28px,3vw,46px);letter-spacing:-.035em;line-height:1}
+.bord__t p{margin-top:12px;max-width:34em}
+.stol{background:var(--paper);border:1.5px solid var(--ink);padding:20px 22px;margin:0 clamp(0px,2vw,28px);min-height:132px}
+.stol h3{font-weight:700;font-size:24px;letter-spacing:-.03em;line-height:1.05;margin-bottom:6px}
+.stol p{font-size:16px}
+.stol.o{border-bottom:0}.stol.u{grid-row:3;border-top:0}
+.stol.du{grid-column:3;grid-row:2;margin:0 0 0 -20px;border:1.5px dashed var(--ink);border-left:0;background:none;text-decoration:none;display:flex;flex-direction:column;justify-content:center}
+.stol.du:hover{background:var(--yellow)}
+.stol.du u{margin-top:10px;font-weight:700;text-underline-offset:4px}
+.fyll{background:var(--yellow);padding:1px 5px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.medl{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);margin-top:clamp(56px,7vw,96px);border-top:1.5px solid var(--ink);padding-top:28px}
+.medl h3{font-weight:700;font-size:clamp(30px,3vw,46px);letter-spacing:-.035em;line-height:1;margin-bottom:14px}
+.medl ul{list-style:none;margin:0 0 24px;padding:0}
+.medl li{padding:12px 0;border-bottom:1px solid rgba(32,30,31,.4)}
+.medl li:first-child{padding-top:0}
+@media(max-width:860px){.bord{grid-template-columns:1fr}.bord>*,.stol.u,.stol.du{grid-column:1;grid-row:auto}.stol,.stol.du{margin:0;min-height:0}.stol.o,.stol.u{border:1.5px solid var(--ink);margin-bottom:-1.5px}.bord__t{order:-1;min-height:0;margin-bottom:-1.5px}.stol.du{order:1;border:1.5px dashed var(--ink);margin-top:14px}.medl{grid-template-columns:1fr}}
 /* events */
 .evg{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:44px}
 @media(max-width:900px){.evg{grid-template-columns:1fr}}
@@ -444,6 +465,42 @@ body.bk #pBook{display:block}body.bk #pHome{display:none}
   </div>
 </section>
 
+<section class="scene lilacbg" id="gemenskap" data-c="gemenskapen">
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <span class="crumb md rv">## gemenskapen</span>
+        <h2 class="head rv">Fyra företag runt bordet. <span class="serif">En stol är ledig</span><span class="dot">.</span></h2>
+        <p class="lead rv">Avantgardet är ett hus, inte en kedja. Du delar kök, långbord och event med samma grannar. Frågan du bär på kan få sitt svar vid kaffet, långt innan någon hinner boka ett möte.</p>
+      </div>
+      <div class="pic rv"><img src="img/gemenskap.jpg" alt="Ett tiotal personer samtalar runt långbordet i konferensrummet" style="object-position:50% 62%"></div>
+    </div>
+    <div class="bord rv">
+      <div class="stol o"><h3>Matic Tribe</h3><p><span class="fyll">Fyll i: det här kan du fråga oss om</span></p></div>
+      <div class="stol o"><h3>Miss Prym</h3><p>Bjuder in till frukostar, boksamtal och löparluncher. <span class="fyll">Fyll i: det här kan du fråga oss om</span></p></div>
+      <div class="bord__t"><b>Det vi delar</b><p>Kök med kaffe och te, två konferensrum, lounge, terrass och ett flipperspel. Som hyresgäst är du alltid inbjuden till husets event.</p></div>
+      <a class="stol du" href="#kontakt" data-pick="Vet inte än"><h3>Ditt företag</h3><p>Vad kan grannarna fråga dig om?</p><u>Boka visning</u></a>
+      <div class="stol u"><h3>Pixpax</h3><p><span class="fyll">Fyll i: det här kan du fråga oss om</span></p></div>
+      <div class="stol u"><h3>Ghostar</h3><p><span class="fyll">Fyll i: det här kan du fråga oss om</span></p></div>
+    </div>
+    <div class="medl rv">
+      <div>
+        <h3>Med i huset, utan eget rum</h3>
+        <p class="lead">För företag i kvarteret och för dig som jobbar hemifrån. Kontoret har du redan, här får du grannarna.</p>
+      </div>
+      <div>
+        <ul>
+          <li>Inbjudan till husets event</li>
+          <li>Boka konferensrum när du har besök</li>
+          <li>Flexdagar vid långbordet <span class="fyll">Bestäm: hur många per månad?</span></li>
+          <li><span class="fyll">Bestäm: pris och villkor</span></li>
+        </ul>
+        <a class="pill solid" href="#kontakt" data-pick="Medlemskap utan rum">anmäl intresse →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="scene cobalt" id="event" data-c="det händer saker">
   <div class="wrap">
     <span class="crumb md rv" style="color:var(--yellow)">## event i huset</span>
@@ -561,7 +618,7 @@ body.bk #pBook{display:block}body.bk #pHome{display:none}
     <form id="lead" class="rv">
       <div class="row"><label>namn<input id="fName" required autocomplete="name"></label><label>företag<input id="fOrg" autocomplete="organization"></label></div>
       <div class="row"><label>e‑post<input id="fMail" type="email" required autocomplete="email"></label><label>telefon<input id="fTel" type="tel" autocomplete="tel"></label></div>
-      <label>jag är intresserad av<select id="fWhat"><option>Eget kontorsrum</option><option>Flexplats</option><option>Vet inte än</option></select></label>
+      <label>jag är intresserad av<select id="fWhat"><option>Eget kontorsrum</option><option>Flexplats</option><option>Medlemskap utan rum</option><option>Vet inte än</option></select></label>
       <label>meddelande<textarea id="fMsg" rows="3" placeholder="Hur många är ni, och när vill ni flytta in?"></textarea></label>
       <label aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden">webbplats<input id="fWeb" tabindex="-1" autocomplete="off"></label>
       <button class="pill solid" type="submit" id="fGo" style="justify-self:start">skicka intresseanmälan →</button>
